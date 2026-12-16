@@ -170,18 +170,19 @@
     if (fromApp) form.version.value = q.get('v');
     if (q.get('phone')) form.phone.value = clean(q.get('phone'), 100);
     const opened = Date.now();
+    const cooldown = 'jd-report-sent';
     let last = 0;
-
-    const id = () => {
-      const a = new Uint8Array(16);
-      crypto.getRandomValues(a);
-      return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+    const recent = () => {
+      try { return Math.max(last, Number(localStorage.getItem(cooldown)) || 0); }
+      catch { return last; }
     };
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (form.website.value || Date.now() - opened < 3000) return;
-      if (Date.now() - last < 30000) { say(m.wait, 'err'); return; }
+      if (send.disabled) return;
+      const elapsed = Date.now() - recent();
+      if (elapsed >= 0 && elapsed < 30000) { say(m.wait, 'err'); return; }
       const topic = clean(form.topic.value, 60);
       const details = clean(form.details.value, 3000);
       if (!topic) { say(m.topic, 'err'); return; }
@@ -198,18 +199,37 @@
       send.disabled = true;
       say(m.sending);
       try {
-        const r = await fetch('https://firestore.googleapis.com/v1/' + DOC + ':commit?key=' + KEY, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          referrerPolicy: 'strict-origin',
-          body: JSON.stringify({ writes: [{
-            update: { name: DOC + '/reports/' + id(), fields },
-            updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
-            currentDocument: { exists: false },
-          }] }),
-        });
-        if (!r.ok) throw new Error();
+        const start = crypto.getRandomValues(new Uint8Array(1))[0] % 8;
+        let minute = Math.floor(Date.now() / 60000);
+        let synced = false;
+        for (let i = 0; i < 8; i++) {
+          const slot = minute + '-' + ((start + i) % 8);
+          const r = await fetch('https://firestore.googleapis.com/v1/' + DOC + ':commit?key=' + KEY, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            referrerPolicy: 'strict-origin',
+            body: JSON.stringify({ writes: [{
+              update: { name: DOC + '/reports/' + slot, fields },
+              updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
+              currentDocument: { exists: false },
+            }] }),
+          });
+          if (r.ok) break;
+          if (r.status === 403 && !synced) {
+            synced = true;
+            const head = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+            const server = Math.floor(Date.parse(head.headers.get('Date')) / 60000);
+            if (Number.isFinite(server) && server !== minute) {
+              minute = server;
+              i = -1;
+              continue;
+            }
+          }
+          if (r.status !== 409) throw new Error();
+          if (i === 7) { say(m.wait, 'err'); return; }
+        }
         last = Date.now();
+        try { localStorage.setItem(cooldown, String(last)); } catch {}
         form.reset();
         say(m.sent, 'ok');
       } catch (err) {
