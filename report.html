@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.stripe.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.stripe.com; connect-src 'self' https://api.github.com https://firestore.googleapis.com https://api.stripe.com https://merchant-ui-api.stripe.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แจ้งปัญหา · JodDoo (จอดดู)</title>
+  <meta name="description" content="แจ้งปัญหาการใช้งาน JodDoo ถึงผู้พัฒนาโดยตรง ไม่ต้องมีบัญชีใด ๆ">
+  <meta name="theme-color" content="#fff9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b101a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=jo">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=safe">
+  <script src="assets/site.js?v=1" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo-192.png?v=jo" alt=""><span>JodDoo</span></a>
+    <nav class="links" aria-label="เมนูหลัก"><a href="index.html#features">ฟีเจอร์</a><a href="index.html#install">วิธีติดตั้ง</a><a href="index.html#help">แก้ปัญหาติดตั้ง</a><a href="index.html#verify">ตรวจของแท้</a><a href="index.html#faq">คำถาม</a><a href="report.html" aria-current="page">แจ้งปัญหา</a><a href="support.html">สนับสนุนผู้พัฒนา</a></nav>
+    <a class="lang" href="en/report.html" hreflang="en" lang="en">EN</a>
+    <a class="btn tonal sm" href="index.html#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด</a>
+  </div>
+</header>
+<main class="wrap report">
+  <div class="intro">
+    <i class="deco shape flower" aria-hidden="true"></i>
+    <h1>แจ้งปัญหา</h1>
+    <p>ส่งถึงผู้พัฒนาโดยตรง ไม่ต้องมีบัญชีใด ๆ ปัญหาส่วนใหญ่มีวิธีแก้อยู่แล้ว ลองดูก่อนก็ได้ หรือทักทางช่องทางด้านล่าง</p>
+    <div class="group links-list">
+      <a class="st" href="index.html#help"><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg></span><span><b>แก้ปัญหาการติดตั้ง</b><small>Play Protect, Samsung, Xiaomi, OPPO, vivo</small></span></a>
+      <a class="st" href="https://lin.ee/UsZxoVa" rel="noopener"><span class="shape clover c-okc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><span><b>LINE @930xecqi</b><small>ทักแชตได้เลย</small></span></a>
+      <a class="st" href="mailto:support.joddoo@gmail.com"><span class="shape sunny c-wc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span><b>อีเมล</b><small>support.joddoo@gmail.com</small></span></a>
+    </div>
+  </div>
+
+  <form id="report" class="form" novalidate>
+    <label>เรื่องที่พบ
+      <select name="topic" required>
+        <option value="">เลือกเรื่อง</option>
+        <option>ติดตั้งไม่ได้ หรือ Play Protect บล็อก</option>
+        <option>ไม่ขึ้นบนจอรถ</option>
+        <option>วิดีโอหรือเว็บบนจอรถ</option>
+        <option>เสียง หรือ EQ</option>
+        <option>ไมค์ หรือผู้ช่วยเสียง</option>
+        <option>บัญชีและการซิงก์</option>
+        <option>อัปเดตแอป</option>
+        <option>อยากให้เพิ่มฟีเจอร์</option>
+        <option>อื่น ๆ</option>
+      </select>
+    </label>
+    <label>รายละเอียด
+      <textarea name="details" rows="6" maxlength="3000" required placeholder="เกิดอะไรขึ้น ทำอะไรก่อนหน้านั้น และขึ้นข้อความว่าอะไร"></textarea>
+    </label>
+    <div class="row2">
+      <label>ยี่ห้อและรุ่นมือถือ <span class="opt">ไม่บังคับ</span>
+        <input name="phone" maxlength="100" placeholder="เช่น Samsung Galaxy A55">
+      </label>
+      <label>รุ่นรถหรือจอรถ <span class="opt">ไม่บังคับ</span>
+        <input name="car" maxlength="100" placeholder="เช่น Toyota Yaris Ativ">
+      </label>
+    </div>
+    <div class="row2">
+      <label>เวอร์ชัน JodDoo <span class="opt">ไม่บังคับ</span>
+        <input name="version" maxlength="20" placeholder="ดูได้ที่ ตั้งค่า › ตรวจหาอัปเดต">
+      </label>
+      <label>ช่องทางติดต่อกลับ <span class="opt">ไม่บังคับ</span>
+        <input name="contact" maxlength="150" placeholder="อีเมล หรือ LINE ID">
+      </label>
+    </div>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="note-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><p>ข้อมูลที่ส่งเก็บไว้กับ Google (Firebase) ให้ผู้พัฒนาอ่านเพื่อแก้ปัญหาเท่านั้น คนอื่นอ่านไม่ได้ อย่าใส่รหัสผ่านหรือข้อมูลส่วนตัวที่ไม่จำเป็น ช่องทางติดต่อกลับใส่เฉพาะถ้าอยากให้ผู้พัฒนาตอบ</p></div>
+    <div class="send">
+      <button class="btn filled lg" type="submit" id="send">ส่งเรื่อง<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+      <p id="status" class="status" role="status"></p>
+    </div>
+  </form>
+</main>
+<footer class="wrap"><div class="foot slim"><span>© 2026 JodDoo (จอดดู)</span><a href="index.html">หน้าแรก</a><a href="policy.html">ข้อตกลงและนโยบาย</a></div></footer>
+</body>
+</html>
