@@ -109,7 +109,14 @@
           const page = new DOMParser().parseFromString(html, 'text/html');
           const parts = page.querySelectorAll('main .summary, main .doc');
           if (!parts.length) throw new Error();
-          parts.forEach(p => p.querySelectorAll('script, iframe, object, embed').forEach(x => x.remove()));
+          const tags = new Set(['A', 'B', 'I', 'STRONG', 'EM', 'BR', 'DIV', 'SECTION', 'H1', 'H2', 'H3', 'P', 'UL', 'OL', 'LI', 'SPAN', 'svg', 'path']);
+          const attrs = new Set(['class', 'id', 'aria-hidden', 'aria-label', 'viewBox', 'd', 'href']);
+          parts.forEach(p => [p, ...p.querySelectorAll('*')].forEach(el => {
+            if (el !== p && !tags.has(el.tagName)) { el.remove(); return; }
+            [...el.attributes].forEach(a => {
+              if (!attrs.has(a.name) || (a.name === 'href' && !/^(#|https:\/\/|mailto:)/i.test(a.value.trim()))) el.removeAttribute(a.name);
+            });
+          }));
           body.replaceChildren(...[...parts].map(p => document.importNode(p, true)));
           body.querySelectorAll('a[href^="#"]').forEach(a => a.removeAttribute('href'));
           body.scrollTop = 0;
