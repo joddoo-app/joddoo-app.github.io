@@ -464,3 +464,8 @@ dialog.consent::backdrop { background: rgb(0 0 0 / .5); }
 @media (max-width: 600px) {
   .consent-head, .consent-body, .consent-foot { padding-left: 18px; padding-right: 18px; }
 }
+
+.step-shots { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 20px; }
+.step-shots figure { margin: 0; flex: 1 1 240px; max-width: 380px; display: flex; flex-direction: column; gap: 8px; }
+.step-shots img { display: block; width: 100%; height: auto; border-radius: 18px; background: #1b101a; }
+.step-shots figcaption { font-size: 14px; color: var(--onv); }
