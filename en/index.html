@@ -245,7 +245,7 @@
         <ul class="group">
           <li>Updates inside the app, with the file’s signature checked before it installs</li>
           <li>A digital-signature badge in Settings</li>
-          <li>An app status page with a reinstall button for when the app doesn’t show on the car screen</li>
+          <li>App status shows whether Android Auto is connected and whether the JodDoo home screen has ever opened in the car</li>
           <li>Sign out, and optionally clear website data on the phone</li>
           <li>If the app closes unexpectedly, it shows details you can share with the developer</li>
           <li>An in-app problem report form with your phone model and version filled in</li>
@@ -262,45 +262,47 @@
       <a class="btn fab" href="#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Download APK</a>
     </div>
     <ol class="group steps">
-      <li><span class="shape cookie">1</span><div><b>Download the JodDoo APK</b><span>Tap Download APK on your phone. The file is called JodDoo-x.x.x.apk; open it to install. If Android asks, allow installs from this browser.</span></div></li>
-      <li><span class="shape sunny">2</span><div><b>Open JodDoo on your phone</b><span>Read the terms to the end, tick the box and tap เริ่มใช้งาน (Start). The app itself is in Thai.</span></div></li>
-      <li><span class="shape clover">3</span><div><b>Put JodDoo on the car screen</b><span>In the app, tap Settings › About and help › App status, tap "Reinstall when the app doesn't show in the car" and confirm Update.</span></div></li>
-      <li><span class="shape flower">4</span><div><b>Connect your car</b><span>Plug in the USB cable or connect wirelessly, then pick JodDoo from the app list on the car screen.</span></div></li>
-      <li><span class="shape burst">5</span><div><b>Still not on the car screen?</b><span>Open Android Auto › Customise launcher and turn JodDoo on. If Android Auto's developer settings have an "Unknown sources" option, turn it on too.</span></div></li>
+      <li><span class="shape cookie">1</span><div><b>Install the APK on your phone</b><span>Tap Download APK and open JodDoo-x.x.x.apk. If Android asks, allow installs from the browser or file manager you used to open it. Tap Install.</span></div></li>
+      <li><span class="shape sunny">2</span><div><b>Open JodDoo on your phone</b><span>The app is in Thai. Read the terms, tick the box and tap เริ่มใช้งาน (Start). Allow location access so JodDoo can check that you’re parked before playing a video.</span></div></li>
+      <li><span class="shape clover">3</span><div><b>If JodDoo asks, reinstall once</b><span>Tap the button in JodDoo. If Android asks, allow installs from JodDoo and go back. When the installer opens, tap Update and wait for it to finish. No new download is needed.</span></div></li>
+      <li><span class="shape flower">4</span><div><b>Try JodDoo while parked</b><span>Connect to Android Auto by USB or wirelessly. Choose JodDoo on the car screen. JodDoo Now Playing only provides media controls.</span></div></li>
+      <li><span class="shape burst">5</span><div><b>Can’t see the JodDoo icon?</b><span>On your phone, open Android Auto settings › Customise launcher. If JodDoo is listed, tick it and reconnect. If it’s missing, see <a href="#help">Install help</a>.</span></div></li>
     </ol>
   </section>
 
   <section id="help">
     <h2 class="title">Install help</h2>
-    <p class="sub">JodDoo doesn't come from the Play Store, so your phone asks extra questions or shows warnings before installing. That's normal. Menu names vary a little between models and versions.</p>
+    <p class="sub">Your phone controls permission to install APK files. Menu names vary by model and Android version.</p>
     <div class="help">
       <div class="protect">
         <span class="shape sunny c-on-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span>
         <h3>Google Play Protect warns or blocks</h3>
-        <p>Play Protect warns about every app that isn't installed from the Play Store. It doesn't mean something is wrong with JodDoo.</p>
+        <p>Play Protect may ask to scan the APK before you install it. Keep Play Protect on and read the scan result before continuing.</p>
         <ul class="group">
-          <li>If you see <b>Scan app</b>, scan it, wait a moment, then tap <b>Install</b> or <b>Update</b>.</li>
-          <li>If you see <b>App blocked</b> or <b>Unknown developer</b>, tap <b>More details</b> and choose <b>Install anyway</b>.</li>
-          <li>Don't turn Play Protect off for good; it keeps protecting your other apps.</li>
-          <li>JodDoo doesn't ask for SMS, notification or accessibility access, so Play Protect's scam protection doesn't block it.</li>
-          <li>Before tapping Install anyway, make sure the file came from the <a href="https://github.com/joddoo-app/releases/releases">official GitHub</a>, not from a chat.</li>
+          <li>Only use the download button on this site or the <a href="https://github.com/joddoo-app/releases/releases">official GitHub releases</a>.</li>
+          <li>If you see <b>Scan app</b>, run the scan. If it finds no problems, tap <b>Install</b> or <b>Update</b>.</li>
+          <li>If Play Protect blocks the app or says it may be harmful, stop the installation and <a href="report.html">report the warning</a>.</li>
         </ul>
       </div>
       <div class="group">
-        <details><summary>All brands: "Installing unknown apps isn't allowed"</summary>
-          <p>Tap <b>Settings</b> in the message, turn on <b>Allow from this source</b> for the app you opened the file with (such as Chrome or My Files), then go back and continue.</p></details>
+        <details><summary>Why does Android ask for permission twice?</summary>
+          <p>Android asks separately for each app that starts an install. The first time, that’s your browser or file manager. When JodDoo starts its own reinstall, tap <b>Settings</b>, select <b>JodDoo</b>, turn on <b>Allow from this source</b>, then go back and tap <b>Update</b>.</p></details>
+        <details><summary>Installed, but missing from the car screen</summary>
+          <p>Once you’ve tapped <b>Update</b> and the reinstall has finished, try <a href="#install">steps 4 and 5</a>. You don’t need to keep reinstalling.</p>
+          <p>Some phones connect to Android Auto but don’t show JodDoo. In JodDoo on your phone, go to <b>Settings › About and help › App and car screen status</b> to check whether the JodDoo home screen has ever opened in the car.</p>
+          <p>If JodDoo is still missing, tap <b>แจ้งปัญหาจอรถ</b> (Report a car screen problem) or <a href="report.html">report it here</a>. Include which icons you can see in Customise launcher and on the car screen.</p></details>
+        <details><summary>Will I need to reinstall after every update?</summary>
+          <p>Once you open the JodDoo home screen in the car, this phone remembers it. JodDoo won’t ask for the reinstall after updates, even from an APK file. Until then, installing a newer APK from a file may trigger step 3 again.</p></details>
         <details><summary>Samsung (One UI)</summary>
-          <p>If the install is blocked by <b>Auto Blocker</b>, go to Settings › Security and privacy › Auto Blocker and turn it off for a moment. Turn it back on after JodDoo is installed; the app keeps working.</p></details>
+          <p>If <b>Auto Blocker</b> blocks the install, check Settings › Security and privacy › Auto Blocker. If the JodDoo icon disappears after a long period of inactivity, open JodDoo on your phone and reconnect to your car.</p></details>
         <details><summary>Xiaomi, Redmi, POCO (HyperOS / MIUI)</summary>
-          <p>After you tap install, the phone may run a security scan with a countdown. Wait until <b>Install</b> can be tapped. If it says the app is unknown, tap <b>Install anyway</b>. If the installer's <b>safe mode</b> is on, turn it off in the app installer's settings first.</p></details>
-        <details><summary>OPPO, realme (ColorOS / realme UI)</summary>
-          <p>The phone may check the file first, and some models ask for your OPPO or realme account password to confirm. Enter it and tap install. If it's blocked, look in Settings › Security (or Password and security) and turn off blocking of outside installs for a moment.</p></details>
+          <p>Your phone may show a countdown while it scans the file. If the scan finds no problems, tap <b>Install</b> or <b>Update</b>, then try connecting to the car while parked.</p></details>
+        <details><summary>OPPO, realme, OnePlus</summary>
+          <p>Wait for the phone to finish checking the file. Some models also ask you to verify your identity on the phone before installing or updating.</p></details>
         <details><summary>vivo, iQOO (OriginOS / Funtouch OS)</summary>
-          <p>The phone may warn that the app is unsafe and make you wait before installing. Some models ask you to sign in to a vivo account before installing outside apps. If it won't install, look in Settings › Security and allow installing unknown apps.</p></details>
+          <p>Some models ask you to wait or verify your account on the phone before installing. If Android asks for install permission during the reinstall, select JodDoo.</p></details>
         <details><summary>Huawei, Honor without Google services</summary>
           <p>Android Auto needs Google Play services, so JodDoo can't run on the car screen with phones that don't have them.</p></details>
-        <details><summary>Installed, but not on the car screen</summary>
-          <p>Android Auto hides apps installed from a file. Open JodDoo on your phone, tap Settings › About and help › App status, tap <b>Reinstall when the app doesn't show in the car</b>, confirm Update, then unplug and plug in the cable again. If it still doesn't show, open Android Auto › Customise launcher and turn JodDoo on.</p></details>
         <details><summary>"App not installed" or "package conflicts"</summary>
           <p>Download the APK again from this site and try installing it over the existing app. If you need to uninstall, first check that your shortcuts and pins have synced and note your EQ settings. Uninstalling erases the EQ settings and other local data. Sign in with the same account after reinstalling to restore your synced items.</p></details>
       </div>
@@ -367,8 +369,8 @@
       <a class="btn outlined" href="report.html">Report a problem<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
     </div>
     <div class="group">
-      <details><summary>Which cars does it work with?</summary><p>Cars with Android Auto and phones with Android 8 or later. Some cars show it differently depending on the screen size.</p></details>
-      <details><summary>Why isn't JodDoo on the Play Store?</summary><p>Google doesn't allow Play Store apps to show websites and video on the car screen, so JodDoo is shared as an APK on GitHub and updates from inside the app.</p></details>
+      <details><summary>Which cars does it work with?</summary><p>JodDoo installs on Android 8 or later. For the car screen, both your phone and your car must support Android Auto. On some phones, Android Auto connects but JodDoo doesn’t appear.</p></details>
+      <details><summary>Why isn't JodDoo on the Play Store?</summary><p>Android Auto doesn’t yet support publishing general web browsers for the car screen through the Play Store. The developer shares JodDoo as an APK on GitHub and offers updates inside the app.</p></details>
       <details><summary>Is the app in English?</summary><p>The app is in Thai for now. The steps on this page give the English names of the buttons you need.</p></details>
       <details><summary>How do I update?</summary><p>The app checks for new versions itself, or tap Settings › Check for updates. Before opening the installer, JodDoo checks the APK size, package name, version and developer’s signature.</p></details>
       <details><summary>When does JodDoo ask again?</summary><p>Slowing below 20 km/h does not reset your choice. Once the detected speed stays below 3 km/h for 10 seconds, JodDoo clears your choice and asks again the next time the car reaches 20 km/h. Only passengers should select passenger mode.</p></details>
