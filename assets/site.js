@@ -30,9 +30,9 @@
     };
     total().then(sum => {
       const n = sum.toLocaleString(en ? 'en-GB' : 'th-TH');
-      count.lastElementChild.textContent = en
-        ? `Downloaded ${n} ${sum === 1 ? 'time' : 'times'} (all versions)`
-        : `ดาวน์โหลดแล้ว ${n} ครั้ง (ทุกเวอร์ชัน)`;
+      count.textContent = en
+        ? `Downloaded ${n} ${sum === 1 ? 'time' : 'times'}`
+        : `ดาวน์โหลดแล้ว ${n} ครั้ง`;
       count.hidden = false;
     }).catch(() => {});
   }
