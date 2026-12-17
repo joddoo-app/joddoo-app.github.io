@@ -116,6 +116,9 @@ p.sub { color: var(--onv); margin: 0 0 40px; font-size: 18px; max-width: 46em; }
 .hero .lead { font-size: 19px; margin: 0 0 36px; max-width: 30em; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .ver { font-size: 14px; margin: 18px 0 0; text-wrap: balance; }
+.count { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--s); color: var(--on); font-size: 14px; font-weight: 600; }
+.count[hidden] { display: none; }
+.count .ico { width: 18px; height: 18px; color: var(--p); }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 .facts span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 12px; background: var(--s2); font-weight: 600; font-size: 15px; }
 .facts .ico { width: 20px; height: 20px; color: var(--ok); }

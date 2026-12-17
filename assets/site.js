@@ -11,6 +11,31 @@
   const RELEASES = 'https://github.com/joddoo-app/releases/releases/download/';
   const POLICY = 'policy_ok_16';
   const dl = document.getElementById('dl');
+  const count = document.getElementById('count');
+
+  if (count) {
+    const total = async () => {
+      let sum = 0;
+      for (let page = 1; page <= 10; page++) {
+        const r = await fetch(`https://api.github.com/repos/joddoo-app/releases/releases?per_page=100&page=${page}`);
+        if (!r.ok) throw new Error();
+        const list = await r.json();
+        if (!Array.isArray(list)) throw new Error();
+        list.forEach(rel => (rel.assets || []).forEach(a => {
+          if (/\.apk$/i.test(a.name) && Number.isFinite(a.download_count)) sum += a.download_count;
+        }));
+        if (list.length < 100) break;
+      }
+      return sum;
+    };
+    total().then(sum => {
+      const n = sum.toLocaleString(en ? 'en-GB' : 'th-TH');
+      count.lastElementChild.textContent = en
+        ? `Downloaded ${n} ${sum === 1 ? 'time' : 'times'} (all versions)`
+        : `ดาวน์โหลดแล้ว ${n} ครั้ง (ทุกเวอร์ชัน)`;
+      count.hidden = false;
+    }).catch(() => {});
+  }
 
   if (dl) {
     fetch('https://api.github.com/repos/joddoo-app/releases/releases/latest')
