@@ -194,6 +194,10 @@
     const fromApp = /^[0-9.]{1,20}$/.test(q.get('v') || '');
     if (fromApp) form.version.value = q.get('v');
     if (q.get('phone')) form.phone.value = clean(q.get('phone'), 100);
+    const askedTopic = q.get('topic');
+    if (fromApp && askedTopic && [...form.topic.options].some(o => o.value && o.value === askedTopic)) form.topic.value = askedTopic;
+    const info = fromApp ? clean(q.get('info'), 600) : '';
+    if (info && !form.details.value) form.details.value = '\n\n— ' + (en ? 'From the app' : 'ข้อมูลจากแอป') + ' —\n' + info;
     const opened = Date.now();
     const cooldown = 'jd-report-sent';
     let last = 0;
