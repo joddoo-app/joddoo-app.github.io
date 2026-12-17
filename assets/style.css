@@ -192,6 +192,12 @@ p.sub { color: var(--onv); margin: 0 0 40px; font-size: 18px; max-width: 46em; }
   .privacy { border-radius: 40px; }
 }
 
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; align-items: start; }
+.shots figure { margin: 0; background: var(--s2); border-radius: 40px; padding: 14px 14px 22px; display: flex; flex-direction: column; gap: 16px; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 26px; background: #1b101a; }
+.shots figcaption { padding: 0 10px; font-size: 15.5px; color: var(--onv); }
+.shots figcaption b { display: block; margin-bottom: 4px; color: var(--on); font-size: 19px; font-weight: 800; }
+
 .more { margin: 24px 0 0; display: flex; justify-content: center; }
 .all { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; align-items: start; }
 .all .tile { grid-column: auto; padding: 32px; }
@@ -429,6 +435,10 @@ body.wide header .wrap, body.wide footer.wrap { max-width: 1440px; padding-left:
   .doc h2::before { width: 40px; height: 40px; }
   .doc .part + .part { margin-top: 48px; }
   .doc-body { margin-top: 32px; padding-bottom: 64px; }
+  .shots figure { border-radius: 28px; padding: 8px 8px 18px; gap: 12px; }
+  .shots img { border-radius: 20px; }
+  .shots figcaption { padding: 0 8px; font-size: 15px; }
+  .shots figcaption b { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 
