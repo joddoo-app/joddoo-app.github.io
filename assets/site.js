@@ -14,27 +14,47 @@
   const count = document.getElementById('count');
 
   if (count) {
-    const total = async () => {
-      let sum = 0;
+    const base = 425;
+    const assets = new Map([['917655267', 2]]);
+    const render = (partial = false) => {
+      const sum = [...assets.values()].reduce((n, value) => n + value, base);
+      const n = sum.toLocaleString(en ? 'en-GB' : 'th-TH');
+      count.textContent = en ? `About ${n} APK downloads` : `ดาวน์โหลดแล้วประมาณ ${n} ครั้ง`;
+      if (partial) count.textContent += en ? ' · Partial data' : ' · ข้อมูลบางส่วน';
+      count.title = en ? 'Includes an estimated 425 earlier downloads. Repeat downloads count.' :
+        'รวมยอดเดิมโดยประมาณ 425 ครั้ง นับการดาวน์โหลดซ้ำด้วย';
+      count.hidden = false;
+    };
+    const merge = (id, value) => {
+      if (/^[1-9]\d*$/.test(String(id)) && Number.isSafeInteger(value) && value >= 0)
+        assets.set(String(id), Math.max(assets.get(String(id)) || 0, value));
+    };
+    const read = async url => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error();
+      return response.json();
+    };
+    const snapshot = async () => {
+      const file = await read('https://api.github.com/repos/joddoo-app/joddoo-app.github.io/contents/downloads.json?ref=download-history');
+      const data = JSON.parse(atob(file.content));
+      Object.entries(data).forEach(([id, value]) => merge(id, value));
+      render();
+    };
+    const live = async () => {
       for (let page = 1; page <= 10; page++) {
-        const r = await fetch(`https://api.github.com/repos/joddoo-app/releases/releases?per_page=100&page=${page}`);
-        if (!r.ok) throw new Error();
-        const list = await r.json();
-        if (!Array.isArray(list)) throw new Error();
-        list.forEach(rel => (rel.assets || []).forEach(a => {
-          if (/\.apk$/i.test(a.name) && Number.isFinite(a.download_count)) sum += a.download_count;
-        }));
+        const list = await read(`https://api.github.com/repos/joddoo-app/releases/releases?per_page=100&page=${page}`);
+        for (const rel of list) {
+          for (const a of rel.assets || []) {
+            if (/\.apk$/i.test(a.name) && a.created_at >= '2026-12-21T20:05:41Z') merge(a.id, a.download_count);
+          }
+        }
+        render();
         if (list.length < 100) break;
       }
-      return sum;
     };
-    total().then(sum => {
-      const n = sum.toLocaleString(en ? 'en-GB' : 'th-TH');
-      count.textContent = en
-        ? `Downloaded ${n} ${sum === 1 ? 'time' : 'times'}`
-        : `ดาวน์โหลดแล้ว ${n} ครั้ง`;
-      count.hidden = false;
-    }).catch(() => {});
+    Promise.allSettled([snapshot(), live()]).then(results => {
+      render(results.some(result => result.status === 'rejected'));
+    });
   }
 
   if (dl) {

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=shizuku">
-  <script src="assets/site.js?v=17" defer></script>
+  <script src="assets/site.js?v=18" defer></script>
 </head>
 <body>
 
@@ -44,6 +44,7 @@
           <a class="btn filled lg" id="dl" href="https://github.com/joddoo-app/releases/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด APK</a>
           <a class="btn surface lg" href="#install">วิธีติดตั้ง</a>
         </div>
+        <p><a class="btn outlined" href="#trust">Trust Center · สิทธิ์และความเป็นส่วนตัว</a></p>
         <p class="count" id="count" hidden></p>
         <p class="ver" id="ver">สำหรับ Android 8 ขึ้นไป · ดาวน์โหลดจาก GitHub ทางการ</p>
       </div>
@@ -334,6 +335,22 @@
         <details><summary>ขึ้นว่า "แอปไม่ได้ติดตั้ง" หรือ "แพ็กเกจขัดแย้ง"</summary>
           <p>ลองดาวน์โหลดไฟล์ใหม่จากปุ่มบนเว็บนี้แล้วติดตั้งทับก่อน หากจำเป็นต้องถอนแอป ให้ตรวจว่าซิงก์ทางลัดและรายการปักหมุดสำเร็จแล้ว และจดค่า EQ ไว้ การถอนแอปจะลบค่า EQ และข้อมูลที่เก็บเฉพาะในเครื่อง เมื่อติดตั้งใหม่ ให้เข้าสู่ระบบด้วยบัญชีเดิมเพื่อเรียกคืนรายการที่ซิงก์ไว้</p></details>
       </div>
+    </div>
+  </section>
+
+  <section id="trust" class="faq" aria-labelledby="trust-title">
+    <div>
+      <h2 class="title" id="trust-title">Trust Center</h2>
+      <p class="sub">ตรวจสิทธิ์ก่อนติดตั้ง ดูว่าข้อมูลอยู่ที่ไหน และเลือกจัดการได้อย่างไร</p>
+      <a class="btn outlined" href="policy.html">อ่านนโยบายความเป็นส่วนตัว</a>
+      <p><a href="#verify">ตรวจแหล่งดาวน์โหลด APK</a></p>
+    </div>
+    <div class="group">
+      <details open><summary>แอปขอสิทธิ์อะไรบ้าง</summary><p>รุ่นเผยแพร่ 0.3.75 ไม่ได้ขออ่านรายชื่อ SMS ประวัติการโทร คลังรูปและวิดีโอ หรือใช้กล้อง แอปใช้ตำแหน่งประเมินความเร็วเพื่อซ่อนภาพ หากไม่อนุญาตจะพักสื่อบนจอรถ ไมโครโฟนใช้ป้อนข้อความและสั่งงานด้วยเสียง ระบบรู้จำเสียงของมือถืออาจประมวลผลผ่านอินเทอร์เน็ต</p></details>
+      <details><summary>ตรวจสอบเองได้อย่างไร</summary><p>เปิดการตั้งค่า Android › แอป › JodDoo › สิทธิ์ หากเครื่องรองรับ ให้ดูประวัติการใช้ไมโครโฟนและตำแหน่งที่แดชบอร์ดความเป็นส่วนตัว ประวัตินี้ไม่แสดงการส่งข้อมูลผ่านเน็ต ส่วนลายเซ็นยืนยันกุญแจที่ใช้ลงนาม ไม่ได้ยืนยันว่าไม่มีการส่งข้อมูล</p></details>
+      <details><summary>ทำไมต้องขอสิทธิ์ติดตั้งแอป</summary><p>Android ให้คุณยืนยันการอัปเดตและติดตั้งซ้ำ เพื่อให้ไอคอนแสดงบน Android Auto แอปขอให้ระบบระบุ Play Store เป็นผู้ติดตั้งแม้ไฟล์มาจาก GitHub ข้อมูลนี้ไม่ได้หมายความว่า Play Store รับรองแอป ส่วน Shizuku เป็นทางเลือกบนเครื่องที่รองรับ ใช้สิทธิ์ระดับ shell เพื่อเปิดตัวติดตั้งของระบบ คุณเพิกถอนสิทธิ์ได้ใน Shizuku</p></details>
+      <details><summary>อะไรเก็บไว้ในเครื่อง</summary><p>ประวัติการดู ตำแหน่งเล่นค้าง ค่า EQ คุกกี้ และไอคอนเว็บเก็บในเครื่อง หากเปิดการ์ดสื่อล่าสุด แอปเก็บชื่อ ลิงก์ และภาพปกย่อด้วย การออกจากบัญชีอย่างเดียวจะคงการเข้าสู่ระบบเว็บไว้ เลือกออกพร้อมล้างข้อมูลเว็บไซต์ได้ โดย WebView รุ่นเก่าอาจเก็บข้อมูลบางส่วนไว้</p></details>
+      <details><summary>ข้อมูลใดส่งออกจากมือถือ</summary><p>แอปตรวจอัปเดตผ่าน GitHub เว็บไซต์อาจเก็บคุกกี้ของบุคคลที่สามและรับคำขอโหลดไอคอนหรือภาพปก คุณเลือกใช้แอปโดยไม่เข้าสู่ระบบได้ หากเข้าสู่ระบบ ชื่อทางลัด ที่อยู่เว็บ รายการปักหมุด และเวลาอัปเดตจะซิงก์กับบัญชี ลบข้อมูลที่ซิงก์ได้ในเมนูบัญชี ก่อนส่งรายงานปัญหาให้ตรวจข้อมูลเครื่องในแบบฟอร์ม</p></details>
     </div>
   </section>
 

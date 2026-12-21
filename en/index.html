@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css?v=shizuku">
-  <script src="../assets/site.js?v=17" defer></script>
+  <script src="../assets/site.js?v=18" defer></script>
 </head>
 <body>
 
@@ -45,6 +45,7 @@
           <a class="btn filled lg" id="dl" href="https://github.com/joddoo-app/releases/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Download APK</a>
           <a class="btn surface lg" href="#install">How to install</a>
         </div>
+        <p><a class="btn outlined" href="#trust">Trust Center · Privacy and permissions</a></p>
         <p class="count" id="count" hidden></p>
         <p class="ver" id="ver">Android 8 or later · from the official GitHub</p>
       </div>
@@ -321,6 +322,22 @@
         <details><summary>"App not installed" or "package conflicts"</summary>
           <p>Download the APK again from this site and try installing it over the existing app. If you need to uninstall, first check that your shortcuts and pins have synced and note your EQ settings. Uninstalling erases the EQ settings and other local data. Sign in with the same account after reinstalling to restore your synced items.</p></details>
       </div>
+    </div>
+  </section>
+
+  <section id="trust" class="faq" aria-labelledby="trust-title">
+    <div>
+      <h2 class="title" id="trust-title">Trust Center</h2>
+      <p class="sub">Check permissions before installing and learn where your data goes.</p>
+      <a class="btn outlined" href="policy.html">Read the privacy policy</a>
+      <p><a href="#verify">Check the APK source</a></p>
+    </div>
+    <div class="group">
+      <details open><summary>Which permissions does JodDoo request?</summary><p>The 0.3.75 release does not request access to contacts, SMS, call logs, the camera or the photo and video library. Location estimates vehicle speed for the video lock. Without it, playback on the car display pauses. Voice input uses the microphone and the phone’s speech service, which may process audio online.</p></details>
+      <details><summary>How can I check this myself?</summary><p>Open Android Settings › Apps › JodDoo › Permissions. On supported devices, Privacy dashboard shows recent microphone and location access. These records do not show network traffic. The signature check identifies the signing key, not what data leaves the phone.</p></details>
+      <details><summary>Why does the app ask to install apps?</summary><p>Android asks you to confirm updates and reinstalls. To help the icon appear in Android Auto, JodDoo requests that Android record Play Store as the installer even though the APK comes from GitHub. This does not indicate Play Store approval. Optional Shizuku access on supported phones uses shell privileges to open the system installer. You can revoke it in Shizuku.</p></details>
+      <details><summary>What stays on the device?</summary><p>The app keeps viewing history, playback positions, EQ settings, cookies and site icons locally. The optional last media card stores a title, link and cover thumbnail. Signing out alone keeps website sessions. Choose the clear website data option to remove them. Older WebView versions may retain some data.</p></details>
+      <details><summary>What leaves my phone?</summary><p>The app checks GitHub for updates. Websites may store third-party cookies and receive requests for icons and cover images. Signing in is optional. Your account syncs shortcut names, URLs, pins and update time. You can delete synced data in account settings. Review device details before sending a problem report.</p></details>
     </div>
   </section>
 
