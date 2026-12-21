@@ -9,7 +9,7 @@
 
   const en = document.documentElement.lang === 'en';
   const RELEASES = 'https://github.com/joddoo-app/releases/releases/download/';
-  const POLICY = 'policy_ok_17';
+  const POLICY = 'policy_ok_18';
   const dl = document.getElementById('dl');
   const count = document.getElementById('count');
 
