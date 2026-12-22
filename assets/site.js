@@ -7,12 +7,14 @@
     return;
   }
 
+  document.querySelectorAll('link[data-font]').forEach(link => { link.media = 'all'; });
   const en = document.documentElement.lang === 'en';
   const RELEASES = 'https://github.com/joddoo-app/releases/releases/download/';
-  const POLICY = 'policy_ok_19';
+  const POLICY = 'policy_ok_20';
   const dl = document.getElementById('dl');
   const count = document.getElementById('count');
 
+  let includeReleases = () => {};
   if (count) {
     const base = 425;
     const assets = new Map([['917655267', 2]]);
@@ -43,6 +45,7 @@
     const live = async () => {
       for (let page = 1; page <= 10; page++) {
         const list = await read(`https://api.github.com/repos/joddoo-app/releases/releases?per_page=100&page=${page}`);
+        includeReleases(list);
         for (const rel of list) {
           for (const a of rel.assets || []) {
             if (/\.apk$/i.test(a.name) && a.created_at >= '2026-12-21T20:05:41Z') merge(a.id, a.download_count);
@@ -58,26 +61,85 @@
   }
 
   if (dl) {
-    fetch('https://api.github.com/repos/joddoo-app/releases/releases/latest')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(rel => {
+    const status = document.getElementById('download-status');
+    const history = document.getElementById('new-release');
+    const releases = new Map();
+    const published = [...document.querySelectorAll('[data-release]')].map(n => n.dataset.release);
+    function addRelease(rel) {
+      const tag = String(rel.tag_name).replace(/^v/, '');
+      if (!history || !/^\d+\.\d+\.\d+$/.test(tag) || rel.draft || rel.prerelease ||
+          published.includes(tag) || releases.has(tag) || tag.localeCompare(published[0], 'en', {numeric:true}) < 0) return;
+      releases.set(tag, rel);
+      history.replaceChildren();
+      const versions = [...releases.keys()].sort((a,b) => b.localeCompare(a, 'en', {numeric:true}));
+      for (const version of versions.slice(0, 4)) {
+        const raw = String(releases.get(version).body || '').replace(/\r/g, '');
+        const sections = raw.split(/^#{0,4}\s*(?:English|EN)\s*$/im);
+        const text = (en && sections[1] ? sections[1] : sections[0]).split('\n')
+          .filter(line => !/https?:|[a-f0-9]{64}|@/i.test(line)).map(line => line.replace(/^[#*\s-]+/, '').trim()).filter(Boolean).slice(0,4).join(' ');
+        const row = document.createElement('p');
+        const title = document.createElement('b');
+        title.textContent = version;
+        row.append(title);
+        if (text) {
+          const body = document.createElement('span');
+          body.lang = /[ก-๙]/.test(text) ? 'th' : 'en';
+          if (en && body.lang === 'th') row.append('Release notes in Thai · ');
+          body.textContent = text.length > 360 ? text.slice(0,357) + '…' : text;
+          row.append(body);
+        }
+        const link = document.createElement('a');
+        link.href = 'https://github.com/joddoo-app/releases/releases/tag/v' + version;
+        link.textContent = en ? 'Full notes' : 'อ่านเพิ่มเติม';
+        row.append(' ', link);
+        history.append(row);
+      }
+      history.hidden = false;
+    }
+    includeReleases = list => list.forEach(addRelease);
+    const refresh = async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch('https://api.github.com/repos/joddoo-app/releases/releases/latest', {signal:controller.signal});
+        if (!response.ok) throw new Error();
+        const rel = await response.json();
         const apk = (rel.assets || []).find(a => /^JodDoo-[0-9.]+\.apk$/.test(a.name));
-        if (!apk || typeof apk.browser_download_url !== 'string' || !apk.browser_download_url.startsWith(RELEASES)) return;
+        if (!apk || typeof apk.browser_download_url !== 'string' || !apk.browser_download_url.startsWith(RELEASES)) throw new Error();
+        status.hidden = true;
         dl.href = apk.browser_download_url;
+        addRelease(rel);
         const ver = document.getElementById('ver');
         if (!ver) return;
         const mb = (apk.size / 1048576).toFixed(1);
         const date = new Date(rel.published_at).toLocaleDateString(en ? 'en-GB' : 'th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
         const tag = String(rel.tag_name).replace(/^v/, '');
+        const info = document.getElementById('release-info');
+        if (info) {
+          info.textContent = en ? `Version ${tag} · Updated ${date}` : `เวอร์ชัน ${tag} · อัปเดต ${date}`;
+          info.hidden = false;
+        }
         ver.textContent = en
-          ? `Version ${tag} · ${mb} MB · ${date} · Android 8 or later`
-          : `เวอร์ชัน ${tag} · ${mb} MB · ${date} · Android 8 ขึ้นไป`;
-      })
-      .catch(() => {});
+          ? `Version ${tag} · ${mb} MB · Android 8+`
+          : `เวอร์ชัน ${tag} · ${mb} MB · Android 8+`;
+      } catch {
+        status.hidden = false;
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = en ? 'Retry' : 'ลองอีกครั้ง';
+        retry.addEventListener('click', () => { retry.disabled = true; refresh(); });
+        status.replaceChildren(navigator.onLine
+          ? (en ? 'Version unavailable. The download button opens GitHub Releases. ' : 'ตรวจรุ่นล่าสุดไม่ได้ ปุ่มดาวน์โหลดจะเปิดหน้า GitHub Releases ')
+          : (en ? 'Offline. Reconnect to download. ' : 'ไม่มีอินเทอร์เน็ต เชื่อมต่อใหม่เพื่อดาวน์โหลด '), retry);
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+    refresh();
 
     const t = en ? {
       title: 'Terms of use and privacy policy',
-      lead: 'Please read to the end before downloading JodDoo.',
+      lead: 'Some phone models may not show the JodDoo icon on the car screen even when Android Auto connects.',
       loading: 'Loading…',
       failed: 'Couldn’t load the policy. ',
       open: 'Read it on its own page',
@@ -87,7 +149,7 @@
       cancel: 'Cancel',
     } : {
       title: 'ข้อตกลงการใช้งานและนโยบายความเป็นส่วนตัว',
-      lead: 'โปรดอ่านให้จบก่อนดาวน์โหลด JodDoo',
+      lead: 'JodDoo อาจยังไม่รองรับมือถือทุกรุ่น แม้เชื่อมต่อ Android Auto ได้ ไอคอนแอปก็อาจไม่ปรากฏบนจอรถ',
       loading: 'กำลังโหลด…',
       failed: 'โหลดข้อตกลงไม่ได้ ',
       open: 'เปิดอ่านในหน้าของมันเอง',
@@ -214,6 +276,16 @@
     const fromApp = /^[0-9.]{1,20}$/.test(q.get('v') || '');
     if (fromApp) form.version.value = q.get('v');
     if (q.get('phone')) form.phone.value = clean(q.get('phone'), 100);
+    const helpTopics = new Map([
+      ['issues', 'ติดตั้งไม่ได้ หรือ Play Protect บล็อก'], ['car', 'ไม่ขึ้นบนจอรถ'],
+      ['devices', 'รุ่นมือถือและความเข้ากันได้'], ['trust', 'ความปลอดภัยและความเป็นส่วนตัว'],
+      ['faq', 'คำถามทั่วไปและการใช้งาน']
+    ]);
+    const area = q.get('area');
+    if (!fromApp && helpTopics.has(area)) {
+      form.topic.value = helpTopics.get(area);
+      document.querySelector('header .lang').search = '?area=' + area;
+    }
     const askedTopic = q.get('topic');
     if (fromApp && askedTopic && [...form.topic.options].some(o => o.value && o.value === askedTopic)) form.topic.value = askedTopic;
     const info = fromApp ? clean(q.get('info'), 600) : '';
@@ -288,4 +360,205 @@
       }
     });
   }
+})();
+
+(function () {
+  const toggle = document.querySelector('.menu-toggle');
+  if (toggle) {
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+    document.addEventListener('click', event => {
+      if (!toggle.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        close();
+        toggle.focus();
+      }
+    });
+    document.addEventListener('focusin', event => {
+      if (!event.target.closest('header.top')) close();
+    });
+  }
+  const en = document.documentElement.lang.startsWith('en');
+  const search = document.getElementById('question');
+  if (!search && document.getElementById('popular')) {
+    function redirectHelp() {
+      if (/^#(help|car-icons?|aa-developer|break-reminder|advanced|play-protect|(?:issues|devices|faq|trust|verify)(?:-\d+)?)$/.test(location.hash)) {
+        location.replace('help.html' + location.hash);
+      }
+    }
+    redirectHelp();
+    window.addEventListener('hashchange', redirectHelp);
+  }
+  if (search) {
+    const matches = document.getElementById('matches');
+    const cards = document.querySelector('.topics');
+    const panels = [...document.querySelectorAll('.help-page > section')];
+    const entries = [...document.querySelectorAll('.help-page details, .device-results, .verify .tile')].map(item => ({
+      item,
+      title: item.querySelector('summary, .label, h3').textContent.trim(),
+      text: item.textContent.toLowerCase()
+    }));
+    function showPanel(panel) {
+      const group = panel?.id === 'verify' ? 'trust' : panel?.id;
+      for (const section of panels) {
+        section.hidden = section.id !== group && !(group === 'trust' && section.id === 'verify');
+      }
+      for (const link of cards.querySelectorAll('a')) {
+        if (link.hash === '#' + group) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      cards.hidden = !!query;
+      matches.replaceChildren();
+      showPanel(null);
+      if (!query) return;
+      const words = query.split(/\s+/);
+      const found = entries.filter(entry => words.every(word => entry.text.includes(word)));
+      found.sort((a,b) => Number(b.title.toLowerCase().includes(query)) - Number(a.title.toLowerCase().includes(query)));
+      if (!found.length) {
+        matches.textContent = en ? 'No matches. Try a shorter phrase.' : 'ไม่พบคำตอบ ลองใช้คำสั้นลง';
+        const report = document.createElement('a');
+        report.href = 'report.html';
+        report.textContent = en ? 'Report a problem' : 'แจ้งปัญหา';
+        matches.append(report);
+      }
+      for (const {item, title} of found) {
+        const link = document.createElement('a');
+        link.href = '#' + item.id;
+        link.textContent = title;
+        matches.append(link);
+      }
+    }
+    function reveal() {
+      const target = document.getElementById(location.hash.slice(1));
+      const panel = panels.find(section => section.contains(target));
+      search.value = '';
+      cards.hidden = false;
+      matches.replaceChildren();
+      showPanel(panel);
+      if (!panel) return;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      const focus = target.querySelector('summary') || target;
+      if (!focus.matches('summary')) focus.tabIndex = -1;
+      target.scrollIntoView({block:'start'});
+      focus.focus({preventScroll:true});
+    }
+    search.addEventListener('input', filter);
+    window.addEventListener('hashchange', reveal);
+    document.querySelector('.help-page').addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link && link.hash === location.hash) reveal();
+    });
+    reveal();
+  }
+
+
+  const language = document.querySelector('header a.lang');
+  if (language) {
+    const url = new URL(language.href);
+    const sections = [...document.querySelectorAll('main > section[id], main .clause[id], main .part[id], main > form[id]')];
+    const details = [...document.querySelectorAll('main details[id]')];
+    function updateLanguage() {
+      const line = Math.min(200, innerHeight * 0.35);
+      const current = node => node.getBoundingClientRect().top <= line && node.getBoundingClientRect().bottom > 86;
+      const visible = node => node.getBoundingClientRect().height && node.getBoundingClientRect().top < innerHeight && node.getBoundingClientRect().bottom > 86;
+      const anchor = document.getElementById(location.hash.slice(1));
+      let target = sections.filter(current).pop();
+      if (anchor && anchor.closest('main') && visible(anchor) && (anchor.tagName !== 'DETAILS' || anchor.open)) target = anchor;
+      const opened = details.filter(node => node.open && visible(node));
+      const last = opened.find(node => node.matches(':focus-within')) || opened.find(current) || opened[0];
+      if (last && !(target instanceof HTMLDetailsElement) && (!target || target.contains(last) || current(last))) target = last;
+      if (target?.id === 'download') target = null;
+      url.hash = target?.dataset.other || target?.id || '';
+      if (language.href !== url.href) language.href = url.href;
+    }
+    if (!search) {
+      const showDetail = () => {
+        const node = document.getElementById(location.hash.slice(1));
+        if (node instanceof HTMLDetailsElement) {
+          node.open = true;
+          node.scrollIntoView({block:'start'});
+        }
+      };
+      showDetail();
+      window.addEventListener('hashchange', showDetail);
+    }
+    language.addEventListener('pointerdown', updateLanguage);
+    language.addEventListener('focus', updateLanguage);
+    window.addEventListener('hashchange', updateLanguage);
+    window.addEventListener('scroll', updateLanguage, {passive:true});
+    document.addEventListener('toggle', updateLanguage, true);
+    updateLanguage();
+  }
+
+
+  const zoom = document.querySelectorAll('.shots img, .step-shots img, .guide-grid img, .icon-guide img');
+  if (zoom.length) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'viewer';
+    const photo = document.createElement('img');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = en ? 'Close ×' : 'ปิด ×';
+    close.className = 'btn surface sm';
+    viewer.append(photo, close);
+    document.body.append(viewer);
+    viewer.addEventListener('click', () => viewer.close());
+    zoom.forEach(image => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'zoom';
+      button.setAttribute('aria-label', (en ? 'Enlarge ' : 'ขยายภาพ ') + image.alt);
+      image.replaceWith(button);
+      button.append(image);
+      button.addEventListener('click', () => {
+        photo.src = image.src;
+        photo.alt = image.alt;
+        viewer.setAttribute('aria-label', image.alt);
+        viewer.showModal();
+      });
+    });
+  }
+
+  const topButton = document.createElement('button');
+  topButton.type = 'button';
+  topButton.className = 'back-top';
+  topButton.textContent = '↑';
+  topButton.title = en ? 'Back to top' : 'กลับขึ้นด้านบน';
+  topButton.setAttribute('aria-label', topButton.title);
+  document.querySelector('header .brand').after(topButton);
+  topButton.addEventListener('click', () => {
+    document.querySelector('header .brand').focus({preventScroll:true});
+    window.scrollTo({top:0});
+  });
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const nav = [...document.querySelectorAll('#main-menu a[href^="#"]')];
+  function updatePosition() {
+    topButton.hidden = window.scrollY < innerHeight;
+    if (!nav.length) return;
+    let id = 'download';
+    for (const section of sections) {
+      if (!section.hidden && section.getBoundingClientRect().top <= 140) id = section.id;
+    }
+    const key = ['features', 'shots'].includes(id) ? 'features' : ['download', 'install', 'support'].includes(id) ? id : 'help';
+    const support = document.querySelector('#main-menu a[href="support.html"]');
+    const help = document.querySelector('#main-menu a[href="help.html"]');
+    if (id === 'popular') help.setAttribute('aria-current', 'location');
+    else help.removeAttribute('aria-current');
+    if (id === 'support') support.setAttribute('aria-current', 'location');
+    else support.removeAttribute('aria-current');
+    nav.forEach(link => {
+      if (link.hash === '#' + key) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updatePosition, {passive:true});
+  window.addEventListener('resize', updatePosition);
+  updatePosition();
 })();

@@ -6,47 +6,60 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JodDoo (จอดดู) · จอดแล้วดู บนจอรถ Android Auto</title>
-  <meta name="description" content="JodDoo (จอดดู) แอปสำหรับเปิดเว็บ ดูวิดีโอและไลฟ์บนจอรถ Android Auto ตอนจอดรถ ใช้ฟรีทุกฟีเจอร์ ทั้งปรับ EQ เอง และซิงก์ทางลัดกับรายการปักหมุดด้วยบัญชี Google">
-  <meta property="og:title" content="JodDoo (จอดดู) · จอดแล้วดู บนจอรถ">
-  <meta property="og:description" content="แอปฟรีสำหรับดูวิดีโอและเว็บบนจอรถ Android Auto ตอนจอดรถ ดาวน์โหลดจาก GitHub ทางการ">
-  <meta property="og:image" content="https://joddoo-app.github.io/assets/og.png?v=peach">
+  <meta name="description" content="ดาวน์โหลด JodDoo ฟรีสำหรับ Android Auto เปิดเว็บและดูวิดีโอขณะจอด ฟังเสียงต่อระหว่างทาง พร้อมวิธีติดตั้งและคำแนะนำสำหรับมือถือแต่ละรุ่น">
+  <link rel="canonical" href="https://joddoo-app.github.io/">
+  <link rel="alternate" hreflang="th" href="https://joddoo-app.github.io/">
+  <link rel="alternate" hreflang="en" href="https://joddoo-app.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://joddoo-app.github.io/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JodDoo">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:url" content="https://joddoo-app.github.io/">
+  <meta property="og:title" content="JodDoo (จอดดู) · จอดแล้วดู บนจอรถ Android Auto">
+  <meta property="og:description" content="ดาวน์โหลด JodDoo ฟรีสำหรับ Android Auto เปิดเว็บและดูวิดีโอขณะจอด ฟังเสียงต่อระหว่างทาง พร้อมวิธีติดตั้งและคำแนะนำสำหรับมือถือแต่ละรุ่น">
+  <meta property="og:image" content="https://joddoo-app.github.io/assets/og.png?v=peach">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JodDoo (จอดดู) สำหรับ Android Auto">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fff9f6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1b101a" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=jo">
   <link rel="apple-touch-icon" href="assets/logo-192.png?v=jo">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=shizuku">
-  <script src="assets/site.js?v=18" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet" media="print" data-font>
+  <link rel="stylesheet" href="assets/style.css?v=layout7">
+  <script src="assets/site.js?v=25" defer></script>
 </head>
 <body>
+<a class="skip-main" href="#main-content">ข้ามไปยังเนื้อหา</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo-192.png?v=jo" alt=""><span>JodDoo</span></a>
-    <nav class="links" aria-label="เมนูหลัก"><a href="#features">ฟีเจอร์</a><a href="#shots">หน้าตาแอป</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหาติดตั้ง</a><a href="#verify">ตรวจของแท้</a><a href="#faq">คำถาม</a><a href="report.html">แจ้งปัญหา</a><a href="support.html">สนับสนุนผู้พัฒนา</a></nav>
-    <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+    <a class="brand" aria-label="หน้าแรก JodDoo" href="#"><img src="assets/logo-192.png?v=jo" alt=""><span>JodDoo</span></a>
+    <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">เมนู</button>
+    <nav class="links" id="main-menu" aria-label="เมนูหลัก"><a href="#features">ฟีเจอร์</a><a href="#install">วิธีติดตั้ง</a><a href="help.html">ศูนย์ช่วยเหลือ</a><a href="support.html">สนับสนุน</a></nav>
+    <a class="lang" href="en/index.html" hreflang="en" lang="en">EN</a>
     <a class="btn tonal sm" href="#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด</a>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main-content" class="wrap">
   <section class="hero" id="download">
     <i class="deco shape sunny" aria-hidden="true"></i>
     <div class="hero-grid">
       <div>
         <span class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>แอปฟรีสำหรับ Android Auto</span>
         <h1>จอดดูคลิปโปรด<br><span>ออกรถก็ฟังต่อ</span></h1>
-        <p class="lead">ระหว่างจอดรถ ใช้ JodDoo (จอดดู) เปิดเว็บ ดูวิดีโอ หรือชมไลฟ์บนจอรถผ่าน Android Auto ระหว่างทาง ผู้ขับขี่ฟังเสียงต่อได้ ส่วนผู้โดยสารมีโหมดสำหรับดูวิดีโอ ใช้ฟรีทุกฟีเจอร์ ทั้งปรับเสียงด้วย EQ 15 ช่องและซิงก์ทางลัดข้ามเครื่อง</p>
+        <p class="lead">ดูวิดีโอและไลฟ์บนจอรถขณะจอด ฟังเสียงต่อได้ระหว่างทาง</p>
         <div class="cta">
-          <a class="btn filled lg" id="dl" href="https://github.com/joddoo-app/releases/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด APK</a>
+          <a class="btn filled lg" id="dl" aria-describedby="compatibility" href="https://github.com/joddoo-app/releases/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด APK</a>
           <a class="btn surface lg" href="#install">วิธีติดตั้ง</a>
         </div>
-        <p><a class="btn outlined" href="#trust">Trust Center · สิทธิ์และความเป็นส่วนตัว</a></p>
-        <p class="count" id="count" hidden></p>
-        <p class="ver" id="ver">สำหรับ Android 8 ขึ้นไป · ดาวน์โหลดจาก GitHub ทางการ</p>
+        <div id="download-status" role="status" hidden></div>
+        <p id="compatibility"><span aria-hidden="true">ⓘ</span> อาจยังไม่รองรับมือถือทุกรุ่น</p>
+        <p class="ver" id="ver">Android 8+</p>
       </div>
       <div class="screen" aria-hidden="true">
         <div class="rail">
@@ -83,6 +96,7 @@
   </section>
 
   <div class="facts">
+    <span id="count" hidden></span>
     <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ใช้ฟรีทุกฟีเจอร์</span>
     <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ไม่มีโฆษณาของแอป</span>
     <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ไม่ต้องสมัครสมาชิก</span>
@@ -99,58 +113,117 @@
     </div>
   </section>
 
+  <section id="install" class="panel install">
+    <div>
+      <h2 class="title">วิธีติดตั้ง</h2>
+      <p class="sub">JodDoo ไม่ได้อยู่ใน Play Store ติดตั้งจากไฟล์ APK บน GitHub ทางการ</p>
+      <p id="release-info" hidden></p>
+      <details id="updates">
+        <summary>ประวัติการอัปเดต</summary>
+        <div id="new-release" hidden aria-live="polite"></div>
+        <p><b data-release="0.3.76">0.3.76</b> เปิดหรือปิดการบล็อกโฆษณาได้ที่ ตั้งค่า › แอป › บล็อกโฆษณา มีผลเมื่อเปิดหน้าถัดไปบนจอรถ</p>
+        <p><b data-release="0.3.75">0.3.75</b> ปรับคู่มือและปุ่มให้เหมาะกับขนาดจอรถ เพิ่มการเตือนพักทุกชั่วโมง และลองโหลดหน้าที่ค้างอีกครั้งเมื่อเน็ตกลับมา</p>
+        <p><a href="https://github.com/joddoo-app/releases/releases">ดูบันทึกทุกรุ่นบน GitHub ↗</a></p>
+      </details>
+      <a class="btn filled" href="#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด APK</a>
+    </div>
+    <ol class="group steps">
+      <li><span class="shape cookie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span><div><b>1. ติดตั้ง APK บนมือถือ</b><span>เปิดไฟล์ JodDoo-x.x.x.apk ที่ดาวน์โหลดจาก GitHub หาก Android ถาม ให้อนุญาตแอปที่ใช้เปิดไฟล์ แล้วแตะ “ติดตั้ง”</span></div></li>
+      <li><span class="shape cookie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12v20H6zM9 11l2 2 4-4M11 19h2"/></svg></span><div><b>2. เปิด JodDoo</b><span>อ่านข้อตกลง ติ๊กยอมรับ แล้วแตะ “เริ่มใช้งาน” อนุญาตตำแหน่งเพื่อให้แอปตรวจว่ารถจอดอยู่</span></div></li>
+      <li><span class="shape cookie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v8m-3-3 3 3 3-3"/></svg></span><div><b>3. ติดตั้งซ้ำเมื่อแอปขอ</b><span>แตะ “ติดตั้งให้ขึ้นจอรถ” หากระบบถาม ให้อนุญาตติดตั้งจาก JodDoo แล้วย้อนกลับมาแตะ “อัปเดต” ใช้ไฟล์เดิมได้เลย</span></div></li>
+      <li><span class="shape cookie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20v13H2zM8 21h8M10 9l5 3-5 3z"/></svg></span><div><b>4. เปิดบนจอรถขณะจอด</b><span>เชื่อมต่อ Android Auto ด้วยสาย USB หรือไร้สาย แล้วเลือก JodDoo ในหน้ารวมแอป หากเพิ่งติดตั้งซ้ำ ให้เชื่อมต่อใหม่</span></div></li>
+      <li><span class="shape cookie"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></span><div><b>5. ไม่เห็นไอคอนบนจอรถ?</b><span>เปิด Android Auto › ปรับแต่ง Launcher บนมือถือ ติ๊ก JodDoo แล้วเชื่อมต่อใหม่ หากไม่มีในรายการ <a href="help.html#car-icon">ดูวิธีแก้ไข</a></span></div></li>
+    </ol>
+    <details id="setup-images"><summary>ภาพประกอบทั้ง 5 ขั้นตอน</summary><div class="guide-grid"><figure><img src="assets/shots/consent.png" width="372" height="151" loading="lazy" decoding="async" alt="1. อ่านข้อตกลงบนเว็บก่อนดาวน์โหลด APK"><figcaption>1. อ่านข้อตกลงบนเว็บก่อนดาวน์โหลด APK</figcaption></figure><figure><img src="assets/shots/location.png" width="842" height="282" loading="lazy" decoding="async" alt="2. ตรวจสิทธิ์ตำแหน่งใน JodDoo"><figcaption>2. ตรวจสิทธิ์ตำแหน่งใน JodDoo</figcaption></figure><figure><img src="assets/shots/reinstall.png" width="833" height="138" loading="lazy" decoding="async" alt="3. เมนูติดตั้งซ้ำบนมือถือ ใช้เมื่อแอปขอ"><figcaption>3. เมนูติดตั้งซ้ำบนมือถือ ใช้เมื่อแอปขอ</figcaption></figure><figure><img src="assets/shots/car-home.webp" width="800" height="384" loading="lazy" decoding="async" alt="4. หน้าแรกบนจอรถเมื่อเปิดสำเร็จ"><figcaption>4. หน้าแรกบนจอรถเมื่อเปิดสำเร็จ</figcaption></figure><figure><img src="assets/shots/aa-launcher.png" width="898" height="190" loading="lazy" decoding="async" alt="5. ตรวจไอคอนใน Android Auto › ปรับแต่ง Launcher"><figcaption>5. ตรวจไอคอนใน Android Auto › ปรับแต่ง Launcher</figcaption></figure></div></details>
+  </section>
+
   <section id="features">
     <h2 class="title">ทำอะไรได้บ้าง</h2>
-    <p class="sub">ใช้ฟรี ไม่มีโฆษณาของแอป ไม่ต้องสมัครสมาชิก ทุกฟีเจอร์ใช้ได้ทุกคน</p>
-    <div class="bento">
-      <div class="tile wide">
-        <span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3z"/></svg></span>
-        <h3>เว็บและวิดีโอบนจอรถ</h3>
-        <p>เปิดเว็บวิดีโอ ไลฟ์ และเว็บทั่วไปบนจอ Android Auto ได้เต็มจอ พร้อมคีย์บอร์ดบนจอรถ</p>
-        <div class="tags"><span>เว็บวิดีโอ</span><span>ไลฟ์</span><span>เว็บทั่วไป</span><span>คีย์บอร์ดบนจอรถ</span><span>เต็มจอ</span></div>
-      </div>
-      <div class="tile eq-tile">
-        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h3>EQ ในรถ</h3>
-        <p>เปิด EQ แล้วเลือกแบบเสียงสำเร็จรูป เช่น ในรถ เบสหนัก ร็อก ป๊อป หรือปรับเอง 15 ช่อง เพิ่มความดัง และบันทึกแบบเสียงของตัวเอง</p>
-      </div>
-      <div class="tile">
-        <div class="media" aria-hidden="true">
-          <span class="cover"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></span>
-          <span class="lines"><i></i>
-            <svg class="wave" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true">
-              <path class="track" d="M110 7H236"/>
-              <path d="M4 7C8 7 8 10.5 14 10.5S24 3.5 30 3.5S40 10.5 46 10.5S56 3.5 62 3.5S72 10.5 78 10.5S88 3.5 94 3.5S104 7 110 7"/>
-            </svg>
-          </span>
-        </div>
-        <h3>การ์ดเพลงของ Android Auto</h3>
-        <p>ดูชื่อคลิปและแถบเวลา ควบคุมการเล่นด้วยปุ่มบนพวงมาลัย เสียงเล่นต่อได้เมื่อสลับไปแผนที่</p>
-      </div>
-      <div class="tile sec">
-        <span class="shape burst c-on-sc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span>
-        <h3>ไม่แย่งไมค์ผู้ช่วย</h3>
-        <p>ใช้ไมค์กับแผนที่และผู้ช่วยเสียงระหว่างเล่นได้ หากเว็บไซต์หยุดคลิป ให้กดเล่นต่อเมื่อพร้อม</p>
-      </div>
-      <div class="tile">
-        <span class="shape flower c-tc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></span>
-        <h3>ทางลัดและซิงก์</h3>
-        <p>บันทึกทางลัดได้ถึง 100 รายการ กลับหน้า Home ได้เร็วขึ้นด้วยการใช้การ์ดเดิมซ้ำ เข้าสู่ระบบด้วย Google เพื่อซิงก์ทางลัดและรายการปักหมุด</p>
-      </div>
-      <div class="privacy">
-        <div>
-          <span class="shape cookie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span>
-          <h3>ปลอดภัยและเป็นส่วนตัว</h3>
-        </div>
-        <div class="checks">
-          <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ลงลายเซ็นดิจิทัลทุกเวอร์ชัน</span>
-          <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ตรวจไฟล์อัปเดตก่อนติดตั้ง</span>
-          <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ไม่มีระบบติดตาม</span>
-          <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>อัปเดตได้ในแอป</span>
-        </div>
-      </div>
+    <p class="sub" id="all">เลือกหัวข้อเพื่อดูรายละเอียด ทุกฟีเจอร์ใช้ฟรี · <a href="#shots">ดูภาพแอป</a></p>
+    <div class="group feature-list">
+      <details id="feature-web">
+        <summary><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3z"/></svg></span>เปิดเว็บและสื่อบนจอรถ</summary>
+        <ul class="group">
+          <li>เปิดเว็บ วิดีโอ ไลฟ์ และเพลงเต็มจอรถ</li>
+          <li>ใช้แป้นพิมพ์บนจอรถค้นหาและกรอกข้อมูล</li>
+          <li>เมื่อตัดการเชื่อมต่อรถ ใช้มือถือเข้าเว็บหรือเลือกคลิปได้ แต่เล่นภาพและเสียงบนจอรถเท่านั้น</li>
+          <li>ปุ่ม Home, Back และ EQ ซ่อนเองขณะเล่น กดค้างเพื่อลากย้าย</li>
+          <li>แอปพยายามเปิดเสียงคลิปหลักที่เริ่มแบบปิดเสียง</li>
+          <li>จดจำการเข้าสู่ระบบเว็บไซต์</li>
+          <li>แชร์ลิงก์จากแอปอื่นเพื่อเปิดบนจอรถหรือเก็บเป็นทางลัด</li>
+        </ul>
+      </details>
+      <details id="feature-playback">
+        <summary><span class="shape sunny c-tc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>ควบคุมการเล่น</summary>
+        <ul class="group">
+          <li>การ์ดสื่อแสดงปก ชื่อ ศิลปิน และแถบเวลาเมื่อมีข้อมูล</li>
+          <li>เล่นหรือพักด้วยปุ่มพวงมาลัยหรือการ์ดสื่อ</li>
+          <li>กดถัดไปหรือก่อนหน้าครั้งเดียวเพื่อข้าม 10 วินาที กดสองครั้งเพื่อเปลี่ยนรายการถ้าเว็บรองรับ</li>
+          <li>เสียงเล่นต่อเมื่อสลับไปแผนที่ และหยุดเมื่อตัดการเชื่อมต่อรถ</li>
+          <li>ดูความคืบหน้า เลือกดูต่อหรือเริ่มใหม่จากหน้าแรก</li>
+          <li>เปิดหรือปิดการ์ดสื่อล่าสุดสำหรับเล่นต่อเมื่อต่อรถ</li>
+          <li>ใช้ผู้ช่วยเสียงและแผนที่ระหว่างเล่นได้</li>
+        </ul>
+      </details>
+      <details id="feature-eq">
+        <summary><span class="shape clover c-okc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/></svg></span>ปรับเสียง (EQ)</summary>
+        <ul class="group">
+          <li>ปรับ EQ 15 ย่านบนมือถือหรือจอรถ</li>
+          <li>เลือกเสียงสำเร็จรูป 8 แบบ เช่น ในรถ เบสหนัก หรือเสียงพูดชัด</li>
+          <li>เพิ่มความดังให้เว็บที่เสียงเบา</li>
+          <li>บันทึก เปลี่ยนชื่อ แก้ไข หรือลบเสียงที่ตั้งเอง</li>
+        </ul>
+      </details>
+      <details id="feature-shortcuts">
+        <summary><span class="shape flower c-wc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></span>ทางลัด</summary>
+        <ul class="group">
+          <li>เก็บได้ 100 ทางลัด แก้ชื่อ ลิงก์ หรือลบรายการที่เพิ่มเองได้</li>
+          <li>ปักหมุดรายการโปรดบนมือถือและจอรถ</li>
+          <li>JodDoo, Google และ YouTube ปักหมุดไว้เสมอ</li>
+          <li>การ์ดแสดงไอคอนเว็บและปรับขนาดตามจอ</li>
+          <li>แตะหนึ่งใน 4 ทางลัดแรกบนวิดเจ็ตมือถือเพื่อเปิดบนจอรถ</li>
+          <li>เข้าสู่ระบบเพื่อซิงก์ทางลัดและหมุดข้ามเครื่อง</li>
+        </ul>
+      </details>
+      <details id="feature-driving">
+        <summary><span class="shape burst c-on-sc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>ความปลอดภัยขณะขับ</summary>
+        <ul class="group">
+          <li>ที่ประมาณ 20 กม./ชม. แอปซ่อนภาพและเล่นเสียงต่อ</li>
+          <li>ผู้ขับขี่ฟังเสียงเท่านั้น ผู้โดยสารดูภาพได้พร้อมแถบเตือน</li>
+          <li>แอปถามอีกครั้งว่าใครใช้จอหลังจอดแล้วออกรถ</li>
+          <li>เตือนพักทุกชั่วโมงที่ขับสะสมขณะเปิด JodDoo บนจอรถ ไม่นับเวลาจอด <a href="help.html#break-reminder">วิธีนับเวลา</a></li>
+          <li>เว็บไซต์เข้าถึงตำแหน่ง ไมค์ และกล้องมือถือไม่ได้</li>
+        </ul>
+      </details>
+      <details id="feature-ads">
+        <summary><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 0 1 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0 1 20 12c0 4.42-3.58 8-8 8z"/></svg></span>บล็อกโฆษณา</summary>
+        <ul class="group">
+          <li>บล็อกโฆษณาและแบนเนอร์</li>
+          <li>ซ่อนแบนเนอร์ลอยและกะพริบ</li>
+          <li>กดข้ามโฆษณาวิดีโอเมื่อพบปุ่มข้าม</li>
+          <li>ตรวจจากรูปแบบหน้าเว็บ ผลอาจต่างกันในแต่ละเว็บ</li>
+          <li>ปิดได้ที่ ตั้งค่า › แอป › บล็อกโฆษณา</li>
+        </ul>
+      </details>
+      <details id="feature-account">
+        <summary><span class="shape sunny c-tc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span>แอปและบัญชี</summary>
+        <ul class="group">
+          <li>อัปเดตในแอปพร้อมตรวจลายเซ็นก่อนติดตั้ง</li>
+          <li>ดูสถานะลายเซ็นดิจิทัลในหน้าตั้งค่า</li>
+          <li>หน้าแรกโทนดำพีชพร้อมเวลาและวันที่ทั้งสองจอ</li>
+          <li>คู่มือบนจอรถแสดงลำดับขั้นและย้อนกลับได้</li>
+          <li>ดูไอคอนเว็บหรืออักษรย่อและแถบความคืบหน้าขณะโหลด</li>
+          <li>หากเน็ตหลุด แอปลองเปิดหน้าที่ค้างอีกครั้งเมื่อเน็ตกลับมา</li>
+          <li>กราฟ EQ และปุ่มปรับขนาดตามจอรถ</li>
+          <li>โหมดผู้ขับขี่แสดงเวลา ชื่อเพลง และปกเมื่อมีข้อมูล</li>
+          <li>ดูสถานะการเชื่อมต่อและตรวจว่าเคยเปิด JodDoo บนจอรถสำเร็จหรือไม่</li>
+          <li>เมื่อออกจากระบบ เลือกเก็บหรือล้างข้อมูลเว็บไซต์ได้</li>
+          <li>แชร์รายละเอียดให้ผู้พัฒนาได้หากแอปปิดตัวเอง</li>
+          <li>แบบฟอร์มแจ้งปัญหาในแอปกรอกรุ่นมือถือและเวอร์ชันให้</li>
+          <li>แชร์แอปให้เพื่อน</li>
+        </ul>
+      </details>
     </div>
-    <p class="more"><a class="btn outlined" href="#all">ดูฟังก์ชันทั้งหมด<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8z"/></svg></a></p>
   </section>
 
   <section id="shots">
@@ -176,199 +249,12 @@
     </div>
   </section>
 
-  <section id="all">
-    <h2 class="title">ฟังก์ชันทั้งหมด</h2>
-    <p class="sub">ทุกอย่างที่ JodDoo ทำได้ ใช้ได้กับทุกเว็บไซต์แบบเดียวกัน และใช้ฟรีทุกข้อ</p>
-    <div class="all">
-      <div class="tile">
-        <span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3z"/></svg></span>
-        <h3>เปิดเว็บและสื่อบนจอรถ</h3>
-        <ul class="group">
-          <li>เปิดเว็บไซต์ใดก็ได้บนจอรถแบบเต็มจอ ทั้งวิดีโอ ไลฟ์ เพลง และเว็บทั่วไป</li>
-          <li>คีย์บอร์ดบนจอรถ สำหรับพิมพ์ค้นหาและกรอกข้อมูลในหน้าเว็บ</li>
-          <li>ตอนไม่ได้ต่อรถ เปิดหน้าเว็บบนมือถือได้ เช่น เข้าสู่ระบบหรือเลือกคลิปไว้ก่อน แต่วิดีโอและเสียงเล่นเฉพาะบนจอรถ</li>
-          <li>ปุ่มลอยหน้าแรก ย้อนกลับ และ EQ ซ่อนเองระหว่างเล่น กดค้างแล้วลากย้ายตำแหน่งได้</li>
-          <li>วิดีโอที่หน้าเว็บเริ่มเล่นแบบปิดเสียง จะเปิดเสียงให้เองโดยไม่ต้องแตะจอ</li>
-          <li>จำการเข้าสู่ระบบของเว็บไซต์ไว้ ไม่ต้องเข้าใหม่ทุกครั้ง</li>
-          <li>แชร์ลิงก์จากแอปอื่นมาที่ JodDoo แล้วเลือกเปิดบนจอรถหรือบันทึกเป็นทางลัด</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="shape sunny c-tc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-        <h3>ควบคุมการเล่น</h3>
-        <ul class="group">
-          <li>การ์ดสื่อบนจอรถแสดงภาพปก ชื่อคลิปหรือเพลง ชื่อศิลปิน และแถบเวลา</li>
-          <li>เล่นและหยุดด้วยปุ่มบนพวงมาลัยหรือการ์ดสื่อ</li>
-          <li>ปุ่มถัดไปหรือก่อนหน้า กด 1 ครั้งข้ามไปข้างหน้าหรือย้อนกลับ 10 วินาที กด 2 ครั้งติดกันไปสื่อถัดไปหรือก่อนหน้า</li>
-          <li>สลับไปแอปอื่นบนจอรถ เช่น แผนที่ แล้วเสียงยังเล่นต่อ และหยุดเมื่อตัดการเชื่อมต่อรถ</li>
-          <li>ดูต่อจากตำแหน่งเดิม หรือเริ่มใหม่ตั้งแต่ต้น จากหน้าแรกบนจอรถ พร้อมเส้นแสดงว่าดูไปถึงไหน</li>
-          <li>การ์ดสื่อล่าสุด พร้อมให้กดเล่นต่อทันทีที่เชื่อมต่อรถ (เปิดหรือปิดได้)</li>
-          <li>ไม่แย่งไมค์ ใช้ผู้ช่วยเสียงและแผนที่ได้ระหว่างเล่น</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="shape clover c-okc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/></svg></span>
-        <h3>ปรับเสียง (EQ)</h3>
-        <ul class="group">
-          <li>EQ 15 ช่อง ปรับได้ทั้งบนมือถือและบนจอรถ</li>
-          <li>แบบเสียงสำเร็จรูป: ราบ ในรถ เบสหนัก เสียงพูดชัด แหลมใส ดังเบา ๆ ร็อก และป๊อป</li>
-          <li>เพิ่มความดังสำหรับหน้าเว็บที่เสียงเบา โดยกันเสียงแตก</li>
-          <li>บันทึกแบบเสียงของตัวเอง เปลี่ยนชื่อ อัปเดต หรือลบได้</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="shape flower c-wc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></span>
-        <h3>ทางลัด</h3>
-        <ul class="group">
-          <li>บันทึกทางลัดได้ถึง 100 รายการ แก้ชื่อ แก้ลิงก์ หรือลบได้</li>
-          <li>ปักหมุดรายการโปรดไว้ในแถบด้านบน ทั้งบนมือถือและจอรถ</li>
-          <li>มีทางลัด JodDoo, Google และ YouTube ปักหมุดไว้ให้ตั้งแต่แรก</li>
-          <li>การ์ดทางลัดแสดงไอคอนที่เว็บนั้นใช้เอง จอใหญ่ได้การ์ดใหญ่ขึ้น</li>
-          <li>วิดเจ็ตบนหน้าจอหลักของมือถือ แสดงทางลัด 4 รายการแรก แตะเพื่อเปิดบนจอรถ</li>
-          <li>เข้าสู่ระบบเพื่อซิงก์ทางลัดและรายการปักหมุดข้ามเครื่อง</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="shape burst c-on-sc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>
-        <h3>ความปลอดภัยขณะขับ</h3>
-        <ul class="group">
-          <li>เมื่อรถวิ่งถึงประมาณ 20 กม./ชม. จอรถซ่อนภาพและเล่นเฉพาะเสียง</li>
-          <li>ถามว่าเป็นผู้ขับขี่หรือผู้โดยสาร ผู้โดยสารดูภาพต่อได้พร้อมแถบเตือน</li>
-          <li>ถามใหม่ทุกครั้งหลังจอดรถ</li>
-          <li>เว็บไซต์ที่เปิดในแอปเข้าถึงตำแหน่ง ไมโครโฟน และกล้องของมือถือไม่ได้</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 0 1 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0 1 20 12c0 4.42-3.58 8-8 8z"/></svg></span>
-        <h3>บล็อกโฆษณา</h3>
-        <ul class="group">
-          <li>บล็อกโฆษณาและแบนเนอร์เว็บพนันบนจอรถ</li>
-          <li>ซ่อนแบนเนอร์ที่ลอยทับหรือกระพริบ</li>
-          <li>กดข้ามโฆษณาวิดีโอในตัวเล่นของหน้าเว็บให้เอง</li>
-          <li>ดูจากรูปแบบของหน้าเว็บ ใช้กับทุกเว็บไซต์แบบเดียวกัน</li>
-          <li>ปิดได้ที่ ตั้งค่า › แอป › บล็อกโฆษณา</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="shape sunny c-tc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span>
-        <h3>แอปและบัญชี</h3>
-        <ul class="group">
-          <li>อัปเดตได้ในแอป และตรวจลายเซ็นของไฟล์ก่อนติดตั้ง</li>
-          <li>ป้ายยืนยันลายเซ็นดิจิทัลในหน้าตั้งค่า</li>
-          <li>หน้าแรกสีดำโทนพีชพร้อมนาฬิกาและวันที่ หน้าตาเดียวกันทั้งมือถือและจอรถ</li>
-          <li>คู่มือบนจอรถมีเลขขั้น แถบความคืบหน้า และปุ่มย้อนกลับ</li>
-          <li>ขณะเปิดเว็บ แสดงไอคอนหรืออักษรย่อของเว็บพร้อมแถบความคืบหน้าสีพีช</li>
-          <li>หากเปิดหน้าเว็บไม่สำเร็จเพราะเน็ตหลุด แอปจะลองใหม่เมื่อเน็ตกลับมาและยังเปิดหน้านั้นอยู่</li>
-          <li>กราฟ EQ และปุ่มควบคุมปรับขนาดตามจอรถ</li>
-          <li>โหมดผู้ขับขี่ซ่อนวิดีโอ แสดงนาฬิกา ชื่อเพลง และภาพปกเมื่อมีข้อมูล</li>
-          <li>หน้าสถานะแอปและจอรถ บอกว่าเชื่อมต่อรถอยู่ไหมและเคยเปิดหน้าหลักบนจอรถได้หรือยัง</li>
-          <li>ออกจากระบบ และเลือกล้างข้อมูลเว็บไซต์ในเครื่องได้</li>
-          <li>เมื่อแอปปิดตัวเอง แสดงรายละเอียดให้แชร์ถึงผู้พัฒนาได้</li>
-          <li>ฟอร์มแจ้งปัญหาในแอป กรอกรุ่นมือถือและเวอร์ชันให้แล้ว</li>
-          <li>แชร์แอปให้เพื่อน</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="install" class="panel install">
-    <div>
-      <h2 class="title">วิธีติดตั้ง</h2>
-      <p class="sub">JodDoo ไม่ได้อยู่ใน Play Store ติดตั้งจากไฟล์ APK บน GitHub ทางการ</p>
-      <a class="btn fab" href="#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด APK</a>
-    </div>
-    <ol class="group steps">
-      <li><span class="shape cookie">1</span><div><b>ติดตั้งไฟล์ APK บนมือถือ</b><span>แตะ ดาวน์โหลด APK แล้วเปิดไฟล์ JodDoo-x.x.x.apk ถ้า Android ถาม ให้อนุญาตการติดตั้งจากเบราว์เซอร์หรือแอปที่ใช้เปิดไฟล์ แล้วแตะ ติดตั้ง</span></div></li>
-      <li><span class="shape sunny">2</span><div><b>เปิดแอป JodDoo บนมือถือ</b><span>อ่านข้อตกลงจนจบ ติ๊กยอมรับ แล้วแตะ เริ่มใช้งาน อนุญาตตำแหน่งเพื่อให้แอปตรวจว่ารถจอดอยู่ก่อนเล่นคลิป</span></div></li>
-      <li><span class="shape clover">3</span><div><b>ติดตั้งซ้ำในแอปครั้งเดียว เพื่อให้ขึ้นจอรถ</b><span>Android Auto แสดงเฉพาะแอปที่มือถือบันทึกว่าติดตั้งจาก Play Store ไฟล์ที่ติดตั้งจากเบราว์เซอร์หรือแอปไฟล์จึงยังไม่ขึ้นบนจอรถ เมื่อแอปขอ ให้แตะ “ติดตั้งให้ขึ้นจอรถ” ถ้า Android ถาม ให้อนุญาตการติดตั้งจาก JodDoo แล้วกดย้อนกลับ เมื่อหน้าติดตั้งเปิดขึ้น แตะ “อัปเดต” รอจนเสร็จ ไม่ต้องดาวน์โหลดไฟล์ใหม่ และไม่ต้องเปิดโหมดนักพัฒนา</span></div></li>
-      <li><span class="shape flower">4</span><div><b>เปิด JodDoo จากหน้ารวมแอปบนจอรถขณะจอด</b><span>เชื่อมต่อ Android Auto ผ่านสาย USB หรือแบบไร้สาย แตะไอคอนหน้ารวมแอป (รูปตาราง) แล้วเลือก “JodDoo” ถ้าเพิ่งติดตั้งซ้ำ ให้ถอดสายหรือตัดการเชื่อมต่อแล้วเชื่อมต่อรถใหม่ก่อน ส่วน “JodDoo Now Playing” และการ์ดเพลงใช้ควบคุมการเล่นสื่อเท่านั้น</span></div></li>
-      <li><span class="shape burst">5</span><div><b>ถ้าไม่เห็นไอคอน JodDoo</b><span>บนมือถือ เปิดการตั้งค่า Android Auto › ปรับแต่ง Launcher เลื่อนดูให้ครบ รวมถึงรายการ “แอปที่ซ่อน” ถ้ามี JodDoo ให้ติ๊กเลือกแล้วเชื่อมต่อรถใหม่ ถ้าไม่มี ให้ดู <a href="#help">วิธีแก้ปัญหา</a></span></div></li>
-    </ol>
-  </section>
-
-  <section id="help">
-    <h2 class="title">แก้ปัญหาการติดตั้ง</h2>
-    <p class="sub">สิทธิ์ติดตั้งไฟล์ APK อยู่ในการตั้งค่าของมือถือ ชื่อเมนูอาจต่างกันตามรุ่นและเวอร์ชัน</p>
-    <div class="help">
-      <div class="protect">
-        <span class="shape sunny c-on-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span>
-        <h3>Google Play Protect เตือนหรือบล็อก</h3>
-        <p>Play Protect อาจขอสแกนไฟล์ APK ก่อนติดตั้ง เปิด Play Protect ไว้และอ่านผลสแกนก่อนดำเนินการต่อ</p>
-        <ul class="group">
-          <li>ใช้ไฟล์จากปุ่มดาวน์โหลดบนเว็บนี้หรือ <a href="https://github.com/joddoo-app/releases/releases">GitHub ทางการ</a> เท่านั้น</li>
-          <li>ถ้าขึ้น <b>สแกนแอป</b> ให้กดสแกน ถ้าไม่พบปัญหาให้แตะ <b>ติดตั้ง</b> หรือ <b>อัปเดต</b></li>
-          <li>ถ้า Play Protect บล็อกหรือเตือนว่าแอปอาจเป็นอันตราย ให้หยุดติดตั้งและ<a href="report.html">แจ้งปัญหา</a>พร้อมข้อความเตือน</li>
-        </ul>
-      </div>
-      <div class="group">
-        <details><summary>ทำไมต้องติดตั้งซ้ำในแอป</summary>
-          <p>Android Auto ตรวจว่ามือถือบันทึกว่าแอปติดตั้งมาจากไหน และแสดงบนจอรถเฉพาะแอปที่บันทึกว่ามาจาก Play Store JodDoo ไม่ได้อยู่ใน Play Store เมื่อแตะ <b>ติดตั้งให้ขึ้นจอรถ</b> แอปจะติดตั้งตัวเองทับด้วยตัวติดตั้งของมือถือ และขอให้บันทึกแบบที่ Android Auto ยอมรับ ไฟล์และข้อมูลในแอปไม่เปลี่ยน ทางลัดและการตั้งค่าไม่หาย</p>
-          <p>ไม่ต้องเปิดโหมดนักพัฒนาของมือถือหรือของ Android Auto และการเปิดตัวเลือก <b>แหล่งที่ไม่รู้จัก</b> ใน Android Auto ไม่ได้ช่วยให้ JodDoo ขึ้นจอรถ</p></details>
-        <details><summary>ทำไมมือถือถึงขอสิทธิ์ติดตั้งอีกครั้ง</summary>
-          <p>Android แยกสิทธิ์ตามแอปที่เริ่มติดตั้ง ครั้งแรกเป็นเบราว์เซอร์หรือแอปเปิดไฟล์ เมื่อติดตั้งซ้ำจาก JodDoo ให้แตะ <b>การตั้งค่า</b> เลือก <b>JodDoo</b> เปิด <b>อนุญาตจากแหล่งที่มานี้</b> แล้วกดย้อนกลับและแตะ <b>อัปเดต</b></p></details>
-        <details><summary>ติดตั้งแล้ว แต่ไม่ขึ้นบนจอรถ</summary>
-          <p>ถ้ากด <b>อัปเดต</b> จนติดตั้งซ้ำเสร็จแล้ว ให้ลองเชื่อมต่อรถตาม<a href="#install">ขั้นตอนที่ 4 และ 5</a> ได้เลย ไม่ต้องติดตั้งซ้ำไปเรื่อย ๆ</p>
-          <p>ถ้ายังไม่ขึ้น ลองทีละข้อ ทำข้อไหนแล้วขึ้นก็หยุดได้เลย</p>
-          <p>1. รีสตาร์ทมือถือ แล้วเชื่อมต่อรถใหม่<br>2. เปิด JodDoo จากหน้ารวมแอปบนจอรถ ไม่ใช่จากการ์ดเพลงหรือปุ่มสื่อ<br>3. ตรวจรายการ <b>ปรับแต่ง Launcher</b> ในการตั้งค่า Android Auto รวมถึง <b>แอปที่ซ่อน</b><br>4. อัปเดต Android Auto ใน Play Store ให้เป็นรุ่นล่าสุด<br>5. เปิดแอปบนมือถือ ไปที่ <b>ตั้งค่า › Android Auto › สถานะแอปและจอรถ</b> เพื่อดูสถานะการเชื่อมต่อและการติดตั้ง</p>
-          <p>ถ้ายังไม่ขึ้น ตัวติดตั้งของมือถือบางรุ่นไม่ยอมบันทึกแบบที่ Android Auto ยอมรับ ลองวิธี<a href="#advanced">ขั้นสูง</a>ด้านล่าง หรือแตะ <b>แจ้งปัญหาจอรถ</b> ในแอป หรือ<a href="report.html">แจ้งผ่านเว็บ</a> ข้อมูลรุ่นมือถือช่วยให้ผู้พัฒนาหาทางแก้ได้</p></details>
-        <details><summary>ต้องติดตั้งซ้ำทุกครั้งที่อัปเดตไหม</summary>
-          <p>ถ้าอัปเดตจากปุ่มอัปเดตในแอป JodDoo ไม่ต้องทำซ้ำ แอปติดตั้งรุ่นใหม่ด้วยวิธีเดียวกับขั้นตอนที่ 3</p>
-          <p>ถ้าดาวน์โหลดไฟล์ APK รุ่นใหม่จากเว็บแล้วติดตั้งเอง มือถือจะบันทึกใหม่ว่ามาจากเบราว์เซอร์หรือแอปไฟล์ ไอคอน JodDoo อาจหายจากจอรถ ให้เปิดแอปบนมือถือ ไปที่ <b>ตั้งค่า › Android Auto › สถานะแอปและจอรถ</b> แล้วเลือกติดตั้งซ้ำ จากนั้นเชื่อมต่อรถใหม่</p></details>
-        <details><summary>Samsung (One UI)</summary>
-          <p>ถ้า <b>ตัวบล็อกอัตโนมัติ (Auto Blocker)</b> บล็อกการติดตั้ง ให้ตรวจที่ การตั้งค่า › ความปลอดภัยและความเป็นส่วนตัว › ตัวบล็อกอัตโนมัติ ถ้าเคยเปิด JodDoo บนจอรถได้แล้วไอคอนหายไปหลังไม่ได้ใช้นาน ลองเปิดแอปบนมือถืออีกครั้งแล้วเชื่อมต่อรถใหม่</p></details>
-        <details><summary>Xiaomi, Redmi, POCO (HyperOS / MIUI)</summary>
-          <p>ระบบอาจสแกนไฟล์และนับถอยหลัง รอจนสแกนเสร็จ ถ้าไม่พบปัญหาให้แตะ <b>ติดตั้ง</b> หรือ <b>อัปเดต</b> แล้วลองเชื่อมต่อรถขณะจอด</p>
-          <p>ตัวติดตั้งของ HyperOS และ MIUI บางรุ่นไม่ยอมบันทึกแบบที่ Android Auto ยอมรับ ถ้าติดตั้งซ้ำในแอปแล้วยังไม่ขึ้นบนจอรถ ให้ลองวิธี<a href="#advanced">ขั้นสูง</a> หรือ<a href="report.html">แจ้งปัญหา</a></p></details>
-        <details><summary>OPPO, realme, OnePlus</summary>
-          <p>รอให้ระบบตรวจไฟล์เสร็จก่อน บางรุ่นอาจขอให้ยืนยันตัวตนบนมือถือก่อนติดตั้งหรืออัปเดต</p></details>
-        <details><summary>vivo, iQOO (OriginOS / Funtouch OS)</summary>
-          <p>บางรุ่นอาจให้รอหรือยืนยันบัญชีบนมือถือก่อนติดตั้ง หากระบบถามสิทธิ์ตอนติดตั้งซ้ำ ให้เลือก JodDoo</p></details>
-        <details><summary>Huawei, Honor รุ่นที่ไม่มีบริการ Google</summary>
-          <p>Android Auto ต้องใช้บริการ Google Play จึงใช้ JodDoo บนจอรถไม่ได้ในมือถือรุ่นที่ไม่มีบริการ Google</p></details>
-        <details id="advanced"><summary>ขั้นสูง: ติดตั้งซ้ำแล้วยังไม่ขึ้นบนจอรถ (Shizuku + JodDoo)</summary>
-          <p>สำหรับมือถือที่ตัวติดตั้งไม่ยอมบันทึกแบบที่ Android Auto ยอมรับ แม้ติดตั้งซ้ำในแอปแล้ว ตั้งแต่ JodDoo 0.3.61 แอปติดตั้งตัวเองซ้ำผ่าน Shizuku ได้ ไม่ต้องถอนแอปและไม่ต้องใช้แอปติดตั้งอื่น Shizuku เป็นแอปของผู้พัฒนาอื่น ซึ่ง JodDoo ไม่ได้เป็นเจ้าของและรับผิดชอบไม่ได้ วิธีนี้ยังใหม่ และยังไม่ได้ทดสอบกับมือถือที่มีปัญหาครบทุกรุ่น ใช้ด้วยความรับผิดชอบของคุณเอง</p>
-          <p><b>ก่อนเริ่ม</b> อัปเดต JodDoo เป็นรุ่นล่าสุด ต้องใช้ Wi-Fi (ไม่ต้องมีอินเทอร์เน็ตก็ได้) และต้องเปิดโหมดนักพัฒนาของมือถือ</p>
-          <p>1. ติดตั้ง <a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api">Shizuku จาก Play Store</a> เปิดแอปแล้วอนุญาตการแจ้งเตือน<br>2. เปิดโหมดนักพัฒนา: ไปที่ การตั้งค่า › เกี่ยวกับโทรศัพท์ แล้วแตะ “หมายเลขบิลด์” 7 ครั้ง (Xiaomi แตะ “เวอร์ชัน OS”) จากนั้นเปิด “การแก้ไขข้อบกพร่อง USB” ในตัวเลือกสำหรับนักพัฒนา<br>3. เฉพาะ Xiaomi, Redmi, POCO: เปิด “ติดตั้งผ่าน USB” และ “การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)” ถ้ามี อาจต้องเข้าสู่ระบบบัญชี Mi และใส่ซิม แล้วตั้งการประหยัดแบตเตอรี่ของ Shizuku เป็น “ไม่จำกัด”<br>4. เชื่อมต่อ Wi-Fi ใน Shizuku แตะ “Pairing” ใต้หัวข้อการเริ่มผ่านการแก้ไขข้อบกพร่องแบบไร้สาย เปิด “การแก้ไขข้อบกพร่องแบบไร้สาย” แตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่” แล้วใส่รหัส 6 หลักผ่านการแจ้งเตือนของ Shizuku<br>5. กลับไปที่ Shizuku แตะ “Start” รอจนขึ้นว่า Shizuku กำลังทำงาน<br>6. เปิด JodDoo แตะ “ติดตั้งผ่าน Shizuku” ในหน้าเตรียม JodDoo สำหรับจอรถ หรือที่ ตั้งค่า › Android Auto › สถานะแอปและจอรถ<br>7. เมื่อ Shizuku ถาม ให้แตะ “อนุญาตเสมอ” แล้วแตะ “อัปเดต” ในหน้าติดตั้งของมือถือ<br>8. เชื่อมต่อรถใหม่ แล้วเปิด JodDoo จากเมนูแอปบนจอรถ</p>
-          <div class="step-shots"><figure><img src="assets/shots/shizuku-button.webp" width="1000" height="212" loading="lazy" alt="ปุ่ม ติดตั้งผ่าน Shizuku ในแอป JodDoo"><figcaption>ปุ่มในแอป JodDoo (ขั้นที่ 6)</figcaption></figure><figure><img src="assets/shots/shizuku-allow.webp" width="890" height="805" loading="lazy" alt="Shizuku ถามว่าอนุญาต JodDoo ให้เข้าถึง Shizuku ไหม มีปุ่ม อนุญาตเสมอ และ ปฏิเสธ"><figcaption>คำถามจาก Shizuku แตะ “อนุญาตเสมอ” (ขั้นที่ 7)</figcaption></figure></div>
-          <p><b>ไม่เห็นปุ่ม “ติดตั้งผ่าน Shizuku”?</b> ปุ่มจะขึ้นเฉพาะตอนที่ Shizuku กำลังทำงาน และเฉพาะมือถือที่ระบบยอมให้ติดตั้งผ่าน Shizuku ได้ ถ้า Shizuku ทำงานอยู่แล้วแต่ยังไม่เห็นปุ่ม แปลว่ามือถือรุ่นนั้นใช้วิธีนี้ไม่ได้</p>
-          <p><b>ทุกครั้งที่มีรุ่นใหม่</b> ให้แตะ “Start” ใน Shizuku ก่อน แล้วอัปเดตจากปุ่มในแอปตามปกติ ขณะ Shizuku ทำงาน JodDoo จะติดตั้งรุ่นใหม่ผ่าน Shizuku ให้เอง หลังรีสตาร์ทมือถือ Shizuku จะหยุดทำงาน ต้องเปิด Wi-Fi และการแก้ไขข้อบกพร่องแบบไร้สาย แล้วแตะ “Start” ใหม่ ถ้าเผลออัปเดตตอนที่ Shizuku ไม่ทำงาน ให้เปิด Shizuku แล้วแตะ “ติดตั้งผ่าน Shizuku” อีกครั้ง</p>
-          <p>ถ้าทำครบแล้วยังไม่ได้ ตอนนี้มือถือรุ่นนั้นยังใช้ JodDoo บนจอรถไม่ได้ <a href="report.html">แจ้งปัญหา</a> พร้อมบอกว่าเห็นปุ่ม “ติดตั้งผ่าน Shizuku” หรือไม่</p></details>
-        <details><summary>ขึ้นว่า "แอปไม่ได้ติดตั้ง" หรือ "แพ็กเกจขัดแย้ง"</summary>
-          <p>ลองดาวน์โหลดไฟล์ใหม่จากปุ่มบนเว็บนี้แล้วติดตั้งทับก่อน หากจำเป็นต้องถอนแอป ให้ตรวจว่าซิงก์ทางลัดและรายการปักหมุดสำเร็จแล้ว และจดค่า EQ ไว้ การถอนแอปจะลบค่า EQ และข้อมูลที่เก็บเฉพาะในเครื่อง เมื่อติดตั้งใหม่ ให้เข้าสู่ระบบด้วยบัญชีเดิมเพื่อเรียกคืนรายการที่ซิงก์ไว้</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section id="trust" class="faq" aria-labelledby="trust-title">
-    <div>
-      <h2 class="title" id="trust-title">Trust Center</h2>
-      <p class="sub">ตรวจสิทธิ์ก่อนติดตั้ง ดูว่าข้อมูลอยู่ที่ไหน และเลือกจัดการได้อย่างไร</p>
-      <a class="btn outlined" href="policy.html">อ่านนโยบายความเป็นส่วนตัว</a>
-      <p><a href="#verify">ตรวจแหล่งดาวน์โหลด APK</a></p>
-    </div>
+  <section id="popular" class="faq">
+    <div><h2 class="title">คำถามยอดนิยม</h2><a class="btn outlined" href="help.html">เปิดศูนย์ช่วยเหลือ →</a></div>
     <div class="group">
-      <details open><summary>แอปขอสิทธิ์อะไรบ้าง</summary><p>รุ่นเผยแพร่ 0.3.75 ไม่ได้ขออ่านรายชื่อ SMS ประวัติการโทร คลังรูปและวิดีโอ หรือใช้กล้อง แอปใช้ตำแหน่งประเมินความเร็วเพื่อซ่อนภาพ หากไม่อนุญาตจะพักสื่อบนจอรถ ไมโครโฟนใช้ป้อนข้อความและสั่งงานด้วยเสียง ระบบรู้จำเสียงของมือถืออาจประมวลผลผ่านอินเทอร์เน็ต</p></details>
-      <details><summary>ตรวจสอบเองได้อย่างไร</summary><p>เปิดการตั้งค่า Android › แอป › JodDoo › สิทธิ์ หากเครื่องรองรับ ให้ดูประวัติการใช้ไมโครโฟนและตำแหน่งที่แดชบอร์ดความเป็นส่วนตัว ประวัตินี้ไม่แสดงการส่งข้อมูลผ่านเน็ต ส่วนลายเซ็นยืนยันกุญแจที่ใช้ลงนาม ไม่ได้ยืนยันว่าไม่มีการส่งข้อมูล</p></details>
-      <details><summary>ทำไมต้องขอสิทธิ์ติดตั้งแอป</summary><p>Android ให้คุณยืนยันการอัปเดตและติดตั้งซ้ำ เพื่อให้ไอคอนแสดงบน Android Auto แอปขอให้ระบบระบุ Play Store เป็นผู้ติดตั้งแม้ไฟล์มาจาก GitHub ข้อมูลนี้ไม่ได้หมายความว่า Play Store รับรองแอป ส่วน Shizuku เป็นทางเลือกบนเครื่องที่รองรับ ใช้สิทธิ์ระดับ shell เพื่อเปิดตัวติดตั้งของระบบ คุณเพิกถอนสิทธิ์ได้ใน Shizuku</p></details>
-      <details><summary>อะไรเก็บไว้ในเครื่อง</summary><p>ประวัติการดู ตำแหน่งเล่นค้าง ค่า EQ คุกกี้ และไอคอนเว็บเก็บในเครื่อง หากเปิดการ์ดสื่อล่าสุด แอปเก็บชื่อ ลิงก์ และภาพปกย่อด้วย การออกจากบัญชีอย่างเดียวจะคงการเข้าสู่ระบบเว็บไว้ เลือกออกพร้อมล้างข้อมูลเว็บไซต์ได้ โดย WebView รุ่นเก่าอาจเก็บข้อมูลบางส่วนไว้</p></details>
-      <details><summary>ข้อมูลใดส่งออกจากมือถือ</summary><p>แอปตรวจอัปเดตผ่าน GitHub เว็บไซต์อาจเก็บคุกกี้ของบุคคลที่สามและรับคำขอโหลดไอคอนหรือภาพปก คุณเลือกใช้แอปโดยไม่เข้าสู่ระบบได้ หากเข้าสู่ระบบ ชื่อทางลัด ที่อยู่เว็บ รายการปักหมุด และเวลาอัปเดตจะซิงก์กับบัญชี ลบข้อมูลที่ซิงก์ได้ในเมนูบัญชี ก่อนส่งรายงานปัญหาให้ตรวจข้อมูลเครื่องในแบบฟอร์ม</p></details>
-    </div>
-  </section>
-
-  <section id="verify">
-    <h2 class="title">ตรวจว่าเป็นของแท้</h2>
-    <p class="sub">ผู้ไม่หวังดีอาจดัดแปลงแอปแล้วฝังมัลแวร์ ดาวน์โหลดจากแหล่งทางการเท่านั้น</p>
-    <div class="verify">
-      <div class="tile">
-        <span class="label">1 · แหล่งดาวน์โหลดทางการ</span>
-        <a class="source st" href="https://github.com/joddoo-app/releases/releases"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>github.com/joddoo-app/releases</a>
-        <p>มีที่เดียว หรือใช้ปุ่มดาวน์โหลดในเว็บนี้ อย่าติดตั้งไฟล์ที่ส่งต่อกันในแชตหรือกลุ่ม</p>
-      </div>
-      <div class="tile ok-tile">
-        <span class="label">2 · ป้ายในแอป</span>
-        <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>ลายเซ็นดิจิทัลได้รับการยืนยัน</span>
-        <p>เปิดแอปแล้วเลื่อนลงล่างสุดของหน้า ตั้งค่า ต้องเห็นป้ายนี้ ถ้าเป็นสีแดง ให้หยุดใช้และดาวน์โหลดใหม่จากเว็บไซต์นี้ การถอนแอปจะลบค่า EQ และข้อมูลที่เก็บเฉพาะในเครื่อง</p>
-      </div>
+      <details id="popular-icon"><summary>ติดตั้งแล้วไม่เห็น JodDoo บนจอรถ ทำอย่างไร?</summary><p>เลือก JodDoo เพื่อเปิดหน้าหลัก ส่วน JodDoo Now Playing ใช้ควบคุมสื่อเท่านั้น เชื่อมต่อรถใหม่ แล้วเปิด Android Auto › ปรับแต่ง Launcher บนมือถือ ตรวจว่าเลือก JodDoo ไว้แล้ว <a href="help.html#car-icons">ดูเพิ่มเติม</a></p></details>
+      <details id="popular-scan"><summary>Play Protect เตือนตอนติดตั้ง ทำอย่างไร?</summary><p>เปิด Play Protect ไว้และสแกนไฟล์ หากระบบบล็อกหรือเตือนว่าไฟล์อาจเป็นอันตราย ให้หยุดติดตั้ง <a href="help.html#play-protect">ดูเพิ่มเติม</a></p></details>
+      <details id="popular-compatibility"><summary>มือถือและรถของฉันใช้ JodDoo ได้ไหม?</summary><p>ต้องใช้ Android 8 ขึ้นไป และทั้งมือถือกับรถต้องรองรับ Android Auto มือถือบางรุ่นอาจยังไม่แสดง JodDoo บนจอรถ <a href="help.html#devices">ดูเพิ่มเติม</a></p></details>
     </div>
   </section>
 
@@ -382,7 +268,7 @@
         <p>ถ้าชอบและอยากให้พัฒนาต่อ เลี้ยงผู้พัฒนาได้ตามใจ เริ่มต้น 49 บาท ผ่านหน้าชำระเงินที่ปลอดภัยด้วยพร้อมเพย์หรือบัตร หรือช่วยแชร์ JodDoo ให้เพื่อนที่ใช้ Android Auto การสนับสนุนไม่ได้ปลดล็อกอะไรเพิ่ม</p>
         <p><strong>ควรรู้</strong> JodDoo ไม่ได้อยู่ใน Play Store และไม่ได้รับการรับรองจาก Google ถ้า Android Auto เปลี่ยนแปลง แอปอาจขึ้นบนจอรถไม่ได้ชั่วคราวหรือถาวร</p>
       </div>
-      <a class="btn tertiary lg" href="support.html">สนับสนุนผู้พัฒนา<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+      <a class="btn filled lg" href="support.html">สนับสนุนผู้พัฒนา<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
     </div>
   </section>
 
@@ -407,32 +293,13 @@
       </a>
     </div>
   </section>
-
-  <section id="faq" class="faq">
-    <div>
-      <h2 class="title">คำถามที่พบบ่อย</h2>
-      <p class="sub">ไม่เจอคำตอบ? ส่งเรื่องถึงผู้พัฒนาได้เลย</p>
-      <a class="btn outlined" href="report.html">แจ้งปัญหา<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
-    </div>
-    <div class="group">
-      <details><summary>ใช้ได้กับรถรุ่นไหนบ้าง</summary><p>JodDoo ติดตั้งได้ตั้งแต่ Android 8 ขึ้นไป การใช้บนจอรถต้องมีมือถือและรถที่รองรับ Android Auto บางเครื่องอาจเชื่อมต่อ Android Auto ได้แต่ไม่แสดง JodDoo</p></details>
-      <details><summary>ทำไม JodDoo ไม่อยู่ใน Play Store</summary><p>Android Auto ยังไม่เปิดให้เผยแพร่เบราว์เซอร์ทั่วไปบนจอรถผ่าน Play Store ผู้พัฒนาจึงแจก JodDoo เป็นไฟล์ APK บน GitHub และให้อัปเดตได้จากในแอป</p></details>
-      <details><summary>อัปเดตแอปอย่างไร</summary><p>แอปตรวจเวอร์ชันใหม่ให้เอง หรือกด ตั้งค่า › ตรวจหาอัปเดต ก่อนเปิดตัวติดตั้ง JodDoo จะตรวจขนาดไฟล์ ชื่อแพ็กเกจ เวอร์ชัน และลายเซ็นของผู้พัฒนา</p></details>
-      <details><summary>JodDoo ไม่ขึ้นบนจอรถ</summary><p>ดู<a href="#help">วิธีตรวจไอคอน JodDoo และแจ้งปัญหา</a> ถ้าเห็นแค่ JodDoo Now Playing จะใช้ได้เฉพาะปุ่มควบคุมการเล่นสื่อ</p></details>
-      <details><summary>แอปจะถามว่าเป็นผู้ขับขี่หรือผู้โดยสารอีกครั้งเมื่อไหร่</summary><p>การชะลอรถลงต่ำกว่า 20 กม./ชม. ยังไม่ทำให้แอปล้างคำตอบ เมื่อแอปตรวจพบความเร็วต่ำกว่า 3 กม./ชม. ต่อเนื่อง 10 วินาที แอปจะล้างคำตอบและถามใหม่เมื่อรถวิ่งถึง 20 กม./ชม. อีกครั้ง โหมดผู้โดยสารมีไว้สำหรับผู้โดยสารเท่านั้น</p></details>
-      <details><summary>พักคลิปแล้วกลับมาดูต่ออย่างไร</summary><p>ถ้าพักคลิปแล้วสลับไปแผนที่ เมื่อกลับมาที่ JodDoo คลิปจะยังพักอยู่ที่เดิม กดเล่นเพื่อดูต่อ ถ้ากลับไปหน้า Home ของ JodDoo ให้เลือก “ดูต่อ” หรือเลือก “เริ่มใหม่” เพื่อดูตั้งแต่ต้น การกลับไปยังเวลาเดิมขึ้นอยู่กับเครื่องเล่นของเว็บไซต์ และอาจใช้ไม่ได้กับไลฟ์</p></details>
-      <details><summary>เว็บไซต์เข้าถึง GPS ของมือถือได้ไหม</summary><p>JodDoo ใช้ตำแหน่งเพื่อตรวจความเร็วรถขณะเปิดแอปบนจอรถ และปิดการเข้าถึงตำแหน่งของอุปกรณ์สำหรับเว็บไซต์ที่เปิดในแอป</p></details>
-      <details><summary>ออกจากระบบแล้วล้างข้อมูลเว็บไซต์ได้ไหม</summary><p>ในเมนูบัญชีบนมือถือ กด “ออกจากระบบ” แล้วเลือก “ออกจากระบบ JodDoo เท่านั้น” เพื่อเก็บการเข้าสู่ระบบเว็บไซต์ไว้ หรือเลือก “ออกจากระบบและล้างข้อมูลเว็บไซต์” เพื่อล้างคุกกี้ ข้อมูลเว็บไซต์ ประวัติ และตำแหน่งที่ดูค้างในเครื่อง การล้างจะหยุดเล่นบนจอรถด้วย</p></details>
-      <details><summary>เก็บข้อมูลอะไรบ้าง</summary><p>เมื่อเข้าสู่ระบบด้วย Google แอปจะซิงก์ทางลัดและรายการปักหมุด ส่วนค่า EQ และตำแหน่งที่ดูค้างจะเก็บไว้เฉพาะในเครื่อง อ่านเพิ่มใน <a href="policy.html">ข้อตกลงและนโยบายความเป็นส่วนตัว</a></p></details>
-    </div>
-  </section>
 </main>
 
 <footer class="wrap">
   <div class="foot">
     <div class="cols">
       <div>
-        <a class="brand" href="#"><img src="assets/logo-192.png?v=jo" alt="">JodDoo (จอดดู)</a>
+        <a class="brand" href="index.html"><img src="assets/logo-192.png?v=jo" alt="">JodDoo (จอดดู)</a>
         <span>จอดแล้วดู บนจอรถ Android Auto</span>
       </div>
       <div><b>เอกสาร</b><a href="policy.html">ข้อตกลงการใช้งานและนโยบายความเป็นส่วนตัว</a><a href="report.html">แจ้งปัญหา</a></div>
