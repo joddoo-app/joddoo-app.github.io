@@ -52,7 +52,17 @@
     }
     const dataUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/latest.json';
     const storageKey = 'jd-release-v1';
+    const archiveUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/downloads.json';
+    const liveUrl = 'https://api.github.com/repos/joddoo-app/releases/releases?per_page=100';
+    const liveKey = 'jd-live-v1';
     let active = null;
+    let live = 0;
+    function showCount() {
+      const n = Math.max(active ? active.downloads : 0, live).toLocaleString(en ? 'en-GB' : 'th-TH');
+      count.textContent = en ? 'About ' + n + ' APK downloads' : 'ดาวน์โหลดแล้วประมาณ ' + n + ' ครั้ง';
+      count.title = en ? 'Includes an estimated 425 earlier downloads. Repeat downloads count.' :
+        'รวมยอดเดิมโดยประมาณ 425 ครั้ง นับการดาวน์โหลดซ้ำด้วย';
+    }
     function applySnapshot(data) {
       if (!data || typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
           !Number.isSafeInteger(data.downloads) || data.downloads < 425 ||
@@ -68,10 +78,7 @@
       dl.href = RELEASES + 'v' + tag + '/JodDoo-' + tag + '.apk';
       document.getElementById('ver').textContent = (en ? 'Version ' : 'เวอร์ชัน ') + tag + ' · ' + mb + ' MB · Android 8+';
       document.getElementById('release-info').textContent = en ? 'Version ' + tag + ' · Updated ' + date : 'เวอร์ชัน ' + tag + ' · อัปเดต ' + date;
-      const n = data.downloads.toLocaleString(en ? 'en-GB' : 'th-TH');
-      count.textContent = en ? 'About ' + n + ' APK downloads' : 'ดาวน์โหลดแล้วประมาณ ' + n + ' ครั้ง';
-      count.title = en ? 'Includes an estimated 425 earlier downloads. Repeat downloads count.' :
-        'รวมยอดเดิมโดยประมาณ 425 ครั้ง นับการดาวน์โหลดซ้ำด้วย';
+      showCount();
       if (Array.isArray(data.notes)) {
         for (const rel of data.notes.slice(0,4)) {
           if (rel && typeof rel.tag_name === 'string' && typeof rel.body === 'string') addRelease(rel);
@@ -81,9 +88,44 @@
     }
     applySnapshot({version:dl.dataset.version, size:Number(dl.dataset.size), published:dl.dataset.published, downloads:Number(count.dataset.total)});
     try { applySnapshot(JSON.parse(localStorage.getItem(storageKey))); } catch {}
+    async function refreshLive() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(liveKey));
+        if (Number.isSafeInteger(saved?.total) && saved.total > live) { live = saved.total; showCount(); }
+        const age = Date.now() - saved?.at;
+        if (age >= 0 && age < 300000) return;
+      } catch {}
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const [archive, releases] = await Promise.all([archiveUrl, liveUrl].map(async url => {
+          const response = await fetch(url, {credentials:'omit', signal:controller.signal});
+          if (!response.ok) throw new Error();
+          return response.json();
+        }));
+        const counts = new Map(Object.entries(archive));
+        for (const release of releases) {
+          for (const asset of release.assets) {
+            if (!/\.apk$/i.test(asset.name) || asset.created_at < '2026-12-21T20:05:41Z') continue;
+            const id = String(asset.id);
+            counts.set(id, Math.max(counts.get(id) || 0, asset.download_count));
+          }
+        }
+        let total = 425;
+        for (const n of counts.values()) {
+          if (!Number.isSafeInteger(n) || n < 0) throw new Error();
+          total += n;
+        }
+        if (total > live) { live = total; showCount(); }
+      } catch {} finally {
+        clearTimeout(timer);
+        try { localStorage.setItem(liveKey, JSON.stringify({total:live, at:Date.now()})); } catch {}
+      }
+    }
     let checked = 0;
     async function refresh() {
       checked = Date.now();
+      refreshLive();
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
       try {
