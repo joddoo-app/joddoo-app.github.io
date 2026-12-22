@@ -2,7 +2,9 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://firestore.googleapis.com; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#fff9f6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/ https://firestore.googleapis.com; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JodDoo (จอดดู) · จอดแล้วดู บนจอรถ Android Auto</title>
@@ -22,15 +24,13 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="JodDoo (จอดดู) สำหรับ Android Auto">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#fff9f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b101a" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=jo">
   <link rel="apple-touch-icon" href="assets/logo-192.png?v=jo">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet" media="print" data-font>
-  <link rel="stylesheet" href="assets/style.css?v=layout7">
-  <script src="assets/site.js?v=25" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=layout8">
+  <script src="assets/site.js?v=26" defer></script>
 </head>
 <body>
 <a class="skip-main" href="#main-content">ข้ามไปยังเนื้อหา</a>
@@ -54,12 +54,12 @@
         <h1>จอดดูคลิปโปรด<br><span>ออกรถก็ฟังต่อ</span></h1>
         <p class="lead">ดูวิดีโอและไลฟ์บนจอรถขณะจอด ฟังเสียงต่อได้ระหว่างทาง</p>
         <div class="cta">
-          <a class="btn filled lg" id="dl" aria-describedby="compatibility" href="https://github.com/joddoo-app/releases/releases/latest"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด APK</a>
+          <a class="btn filled lg" id="dl" data-version="0.3.76" data-size="1992688" data-published="2026-12-21T20:32:55Z" aria-describedby="compatibility" href="https://github.com/joddoo-app/releases/releases/download/v0.3.76/JodDoo-0.3.76.apk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด APK</a>
           <a class="btn surface lg" href="#install">วิธีติดตั้ง</a>
         </div>
         <div id="download-status" role="status" hidden></div>
         <p id="compatibility"><span aria-hidden="true">ⓘ</span> อาจยังไม่รองรับมือถือทุกรุ่น</p>
-        <p class="ver" id="ver">Android 8+</p>
+        <p class="ver" id="ver">เวอร์ชัน 0.3.76 · 1.9 MB · Android 8+</p>
       </div>
       <div class="screen" aria-hidden="true">
         <div class="rail">
@@ -96,7 +96,7 @@
   </section>
 
   <div class="facts">
-    <span id="count" hidden></span>
+    <span id="count" data-total="455">ดาวน์โหลดแล้วประมาณ 455 ครั้ง</span>
     <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ใช้ฟรีทุกฟีเจอร์</span>
     <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ไม่มีโฆษณาของแอป</span>
     <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>ไม่ต้องสมัครสมาชิก</span>
@@ -117,7 +117,7 @@
     <div>
       <h2 class="title">วิธีติดตั้ง</h2>
       <p class="sub">JodDoo ไม่ได้อยู่ใน Play Store ติดตั้งจากไฟล์ APK บน GitHub ทางการ</p>
-      <p id="release-info" hidden></p>
+      <p id="release-info">เวอร์ชัน 0.3.76 · อัปเดต 22 ธันวาคม 2569</p>
       <details id="updates">
         <summary>ประวัติการอัปเดต</summary>
         <div id="new-release" hidden aria-live="polite"></div>

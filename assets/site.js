@@ -14,52 +14,6 @@
   const dl = document.getElementById('dl');
   const count = document.getElementById('count');
 
-  let includeReleases = () => {};
-  if (count) {
-    const base = 425;
-    const assets = new Map([['917655267', 2]]);
-    const render = (partial = false) => {
-      const sum = [...assets.values()].reduce((n, value) => n + value, base);
-      const n = sum.toLocaleString(en ? 'en-GB' : 'th-TH');
-      count.textContent = en ? `About ${n} APK downloads` : `ดาวน์โหลดแล้วประมาณ ${n} ครั้ง`;
-      if (partial) count.textContent += en ? ' · Partial data' : ' · ข้อมูลบางส่วน';
-      count.title = en ? 'Includes an estimated 425 earlier downloads. Repeat downloads count.' :
-        'รวมยอดเดิมโดยประมาณ 425 ครั้ง นับการดาวน์โหลดซ้ำด้วย';
-      count.hidden = false;
-    };
-    const merge = (id, value) => {
-      if (/^[1-9]\d*$/.test(String(id)) && Number.isSafeInteger(value) && value >= 0)
-        assets.set(String(id), Math.max(assets.get(String(id)) || 0, value));
-    };
-    const read = async url => {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error();
-      return response.json();
-    };
-    const snapshot = async () => {
-      const file = await read('https://api.github.com/repos/joddoo-app/joddoo-app.github.io/contents/downloads.json?ref=download-history');
-      const data = JSON.parse(atob(file.content));
-      Object.entries(data).forEach(([id, value]) => merge(id, value));
-      render();
-    };
-    const live = async () => {
-      for (let page = 1; page <= 10; page++) {
-        const list = await read(`https://api.github.com/repos/joddoo-app/releases/releases?per_page=100&page=${page}`);
-        includeReleases(list);
-        for (const rel of list) {
-          for (const a of rel.assets || []) {
-            if (/\.apk$/i.test(a.name) && a.created_at >= '2026-12-21T20:05:41Z') merge(a.id, a.download_count);
-          }
-        }
-        render();
-        if (list.length < 100) break;
-      }
-    };
-    Promise.allSettled([snapshot(), live()]).then(results => {
-      render(results.some(result => result.status === 'rejected'));
-    });
-  }
-
   if (dl) {
     const status = document.getElementById('download-status');
     const history = document.getElementById('new-release');
@@ -96,46 +50,68 @@
       }
       history.hidden = false;
     }
-    includeReleases = list => list.forEach(addRelease);
-    const refresh = async () => {
+    const dataUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/latest.json';
+    const storageKey = 'jd-release-v1';
+    let active = null;
+    function applySnapshot(data) {
+      if (!data || typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
+          !Number.isSafeInteger(data.downloads) || data.downloads < 425 ||
+          !Number.isSafeInteger(data.size) || data.size <= 0 || !Number.isFinite(Date.parse(data.published))) return false;
+      if (active && (Date.parse(data.published) < Date.parse(active.published) ||
+          data.downloads < active.downloads)) return false;
+      active = data;
+      const tag = data.version;
+      const mb = (data.size / 1048576).toFixed(1);
+      const date = new Date(data.published).toLocaleDateString(en ? 'en-GB' : 'th-TH', {
+        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'
+      });
+      dl.href = RELEASES + 'v' + tag + '/JodDoo-' + tag + '.apk';
+      document.getElementById('ver').textContent = (en ? 'Version ' : 'เวอร์ชัน ') + tag + ' · ' + mb + ' MB · Android 8+';
+      document.getElementById('release-info').textContent = en ? 'Version ' + tag + ' · Updated ' + date : 'เวอร์ชัน ' + tag + ' · อัปเดต ' + date;
+      const n = data.downloads.toLocaleString(en ? 'en-GB' : 'th-TH');
+      count.textContent = en ? 'About ' + n + ' APK downloads' : 'ดาวน์โหลดแล้วประมาณ ' + n + ' ครั้ง';
+      count.title = en ? 'Includes an estimated 425 earlier downloads. Repeat downloads count.' :
+        'รวมยอดเดิมโดยประมาณ 425 ครั้ง นับการดาวน์โหลดซ้ำด้วย';
+      if (Array.isArray(data.notes)) {
+        for (const rel of data.notes.slice(0,4)) {
+          if (rel && typeof rel.tag_name === 'string' && typeof rel.body === 'string') addRelease(rel);
+        }
+      }
+      return true;
+    }
+    applySnapshot({version:dl.dataset.version, size:Number(dl.dataset.size), published:dl.dataset.published, downloads:Number(count.dataset.total)});
+    try { applySnapshot(JSON.parse(localStorage.getItem(storageKey))); } catch {}
+    let checked = 0;
+    async function refresh() {
+      checked = Date.now();
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
       try {
-        const response = await fetch('https://api.github.com/repos/joddoo-app/releases/releases/latest', {signal:controller.signal});
+        const response = await fetch(dataUrl, {cache:'no-cache', credentials:'omit', signal:controller.signal});
         if (!response.ok) throw new Error();
-        const rel = await response.json();
-        const apk = (rel.assets || []).find(a => /^JodDoo-[0-9.]+\.apk$/.test(a.name));
-        if (!apk || typeof apk.browser_download_url !== 'string' || !apk.browser_download_url.startsWith(RELEASES)) throw new Error();
+        const data = await response.json();
+        if (!applySnapshot(data)) return;
         status.hidden = true;
-        dl.href = apk.browser_download_url;
-        addRelease(rel);
-        const ver = document.getElementById('ver');
-        if (!ver) return;
-        const mb = (apk.size / 1048576).toFixed(1);
-        const date = new Date(rel.published_at).toLocaleDateString(en ? 'en-GB' : 'th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
-        const tag = String(rel.tag_name).replace(/^v/, '');
-        const info = document.getElementById('release-info');
-        if (info) {
-          info.textContent = en ? `Version ${tag} · Updated ${date}` : `เวอร์ชัน ${tag} · อัปเดต ${date}`;
-          info.hidden = false;
-        }
-        ver.textContent = en
-          ? `Version ${tag} · ${mb} MB · Android 8+`
-          : `เวอร์ชัน ${tag} · ${mb} MB · Android 8+`;
+        try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch {}
       } catch {
         status.hidden = false;
-        const retry = document.createElement('button');
-        retry.type = 'button';
-        retry.textContent = en ? 'Retry' : 'ลองอีกครั้ง';
-        retry.addEventListener('click', () => { retry.disabled = true; refresh(); });
-        status.replaceChildren(navigator.onLine
-          ? (en ? 'Version unavailable. The download button opens GitHub Releases. ' : 'ตรวจรุ่นล่าสุดไม่ได้ ปุ่มดาวน์โหลดจะเปิดหน้า GitHub Releases ')
-          : (en ? 'Offline. Reconnect to download. ' : 'ไม่มีอินเทอร์เน็ต เชื่อมต่อใหม่เพื่อดาวน์โหลด '), retry);
+        status.textContent = en ? 'Showing saved release details. ' : 'กำลังแสดงข้อมูลรุ่นที่บันทึกไว้ ';
+        const link = document.createElement('a');
+        link.href = 'https://github.com/joddoo-app/releases/releases/latest';
+        link.textContent = en ? 'Check GitHub' : 'ตรวจสอบบน GitHub';
+        status.append(link);
       } finally {
         clearTimeout(timer);
       }
-    };
+    }
     refresh();
+    window.addEventListener('online', refresh);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && Date.now() - checked >= 600000) refresh();
+    });
+    setInterval(() => {
+      if (!document.hidden && Date.now() - checked >= 600000) refresh();
+    }, 600000);
 
     const t = en ? {
       title: 'Terms of use and privacy policy',

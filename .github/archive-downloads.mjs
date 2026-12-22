@@ -68,4 +68,3 @@ if (changes.length && !process.argv.includes('--dry-run')) {
   api(repo + '/git/refs/heads/' + branch, 'PATCH', {sha:commit.sha, force:false});
 }
 if (!valid) throw Error('Latest APK not ready. Kept the previous website data.');
-
