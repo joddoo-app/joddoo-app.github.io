@@ -28,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet" media="print" data-font>
-  <link rel="stylesheet" href="../assets/style.css?v=layout9">
-  <script src="../assets/site.js?v=28" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=layout10">
+  <script src="../assets/site.js?v=29" defer></script>
 </head>
 <body>
 <a class="skip-main" href="#main-content">Skip to content</a>
@@ -95,15 +95,39 @@
       </details>
       <details id="car-icon"><summary>Installed, but missing from the car screen</summary>
           <p>Once you’ve tapped <b>Update</b> and the reinstall has finished, try <a href="index.html#install">steps 4 and 5</a>. You don’t need to keep reinstalling.</p>
-          <p>Some phones connect to Android Auto but don’t show JodDoo. In JodDoo on your phone, go to <b>Settings › Android Auto › App and car screen status</b> to check whether the JodDoo home screen has ever opened in the car.</p>
-          <p>If JodDoo is still missing, tap <b>แจ้งปัญหาจอรถ</b> (Report a car screen problem) or <a href="report.html?area=car">report it here</a>. Include which icons you can see in Customise launcher and on the car screen.</p><p><a href="#aa-developer">How to enable developer mode and Unknown sources in Android Auto</a></p></details>
+          <p>Some phones connect to Android Auto but don’t show JodDoo. In JodDoo on your phone, go to <b>Settings › App and car screen status</b> to check whether the JodDoo home screen has ever opened in the car.</p>
+          <p>If it’s still missing, some phones don’t record the reinstall the way Android Auto accepts. Try <a href="#advanced">the advanced method</a>, tap <b>แจ้งปัญหา</b> (Report a problem) on that status page, or <a href="report.html?area=car">report it here</a>. Include which icons you can see in Customise launcher and on the car screen.</p><p><a href="#aa-developer">How to enable developer mode and Unknown sources in Android Auto</a></p></details>
       <details id="aa-developer">
         <summary>How to enable developer mode and Unknown sources in Android Auto</summary>
         <p>Optional test while parked. You may still see only JodDoo Now Playing. This setting does not guarantee the main icon will appear. Phone developer options and USB debugging are not required.</p>
         <ol><li>On your phone, search Settings for <b>Android Auto</b> and open its settings.</li><li>Under About, tap <b>Version</b> to expand it. Tap <b>Version and permission info</b> 10 times.</li><li>Tap <b>OK</b> to allow development settings.</li><li>Open <b>⋮</b> at the top right, choose <b>Developer settings</b> and tick <b>Unknown sources</b> if available.</li><li>Reconnect to the car and look for <b>JodDoo</b> in the app launcher.</li></ol>
         <div class="guide-grid"><figure><img src="../assets/shots/aa-version.png" width="544" height="85" loading="lazy" decoding="async" alt="Tap Version and permission info 10 times"><figcaption>Tap Version and permission info 10 times</figcaption></figure><figure><img src="../assets/shots/aa-menu.png" width="595" height="114" loading="lazy" decoding="async" alt="Open Developer settings"><figcaption>Open Developer settings</figcaption></figure><figure><img src="../assets/shots/aa-source.png" width="904" height="127" loading="lazy" decoding="async" alt="Unknown sources selected for testing"><figcaption>Unknown sources selected for testing</figcaption></figure></div>
         <p>If you enabled these options for this test, clear Unknown sources afterwards and exit developer mode from the Android Auto ⋮ menu.</p>
-      </details><details id="advanced"><summary>Advanced option for supported phones (Shizuku)</summary><p>Shizuku is an optional third-party tool. The reinstall button appears only on compatible phones when Shizuku is running. This method has not been tested on every phone.</p></details></div></section>
+      </details><details id="advanced"><summary>Advanced: still missing after a reinstall (Shizuku + JodDoo)</summary>
+          <p>Some phones don’t record the install the way Android Auto accepts, even after reinstalling from the app. This method lets JodDoo reinstall itself through Shizuku. You don’t need to uninstall the app or use a computer.</p>
+          <p><b>Before you start</b> Update JodDoo, then tap <b>ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen) once in Settings › App and car screen status. If the normal way doesn’t work on your phone, the <b>ติดตั้งผ่าน Shizuku</b> (Install with Shizuku) button appears on the same page and guides you step by step for your phone brand. You need Android 11 or later and a Wi-Fi connection. No internet access is needed once Shizuku is downloaded.</p>
+          <h3>1. Get Shizuku</h3>
+          <p>Download it free from <a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api">Shizuku on Play Store</a>.</p>
+          <h3>2. Turn on developer options</h3>
+          <p>Tap the item for your brand 7 times and enter your screen lock if asked.</p>
+          <ul><li><b>Samsung</b> Settings › About phone › Software information › Build number</li><li><b>Xiaomi, Redmi, POCO</b> Settings › About phone › OS version or MIUI version</li><li><b>OPPO, realme, OnePlus</b> Settings › About device › Version › Build number</li><li><b>vivo, iQOO</b> Settings › About phone › Software version</li><li><b>Other brands</b> Settings › About phone › Build number</li></ul>
+          <h3>3. Turn on the options you need</h3>
+          <p>Open Developer options and turn on <b>USB debugging</b>. Some brands need more.</p>
+          <ul><li><b>OPPO, realme, OnePlus</b> Turn on <b>Disable permission monitoring</b>, near the end of the list. This pauses the phone’s own permission checks, so turn it off again after installing.</li><li><b>Xiaomi, Redmi, POCO</b> Turn on <b>Install via USB</b> and <b>USB debugging (Security settings)</b>. You may need to sign in to a Xiaomi account and insert a SIM first.</li><li><b>Samsung</b> If you can’t turn it on, pause Auto Blocker in Settings › Security and privacy and turn it back on after installing.</li></ul>
+          <h3>4. Pair Shizuku (once)</h3>
+          <ol><li>Open Shizuku, tap <b>Pairing</b> and allow notifications.</li><li>Go back to Developer options, tap the words <b>Wireless debugging</b> and turn on the switch on that page.</li><li>Tap <b>Pair device with pairing code</b>. Leave the 6-digit code open.</li><li>Pull down the notifications, tap <b>Enter pairing code</b> in Shizuku’s notification and type the code.</li></ol>
+          <div class="step-shots"><figure><img src="../assets/shots/shizuku-pair.webp" width="1000" height="1025" loading="lazy" alt="Shizuku home screen in Thai with the step-by-step guide, Pairing and Start buttons"><figcaption>Shizuku in Thai. The second button is Pairing (step 4) and the third is Start (step 5).</figcaption></figure></div>
+          <p>If a Xiaomi phone won’t let you type the code, switch the notification shade style to Android and set Shizuku’s battery use to “No restrictions”.</p>
+          <h3>5. Start Shizuku</h3>
+          <p>Go back to Shizuku and tap <b>Start</b> below Pairing. Wait until it says Shizuku is running.</p>
+          <h3>6. Reinstall JodDoo</h3>
+          <p>In JodDoo, go to Settings › App and car screen status › <b>ติดตั้งผ่าน Shizuku</b>. If Shizuku asks, choose “Allow all the time”, then tap <b>Update</b> in the phone’s installer. Reconnect to the car and open JodDoo from the app launcher.</p>
+          <div class="step-shots"><figure><img src="../assets/shots/shizuku-install.webp" width="968" height="151" loading="lazy" alt="Install with Shizuku button in JodDoo"><figcaption>The button in JodDoo</figcaption></figure><figure><img src="../assets/shots/shizuku-allow.webp" width="890" height="805" loading="lazy" alt="Shizuku asks whether JodDoo may use it, with Allow all the time and Deny"><figcaption>Shizuku’s question. Choose the first option, “Allow all the time”.</figcaption></figure></div>
+          <h3>When there’s a new version</h3>
+          <p>Shizuku stops when the phone restarts. If your phone needs it, turn on Wireless debugging and tap Start before updating. You don’t need to pair again. JodDoo remembers which way works on your phone and tells you before an update if Shizuku isn’t running.</p>
+          <h3>No button, or still not working?</h3>
+          <p>If the status page says <b>ติดตั้งจาก JodDoo</b> (Installed from JodDoo), the normal way already works and you don’t need Shizuku. Follow <a href="#car-icon">the steps for a missing icon</a> instead. If you’ve done every step and it’s still missing, <a href="report.html?area=car">report it</a>.</p>
+          <p>Shizuku is made by another developer. JodDoo doesn’t own it and can’t take responsibility for it. This method hasn’t been tested on every phone. After installing, you can turn off developer options and remove JodDoo’s access in Shizuku.</p></details></div></section>
 
   <section id="devices"><h2 class="title">Choose your phone brand</h2><div class="device-results" id="tested-phones"><h3>Tested phones</h3>
       <dl><dt>Samsung Galaxy A22 5G · SM-A226B</dt><dd><b>Home screen verified</b> Tested in a car with Android 13 and wireless Android Auto 18.3 after reinstalling from the app.</dd>
@@ -111,9 +135,11 @@
       <p>Results apply to the devices tested. Software and car displays vary. The brand guides below are not a compatibility guarantee.</p></div><div class="group"><details id="devices-1"><summary>Samsung (One UI)</summary>
           <p>If <b>Auto Blocker</b> blocks the install, check Settings › Security and privacy › Auto Blocker. If the JodDoo icon disappears after a long period of inactivity, open JodDoo on your phone and reconnect to your car.</p></details>
 <details id="devices-2"><summary>Xiaomi, Redmi, POCO (HyperOS / MIUI)</summary>
-          <p>Your phone may show a countdown while it scans the file. If the scan finds no problems, tap <b>Install</b> or <b>Update</b>, then try connecting to the car while parked.</p></details>
+          <p>Your phone may show a countdown while it scans the file. If the scan finds no problems, tap <b>Install</b> or <b>Update</b>, then try connecting to the car while parked.</p>
+          <p>If JodDoo is still missing after reinstalling from the app, try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
 <details id="devices-3"><summary>OPPO, realme, OnePlus</summary>
-          <p>Wait for the phone to finish checking the file. Some models also ask you to verify your identity on the phone before installing or updating.</p></details>
+          <p>Wait for the phone to finish checking the file. Some models also ask you to verify your identity on the phone before installing or updating.</p>
+          <p>If JodDoo is still missing after reinstalling from the app, try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
 <details id="devices-4"><summary>vivo, iQOO (OriginOS / Funtouch OS)</summary>
           <p>Some models ask you to wait or verify your account on the phone before installing. If Android asks for install permission during the reinstall, select JodDoo.</p></details>
 <details id="devices-5"><summary>Huawei, Honor without Google services</summary>

@@ -579,9 +579,12 @@ main.wrap > section:is(#issues,#devices,#faq,#trust,#verify)[id]:not(.hero,.pane
 .icon-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%),1fr)); gap: 12px; margin: 4px 0 16px; }
 .icon-guide p { margin: 0; padding: 18px; background: var(--s); border-radius: 18px; }
 .icon-guide b { margin-bottom: 6px; font-size: 18px; color: var(--p); }
-#aa-developer ol { padding-inline-start: 24px; }
-#aa-developer li { margin-bottom: 10px; }
-#aa-developer li::marker { font-weight: 700; color: var(--p); }
+#aa-developer ol, #advanced :is(ol,ul) { padding-inline-start: 24px; }
+#aa-developer li, #advanced li { margin-bottom: 10px; }
+#aa-developer li::marker, #advanced li::marker { font-weight: 700; color: var(--p); }
+#advanced h3 { margin: 26px 0 8px; font-weight: 800; font-size: 19px; line-height: 1.35; }
+#advanced :is(ol,ul) { margin: 0 0 20px; color: var(--onv); font-size: 15.5px; }
+#advanced li b { color: var(--on); }
 .skip-main { position: fixed; top: 8px; left: 8px; z-index: 30; padding: 12px 20px; border-radius: 24px; background: var(--p); color: var(--onp); transform: translateY(-150%); }
 .skip-main:focus { transform: none; }
 main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head > a { text-decoration: underline; text-underline-offset: 3px; }
