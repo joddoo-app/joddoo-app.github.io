@@ -1,9 +1,13 @@
 {
-  "version": "0.3.76",
-  "size": 1992688,
-  "published": "2026-12-21T20:32:55Z",
-  "downloads": 455,
+  "version": "0.3.77",
+  "size": 1996784,
+  "published": "2026-12-22T02:35:55Z",
+  "downloads": 464,
   "notes": [
+    {
+      "tag_name": "v0.3.77",
+      "body": "แก้ปัญหากดติดตั้งแอปซ้ำแล้วไม่มีอะไรเกิดขึ้น\n\n- ไปที่ ตั้งค่า › ติดตั้งแอปซ้ำ เพื่อเปิดตัวติดตั้งได้ทุกครั้ง แม้เคยติดตั้งซ้ำสำเร็จหรือกดยกเลิกไปแล้ว\n- หากเปิดตัวติดตั้งไม่ได้ แอปจะแจ้งสาเหตุและวิธีตรวจสอบ\n- เพิ่มตัวเลือกลบบัญชี JodDoo ในเมนูบัญชี และปรับปรุงนโยบายความเป็นส่วนตัว\n\nEnglish\n- Settings › Reinstall app (ติดตั้งแอปซ้ำ) now opens the installer even after a previous reinstall or cancellation.\n- Clearer messages explain why the installer could not open.\n- You can now delete your JodDoo account from the account menu. The privacy policy has also been updated.\n\n"
+    },
     {
       "tag_name": "v0.3.76",
       "body": "เปิดหรือปิดตัวบล็อกโฆษณาได้เองแล้ว\n\n- ตั้งค่า › แอป › บล็อกโฆษณา เปิดไว้เป็นค่าเริ่มต้น\n- ปิดแล้ว แอปจะไม่ซ่อนแบนเนอร์ ไม่กรองโฆษณา และไม่กดข้ามโฆษณาวิดีโอบนจอรถ หน้าเว็บแสดงตามที่เว็บส่งมา\n- มีผลกับหน้าที่เปิดถัดไปบนจอรถ\n\n"
