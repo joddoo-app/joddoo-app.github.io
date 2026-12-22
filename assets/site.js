@@ -274,15 +274,15 @@
     const status = document.getElementById('status');
     const send = document.getElementById('send');
     const m = en ? {
-      topic: 'Choose a topic first',
-      details: 'Please add a few more details',
+      fill: 'Please fill in: ',
+      names: { topic: 'topic', details: 'a description of the problem', phone: 'phone', car: 'car or head unit', version: 'JodDoo version', contact: 'how to reach you' },
       sending: 'Sending…',
       sent: 'Sent. Thank you! The developer will read it soon.',
       failed: 'Couldn\'t send. Check your connection and try again.',
       wait: 'Please wait a moment before sending again.',
     } : {
-      topic: 'เลือกเรื่องที่พบก่อน',
-      details: 'เขียนรายละเอียดอีกนิด',
+      fill: 'กรอกให้ครบก่อนส่ง: ',
+      names: { topic: 'เรื่องที่พบ', details: 'รายละเอียดอาการที่พบ', phone: 'รุ่นมือถือ', car: 'รุ่นรถหรือจอรถ', version: 'เวอร์ชัน JodDoo', contact: 'ช่องทางติดต่อกลับ' },
       sending: 'กำลังส่ง…',
       sent: 'ส่งเรื่องแล้ว ขอบคุณครับ ผู้พัฒนาจะอ่านและแก้ไขโดยเร็ว',
       failed: 'ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',
@@ -307,7 +307,10 @@
     const askedTopic = q.get('topic');
     if (fromApp && askedTopic && [...form.topic.options].some(o => o.value && o.value === askedTopic)) form.topic.value = askedTopic;
     const info = fromApp ? clean(q.get('info'), 600) : '';
-    if (info && !form.details.value) form.details.value = '\n\n— ' + (en ? 'From the app' : 'ข้อมูลจากแอป') + ' —\n' + info;
+    const appPart = info ? '— ' + (en ? 'From the app' : 'ข้อมูลจากแอป') + ' —\n' + info : '';
+    if (appPart && !form.details.value) form.details.value = '\n\n' + appPart;
+    const limits = { topic: 60, details: 3000, phone: 100, car: 100, version: 20, contact: 150 };
+    form.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
     const opened = Date.now();
     const cooldown = 'jd-report-sent';
     let last = 0;
@@ -322,18 +325,19 @@
       if (send.disabled) return;
       const elapsed = Date.now() - recent();
       if (elapsed >= 0 && elapsed < 30000) { say(m.wait, 'err'); return; }
-      const topic = clean(form.topic.value, 60);
-      const details = clean(form.details.value, 3000);
-      if (!topic) { say(m.topic, 'err'); return; }
-      if (details.length < 5) { say(m.details, 'err'); return; }
-      const fields = {
-        topic: { stringValue: topic },
-        details: { stringValue: details },
-        source: { stringValue: fromApp ? 'app' : (en ? 'web-en' : 'web') },
-      };
-      for (const [k, max] of [['phone', 100], ['car', 100], ['version', 20], ['contact', 150]]) {
+      const fields = { source: { stringValue: fromApp ? 'app' : (en ? 'web-en' : 'web') } };
+      const missing = [];
+      for (const [k, max] of Object.entries(limits)) {
         const v = clean(form[k].value, max);
-        if (v) fields[k] = { stringValue: v };
+        const filled = k === 'details' ? v.replace(appPart, '').trim().length >= 5 : v;
+        if (filled) form[k].removeAttribute('aria-invalid');
+        else { form[k].setAttribute('aria-invalid', 'true'); missing.push(k); }
+        fields[k] = { stringValue: v };
+      }
+      if (missing.length) {
+        say(m.fill + missing.map(k => m.names[k]).join(', '), 'err');
+        form[missing[0]].focus();
+        return;
       }
       send.disabled = true;
       say(m.sending);

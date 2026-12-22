@@ -28,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet" media="print" data-font>
-  <link rel="stylesheet" href="assets/style.css?v=layout8">
-  <script src="assets/site.js?v=27" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=layout9">
+  <script src="assets/site.js?v=28" defer></script>
 </head>
 <body>
 <a class="skip-main" href="#main-content">ข้ามไปยังเนื้อหา</a>
@@ -77,23 +77,23 @@
       <textarea name="details" rows="6" maxlength="3000" required placeholder="เกิดอะไรขึ้น ทำอะไรก่อนหน้านั้น และขึ้นข้อความว่าอะไร"></textarea>
     </label>
     <div class="row2">
-      <label>ยี่ห้อและรุ่นมือถือ <span class="opt">ไม่บังคับ</span>
-        <input name="phone" maxlength="100" placeholder="เช่น Samsung Galaxy A55">
+      <label>ยี่ห้อและรุ่นมือถือ <span class="opt">ดูได้ที่ การตั้งค่าเครื่อง › เกี่ยวกับโทรศัพท์</span>
+        <input name="phone" maxlength="100" required placeholder="เช่น Samsung Galaxy A55">
       </label>
-      <label>รุ่นรถหรือจอรถ <span class="opt">ไม่บังคับ</span>
-        <input name="car" maxlength="100" placeholder="เช่น Toyota Yaris Ativ">
+      <label>รุ่นรถหรือจอรถ <span class="opt">ถ้าไม่ได้ใช้กับรถ พิมพ์ว่า ไม่มี</span>
+        <input name="car" maxlength="100" required placeholder="เช่น Toyota Yaris Ativ">
       </label>
     </div>
     <div class="row2">
-      <label>เวอร์ชัน JodDoo <span class="opt">ไม่บังคับ</span>
-        <input name="version" maxlength="20" placeholder="ดูได้ที่ ตั้งค่า › ตรวจหาอัปเดต">
+      <label>เวอร์ชัน JodDoo <span class="opt">ถ้ายังติดตั้งไม่ได้ พิมพ์ว่า ไม่มี</span>
+        <input name="version" maxlength="20" required placeholder="ดูได้ที่ ตั้งค่า › ตรวจหาอัปเดต">
       </label>
-      <label>ช่องทางติดต่อกลับ <span class="opt">ไม่บังคับ</span>
-        <input name="contact" maxlength="150" placeholder="อีเมล">
+      <label>ช่องทางติดต่อกลับ <span class="opt">ใช้ตอบเรื่องนี้เท่านั้น</span>
+        <input name="contact" maxlength="150" required placeholder="อีเมล">
       </label>
     </div>
     <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="note-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><p>ข้อมูลที่ส่งเก็บไว้กับผู้ให้บริการระบบคลาวด์ที่ผู้พัฒนาใช้ ให้ผู้พัฒนาอ่านเพื่อแก้ปัญหาเท่านั้น คนอื่นอ่านไม่ได้ อย่าใส่รหัสผ่านหรือข้อมูลส่วนตัวที่ไม่จำเป็น ช่องทางติดต่อกลับใส่เฉพาะถ้าอยากให้ผู้พัฒนาตอบ</p></div>
+    <div class="note-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><p>ข้อมูลที่ส่งเก็บไว้กับผู้ให้บริการระบบคลาวด์ที่ผู้พัฒนาใช้ ให้ผู้พัฒนาอ่านเพื่อแก้ปัญหาเท่านั้น คนอื่นอ่านไม่ได้ อย่าใส่รหัสผ่านหรือข้อมูลส่วนตัวที่ไม่จำเป็น ช่องทางติดต่อกลับใช้เพื่อตอบหรือถามเพิ่มเกี่ยวกับเรื่องนี้เท่านั้น</p></div>
     <div class="send">
       <button class="btn filled lg" type="submit" id="send">ส่งเรื่อง<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       <p id="status" class="status" role="status"></p>

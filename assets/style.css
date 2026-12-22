@@ -295,6 +295,7 @@ footer.wrap { padding-bottom: 24px; }
 }
 .form textarea { height: auto; padding: 14px 16px; resize: vertical; }
 .form input::placeholder, .form textarea::placeholder { color: var(--onv); opacity: .8; }
+.form [aria-invalid="true"] { border-color: var(--onerrc); background: var(--errc); }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--p); outline-offset: -1px; border-color: transparent; }
 .form .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px; }
 .form .note-box { display: flex; gap: 14px; padding: 16px 20px; border-radius: 24px; background: var(--sc); color: var(--onsc); font-size: 14.5px; }
@@ -305,7 +306,7 @@ footer.wrap { padding-bottom: 24px; }
 .status { margin: 0; font-weight: 700; }
 .status:empty { display: none; }
 .status.ok { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--okc); color: var(--onokc); }
-.status.err { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--errc); color: var(--onerrc); }
+.status.err { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 24px; background: var(--errc); color: var(--onerrc); }
 
 .doc-hero { position: relative; overflow: hidden; padding: 56px 64px; border-radius: 56px; background: var(--pc); color: var(--onpc); }
 .doc-hero .deco { position: absolute; right: -80px; top: -110px; width: 380px; height: 380px; background: var(--tc); opacity: .5; }
@@ -500,7 +501,6 @@ ol.steps .shape { flex: none; width: 44px; height: 44px; }
 .shots { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .shots figure { background: none; padding: 0; gap: 12px; }
 .zoom { display: block; position: relative; border: 0; background: transparent; width: 100%; padding: 0; cursor: zoom-in; }
-.zoom::after { content: "⤢"; position: absolute; right: 12px; bottom: 12px; background: var(--pc); color: var(--onpc); border-radius: 50%; font: 24px/38px system-ui; width: 38px; }
 .shots .zoom img { aspect-ratio: 2 / 1; object-fit: contain; }
 .viewer { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100dvh; }
 .viewer::backdrop { background: rgb(0 0 0 / .9); }
@@ -590,7 +590,6 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
 .guide-grid figure { margin: 0; min-width: 0; }
 .guide-grid img, .icon-guide img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .guide-grid figcaption { font-size: 15px; color: var(--onv); margin-top: 10px; }
-.guide-grid .zoom::after, .icon-guide .zoom::after { display: none; }
 .icon-guide .zoom { margin-bottom: 14px; }
 .icon-guide .zoom:focus-visible, .guide-grid .zoom:focus-visible { outline-offset: 3px; }
 .device-results { padding: 20px 24px; margin: 18px 0; border-radius: 24px; background: var(--s1); }
