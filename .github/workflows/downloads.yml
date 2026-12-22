@@ -2,7 +2,7 @@ name: Archive APK download counts
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '3,13,23,33,43,53 * * * *'
 permissions:
   contents: write
 concurrency:

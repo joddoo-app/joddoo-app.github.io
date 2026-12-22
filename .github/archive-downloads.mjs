@@ -2,7 +2,6 @@ import { execFileSync } from 'node:child_process';
 
 const repo = 'repos/joddoo-app/joddoo-app.github.io';
 const branch = 'download-history';
-const file = repo + '/contents/downloads.json';
 const identity = { name: 'JodDoo', email: 'rbblackhack0950@users.noreply.github.com' };
 function api(path, method = 'GET', data) {
   const args = ['api', path, '-X', method];
@@ -12,36 +11,61 @@ function api(path, method = 'GET', data) {
   }));
 }
 
-const refs = api(repo + '/git/matching-refs/heads/' + branch);
-const exists = refs.some(r => r.ref === 'refs/heads/' + branch);
-const current = exists ? api(file + '?ref=' + branch) : null;
-const counts = current ? JSON.parse(Buffer.from(current.content, 'base64').toString()) : { '917655267': 1 };
-if (!Number.isSafeInteger(counts['917655267']) || counts['917655267'] < 1) throw Error('Invalid archive');
+const parent = api(repo + '/git/ref/heads/' + branch).object.sha;
+const tree = api(repo + '/git/trees/' + parent);
+function read(name) {
+  const entry = tree.tree.find(f => f.path === name);
+  if (!entry) return null;
+  const file = api(repo + '/git/blobs/' + entry.sha);
+  return JSON.parse(Buffer.from(file.content, 'base64').toString());
+}
+const counts = read('downloads.json');
+if (!counts?.['917655267'] || Object.entries(counts).some(([id,n]) =>
+    !/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(n) || n < 0)) throw Error('Invalid archive');
 const before = JSON.stringify(counts);
+const previous = read('latest.json');
+const source = 'repos/joddoo-app/releases/releases';
+const latest = api(source + '/latest');
+const notes = [];
 for (let page = 1; ; page++) {
-  const releases = api('repos/joddoo-app/releases/releases?per_page=100&page=' + page);
+  const releases = api(source + '?per_page=100&page=' + page);
   for (const release of releases) {
     if (release.draft) continue;
+    if (!release.prerelease && /^v\d+\.\d+\.\d+$/.test(release.tag_name) && notes.length < 4) {
+      notes.push({tag_name: release.tag_name, body: (release.body || '').split(/\r?\n/)
+        .filter(line => !/https?:|[a-f0-9]{64}|@/i.test(line)).join('\n').slice(0, 2400)});
+    }
     for (const asset of release.assets) {
       if (!/\.apk$/i.test(asset.name) || asset.created_at < '2026-12-21T20:05:41Z') continue;
-      if (!Number.isSafeInteger(asset.id) || !Number.isSafeInteger(asset.download_count)) throw Error('Invalid asset');
+      if (!Number.isSafeInteger(asset.id) || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) throw Error('Invalid asset');
       counts[asset.id] = Math.max(counts[asset.id] || 0, asset.download_count);
     }
   }
   if (releases.length < 100) break;
 }
-if (exists && JSON.stringify(counts) === before) process.exit(0);
-const message = 'Archive APK download counts';
-const content = JSON.stringify(counts, null, 2) + '\n';
-if (exists) {
-  api(file, 'PUT', { branch, message, sha: current.sha, content: Buffer.from(content).toString('base64'),
-    author: identity, committer: identity });
-} else {
-  const tree = api(repo + '/git/trees', 'POST', {
-    tree: [{ path: 'downloads.json', type: 'blob', mode: '100644', content }]
-  });
-  const commit = api(repo + '/git/commits', 'POST', {
-    tree: tree.sha, parents: [], message, author: identity, committer: identity
-  });
-  api(repo + '/git/refs', 'POST', { ref: 'refs/heads/' + branch, sha: commit.sha });
+const version = latest.tag_name.slice(1);
+const asset = latest.assets.find(a => a.name === 'JodDoo-' + version + '.apk');
+const expected = 'https://github.com/joddoo-app/releases/releases/download/v' + version + '/JodDoo-' + version + '.apk';
+const changes = [];
+function update(path, value) {
+  changes.push({path, type:'blob', mode:'100644', content: JSON.stringify(value, null, 2) + '\n'});
 }
+if (JSON.stringify(counts) !== before) update('downloads.json', counts);
+const valid = /^v\d+\.\d+\.\d+$/.test(latest.tag_name) && asset?.browser_download_url === expected &&
+  asset.state === 'uploaded' && asset.size > 0 && counts[asset.id] != null && Date.parse(latest.published_at) > 0;
+if (valid) {
+  const downloads = Object.values(counts).reduce((sum, n) => sum + n, 425);
+  const snapshot = {version, size: asset.size, published: latest.published_at, downloads, notes};
+  console.log(version, downloads);
+  if (JSON.stringify(snapshot) !== JSON.stringify(previous)) update('latest.json', snapshot);
+}
+if (changes.length && !process.argv.includes('--dry-run')) {
+  const next = api(repo + '/git/trees', 'POST', {base_tree:tree.sha, tree:changes});
+  const commit = api(repo + '/git/commits', 'POST', {
+    tree: next.sha, parents: [parent], message: 'Archive APK counts and refresh website release data',
+    author: identity, committer: identity
+  });
+  api(repo + '/git/refs/heads/' + branch, 'PATCH', {sha:commit.sha, force:false});
+}
+if (!valid) throw Error('Latest APK not ready. Kept the previous website data.');
+
