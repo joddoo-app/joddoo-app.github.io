@@ -1,9 +1,13 @@
 {
-  "version": "0.3.77",
+  "version": "0.3.78",
   "size": 1996784,
-  "published": "2026-12-22T02:35:55Z",
-  "downloads": 464,
+  "published": "2026-12-22T02:50:50Z",
+  "downloads": 471,
   "notes": [
+    {
+      "tag_name": "v0.3.78",
+      "body": "แก้ปัญหามือถือเปลืองแบตหลังเลิกใช้บนจอรถ\n\n- เมื่อเปิด EQ แล้วเล่นคลิป แอปเคยเปิดช่องเสียงค้างไว้หลังตัดการเชื่อมต่อ Android Auto ทำให้มือถือพักเครื่องไม่ได้ ตอนนี้แอปปิดช่องเสียงให้เองเมื่อไม่มีคลิปเล่น\n- กดหยุดคลิปไว้บนจอรถก็ปิดช่องเสียงเช่นกัน และเปิดกลับเมื่อกดเล่นต่อ\n\nEnglish\n- Fixed battery drain after disconnecting from Android Auto: with EQ on, the app kept the phone's audio output open and stopped the phone from sleeping.\n- The audio output now also closes while a clip is paused, and opens again when you press play.\n\n"
+    },
     {
       "tag_name": "v0.3.77",
       "body": "แก้ปัญหากดติดตั้งแอปซ้ำแล้วไม่มีอะไรเกิดขึ้น\n\n- ไปที่ ตั้งค่า › ติดตั้งแอปซ้ำ เพื่อเปิดตัวติดตั้งได้ทุกครั้ง แม้เคยติดตั้งซ้ำสำเร็จหรือกดยกเลิกไปแล้ว\n- หากเปิดตัวติดตั้งไม่ได้ แอปจะแจ้งสาเหตุและวิธีตรวจสอบ\n- เพิ่มตัวเลือกลบบัญชี JodDoo ในเมนูบัญชี และปรับปรุงนโยบายความเป็นส่วนตัว\n\nEnglish\n- Settings › Reinstall app (ติดตั้งแอปซ้ำ) now opens the installer even after a previous reinstall or cancellation.\n- Clearer messages explain why the installer could not open.\n- You can now delete your JodDoo account from the account menu. The privacy policy has also been updated.\n\n"
