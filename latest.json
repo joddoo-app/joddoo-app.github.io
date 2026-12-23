@@ -1,9 +1,13 @@
 {
-  "version": "0.3.80",
-  "size": 2124320,
-  "published": "2026-12-22T18:22:35Z",
-  "downloads": 613,
+  "version": "0.3.81",
+  "size": 2128416,
+  "published": "2026-12-23T04:11:40Z",
+  "downloads": 624,
   "notes": [
+    {
+      "tag_name": "v0.3.81",
+      "body": "แก้ชื่อทางลัดที่ล้นบนจอรถ\n\n- ชื่อ JodDoo, Google, YouTube และ YouTube Music ในแถบปักหมุดขึ้นครบแล้ว บนจอที่มีแถบเมนูอยู่ด้านข้าง เดิมชื่อถูกตัดกลางคำ เช่น “JodDo / o”\n- ถ้าจอแคบมาก ชื่อจะอยู่ใต้โลโก้แทน\n- ทางลัด Google และ YouTube ที่เคยขึ้นเป็นที่อยู่เว็บ เช่น “google.com” กลับมาเป็นชื่อปกติ\n\nEnglish\n- JodDoo, Google, YouTube and YouTube Music in the pinned row are no longer cut in the middle of a word on cars with the menu bar at the side (\"JodDo / o\").\n- On very narrow screens the name sits below the logo.\n- Google and YouTube shortcuts that were named after their address (\"google.com\") show their normal names again.\n\n"
+    },
     {
       "tag_name": "v0.3.80",
       "body": "เล่นต่อได้ราบรื่นขึ้น เหลือไอคอนเดียวบนจอรถ และมีทางลัดสตรีมมิงเพิ่ม\n\n- จอรถแสดงไอคอน JodDoo อันเดียว ไม่สับสนกับ JodDoo Now Playing อีก การ์ดสื่อและปุ่มบนพวงมาลัยยังใช้ได้ แต่คลิปล่าสุดจะไม่เล่นเองตอนต่อรถ ให้กดเล่น\n- เพิ่มทางลัด YouTube Music, Viu, iQIYI, WeTV, TrueID และ AIS PLAY พร้อมโลโก้ บางเว็บต้องสมัครหรือเข้าสู่ระบบเอง\n- กด Home แล้วกลับเข้าทางลัดเดิม คลิปหรือเพลงเล่นต่อ ไม่โหลดใหม่ และสื่อหยุดเมื่อเปลี่ยนไปเว็บอื่น\n- แก้คลิปสั้นและตัวอย่างหนังที่จบเอง “ดูต่อ” ที่จำผิดที่ ปุ่มเต็มจอที่ใหญ่เกินหรือกดได้ครั้งเดียว และเว็บบางแบบที่ทำให้แอปปิด\n- ปุ่มลอยเป็นวงกลมทุกสถานะ\n- สำคัญ: สิทธิ์ตำแหน่งต้องเป็น “แน่นอน” ตำแหน่งแบบ “โดยประมาณ” บอกความเร็วรถไม่ได้ จอรถจะพักคลิปไว้จนกว่าจะเปลี่ยน แอปมีปุ่มพาไปแก้ให้\n\nEnglish\n- One JodDoo icon on the car screen. The media card and steering-wheel buttons still work, but the last clip no longer starts by itself when you connect. Press play.\n- New shortcuts with logos: YouTube Music, Viu, iQIYI, WeTV, TrueID and AIS PLAY. Some need your own account.\n- Go Home and back through the same shortcut and your clip or song plays on. Media stops when you open another website.\n- Fixed short clips and trailers that ended by themselves, \"Continue\" returning to the wrong place, full-screen buttons that were too large or worked only once, and some websites that closed the app.\n- Floating buttons stay round while pressed.\n- Important: location access must be \"Precise\". An approximate location cannot tell the car's speed, so clips stay paused until you change it. The app has a button that takes you there.\n\n"
@@ -15,10 +19,6 @@
     {
       "tag_name": "v0.3.78",
       "body": "แก้ปัญหามือถือเปลืองแบตหลังเลิกใช้บนจอรถ\n\n- เมื่อเปิด EQ แล้วเล่นคลิป แอปเคยเปิดช่องเสียงค้างไว้หลังตัดการเชื่อมต่อ Android Auto ทำให้มือถือพักเครื่องไม่ได้ ตอนนี้แอปปิดช่องเสียงให้เองเมื่อไม่มีคลิปเล่น\n- กดหยุดคลิปไว้บนจอรถก็ปิดช่องเสียงเช่นกัน และเปิดกลับเมื่อกดเล่นต่อ\n\nEnglish\n- Fixed battery drain after disconnecting from Android Auto: with EQ on, the app kept the phone's audio output open and stopped the phone from sleeping.\n- The audio output now also closes while a clip is paused, and opens again when you press play.\n\n"
-    },
-    {
-      "tag_name": "v0.3.77",
-      "body": "แก้ปัญหากดติดตั้งแอปซ้ำแล้วไม่มีอะไรเกิดขึ้น\n\n- ไปที่ ตั้งค่า › ติดตั้งแอปซ้ำ เพื่อเปิดตัวติดตั้งได้ทุกครั้ง แม้เคยติดตั้งซ้ำสำเร็จหรือกดยกเลิกไปแล้ว\n- หากเปิดตัวติดตั้งไม่ได้ แอปจะแจ้งสาเหตุและวิธีตรวจสอบ\n- เพิ่มตัวเลือกลบบัญชี JodDoo ในเมนูบัญชี และปรับปรุงนโยบายความเป็นส่วนตัว\n\nEnglish\n- Settings › Reinstall app (ติดตั้งแอปซ้ำ) now opens the installer even after a previous reinstall or cancellation.\n- Clearer messages explain why the installer could not open.\n- You can now delete your JodDoo account from the account menu. The privacy policy has also been updated.\n\n"
     }
   ]
 }
