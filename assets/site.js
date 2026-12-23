@@ -60,8 +60,6 @@
     function showCount() {
       const n = Math.max(active ? active.downloads : 0, live).toLocaleString(en ? 'en-GB' : 'th-TH');
       count.textContent = en ? 'About ' + n + ' APK downloads' : 'ดาวน์โหลดแล้วประมาณ ' + n + ' ครั้ง';
-      count.title = en ? 'Includes an estimated 425 earlier downloads. Repeat downloads count.' :
-        'รวมยอดเดิมโดยประมาณ 425 ครั้ง นับการดาวน์โหลดซ้ำด้วย';
     }
     function applySnapshot(data) {
       if (!data || typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
