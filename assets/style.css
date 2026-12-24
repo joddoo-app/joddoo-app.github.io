@@ -320,7 +320,7 @@ footer.wrap { padding-bottom: 24px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .status { margin: 0; font-weight: 700; }
 .status:empty { display: none; }
-.status.ok { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--okc); color: var(--onokc); }
+.status.ok { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 24px; background: var(--okc); color: var(--onokc); }
 .status.err { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 24px; background: var(--errc); color: var(--onerrc); }
 
 .doc-hero { position: relative; overflow: hidden; padding: 56px 64px; border-radius: 56px; background: var(--pc); color: var(--onpc); }
