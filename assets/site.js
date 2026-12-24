@@ -323,8 +323,16 @@
       status.append(line);
     };
     const clean = (v, max) => String(v || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max);
-    const q = new URLSearchParams(location.search);
+    const kept = () => new URLSearchParams(location.hash.slice(1));
+    const asked = new URLSearchParams(location.search);
+    const q = kept().has('v') ? kept() : asked;
     const fromApp = /^[0-9.]{1,20}$/.test(q.get('v') || '');
+    if (fromApp && q === asked) window.history.replaceState(null, '', location.pathname + '#' + q);
+    window.addEventListener('hashchange', () => {
+      if (!kept().has('v') || String(kept()) === String(q)) return;
+      form.reset();
+      location.reload();
+    });
     if (fromApp) form.version.value = q.get('v');
     if (q.get('phone')) form.phone.value = clean(q.get('phone'), 100);
     const helpTopics = new Map([
@@ -342,7 +350,8 @@
     if (appPart && !form.details.value) form.details.value = '\n\n' + appPart;
     const language = document.querySelector('header .lang');
     const draftKey = 'jd-report-draft';
-    language.search = location.search;
+    if (fromApp) language.hash = q;
+    else language.search = location.search;
     language.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       const draft = { app: appPart };
@@ -545,6 +554,7 @@
   const language = document.querySelector('header a.lang');
   if (language) {
     const url = new URL(language.href);
+    const fromApp = url.hash;
     const sections = [...document.querySelectorAll('main > section[id], main .clause[id], main .part[id], main > form[id]')];
     const details = [...document.querySelectorAll('main details[id]')];
     function updateLanguage() {
@@ -558,7 +568,7 @@
       const last = opened.find(node => node.matches(':focus-within')) || opened.find(current) || opened[0];
       if (last && !(target instanceof HTMLDetailsElement) && (!target || target.contains(last) || current(last))) target = last;
       if (target?.id === 'download') target = null;
-      url.hash = target?.dataset.other || target?.id || '';
+      url.hash = fromApp || target?.dataset.other || target?.id || '';
       if (language.href !== url.href) language.href = url.href;
     }
     if (!search) {
