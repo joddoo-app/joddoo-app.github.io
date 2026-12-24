@@ -65,9 +65,8 @@
       if (!data || typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
           !Number.isSafeInteger(data.downloads) || data.downloads < 425 ||
           !Number.isSafeInteger(data.size) || data.size <= 0 || !Number.isFinite(Date.parse(data.published))) return false;
-      if (active && (Date.parse(data.published) < Date.parse(active.published) ||
-          data.downloads < active.downloads)) return false;
-      active = data;
+      if (active && Date.parse(data.published) < Date.parse(active.published)) return false;
+      active = {...data, downloads:Math.max(data.downloads, active ? active.downloads : 0)};
       const tag = data.version;
       const mb = (data.size / 1048576).toFixed(1);
       const date = new Date(data.published).toLocaleDateString(en ? 'en-GB' : 'th-TH', {
@@ -183,6 +182,7 @@
     };
 
     let dialog = null;
+    let load = null;
     const build = () => {
       dialog = el('dialog', 'consent');
       dialog.setAttribute('aria-labelledby', 'consent-title');
@@ -192,20 +192,17 @@
       head.append(h, el('p', '', t.lead));
       const body = el('div', 'consent-body');
       body.tabIndex = 0;
-      const note = el('p', 'consent-note', t.loading);
-      body.append(note);
+      const note = el('p', 'consent-note');
       const foot = el('div', 'consent-foot');
       const hint = el('small', 'consent-hint', t.scroll);
       const label = el('label', 'consent-agree');
       const box = el('input');
       box.type = 'checkbox';
-      box.disabled = true;
       label.append(box, el('span', '', t.agree));
       const actions = el('div', 'consent-actions');
       const cancel = el('button', 'btn text', t.cancel);
       const go = el('button', 'btn filled', t.go);
       cancel.type = go.type = 'button';
-      go.disabled = true;
       actions.append(cancel, go);
       foot.append(hint, label, actions);
       dialog.append(head, body, foot);
@@ -226,41 +223,56 @@
       });
       document.body.append(dialog);
 
-      fetch('policy.html', { cache: 'no-cache' })
-        .then(r => r.ok ? r.text() : Promise.reject())
-        .then(html => {
-          const page = new DOMParser().parseFromString(html, 'text/html');
-          const parts = page.querySelectorAll('main .summary, main .doc');
-          if (!parts.length) throw new Error();
-          const tags = new Set(['A', 'B', 'I', 'STRONG', 'EM', 'BR', 'DIV', 'SECTION', 'H1', 'H2', 'H3', 'P', 'UL', 'OL', 'LI', 'SPAN', 'svg', 'path']);
-          const attrs = new Set(['class', 'id', 'aria-hidden', 'aria-label', 'viewBox', 'd', 'href']);
-          parts.forEach(p => [p, ...p.querySelectorAll('*')].forEach(el => {
-            if (el !== p && !tags.has(el.tagName)) { el.remove(); return; }
-            [...el.attributes].forEach(a => {
-              if (!attrs.has(a.name) || (a.name === 'href' && !/^(#|https:\/\/|mailto:)/i.test(a.value.trim()))) el.removeAttribute(a.name);
-            });
-          }));
-          body.replaceChildren(...[...parts].map(p => document.importNode(p, true)));
-          body.querySelectorAll('a[href^="#"]').forEach(a => a.removeAttribute('href'));
-          body.scrollTop = 0;
-          checkEnd();
-        })
-        .catch(() => {
-          note.textContent = t.failed;
-          const a = el('a', '', t.open);
-          a.href = 'policy.html';
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          note.append(a);
-          box.disabled = false;
-          hint.hidden = true;
-        });
+      let asked = false;
+      load = () => {
+        if (asked) return;
+        asked = true;
+        note.textContent = t.loading;
+        body.replaceChildren(note);
+        box.checked = false;
+        box.disabled = go.disabled = true;
+        hint.hidden = false;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        fetch('policy.html', { cache: 'no-cache', signal: controller.signal })
+          .then(r => r.ok ? r.text() : Promise.reject())
+          .then(html => {
+            const page = new DOMParser().parseFromString(html, 'text/html');
+            const parts = page.querySelectorAll('main .summary, main .doc');
+            if (!parts.length) throw new Error();
+            const tags = new Set(['A', 'B', 'I', 'STRONG', 'EM', 'BR', 'DIV', 'SECTION', 'H1', 'H2', 'H3', 'P', 'UL', 'OL', 'LI', 'SPAN', 'svg', 'path']);
+            const attrs = new Set(['class', 'id', 'aria-hidden', 'aria-label', 'viewBox', 'd', 'href']);
+            parts.forEach(p => [p, ...p.querySelectorAll('*')].forEach(el => {
+              if (el !== p && !tags.has(el.tagName)) { el.remove(); return; }
+              [...el.attributes].forEach(a => {
+                if (!attrs.has(a.name) || (a.name === 'href' && !/^(#|https:\/\/|mailto:)/i.test(a.value.trim()))) el.removeAttribute(a.name);
+              });
+            }));
+            body.replaceChildren(...[...parts].map(p => document.importNode(p, true)));
+            body.querySelectorAll('a[href^="#"]').forEach(a => a.removeAttribute('href'));
+            body.scrollTop = 0;
+            checkEnd();
+          })
+          .catch(() => {
+            asked = false;
+            note.textContent = t.failed;
+            const a = el('a', '', t.open);
+            a.href = 'policy.html';
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            note.append(a);
+            box.disabled = false;
+            hint.hidden = true;
+          })
+          .finally(() => clearTimeout(timer));
+      };
     };
 
     dl.addEventListener('click', e => {
       if (accepted() || typeof HTMLDialogElement === 'undefined') return;
       e.preventDefault();
       if (!dialog) build();
+      load();
       dialog.showModal();
     });
   }
@@ -269,6 +281,7 @@
   if (form) {
     const KEY = 'AIzaSyBmBVDQ7K1BLmD_aLMBemDLNdXtdjQKW1g';
     const DOC = 'projects/joddoo-rbb/databases/(default)/documents';
+    const EMAIL = 'support.joddoo@gmail.com';
     const status = document.getElementById('status');
     const send = document.getElementById('send');
     const m = en ? {
@@ -276,17 +289,40 @@
       names: { topic: 'topic', details: 'a description of the problem', phone: 'phone', car: 'car or head unit', version: 'JodDoo version', contact: 'how to reach you' },
       sending: 'Sending…',
       sent: 'Sent. Thank you! The developer will read it soon.',
-      failed: 'Couldn\'t send. Check your connection and try again.',
+      failed: 'Couldn\'t send. Check your connection and try again, or email ',
+      slow: 'No answer from the server. Try again, or email ',
+      busy: 'Many reports are coming in right now. Wait a minute and try again, or email ',
+      down: 'Reports can\'t be received right now. Try again later, or email ',
+      again: 'Press Send once more to confirm.',
       wait: 'Please wait a moment before sending again.',
     } : {
       fill: 'กรอกให้ครบก่อนส่ง: ',
       names: { topic: 'เรื่องที่พบ', details: 'รายละเอียดอาการที่พบ', phone: 'รุ่นมือถือ', car: 'รุ่นรถหรือจอรถ', version: 'เวอร์ชัน JodDoo', contact: 'ช่องทางติดต่อกลับ' },
       sending: 'กำลังส่ง…',
       sent: 'ส่งเรื่องแล้ว ขอบคุณครับ ผู้พัฒนาจะอ่านและแก้ไขโดยเร็ว',
-      failed: 'ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',
+      failed: 'ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง หรือส่งอีเมลถึง ',
+      slow: 'ระบบยังไม่ตอบ ลองกดส่งอีกครั้ง หรือส่งอีเมลถึง ',
+      busy: 'ตอนนี้มีเรื่องเข้ามาหลายเรื่อง รอ 1 นาทีแล้วกดส่งอีกครั้ง หรือส่งอีเมลถึง ',
+      down: 'ตอนนี้ระบบรับเรื่องไม่ได้ ลองใหม่ภายหลัง หรือส่งอีเมลถึง ',
+      again: 'กดส่งอีกครั้งเพื่อยืนยัน',
       wait: 'รอสักครู่ก่อนส่งเรื่องถัดไป',
     };
+    const limits = { topic: 60, details: 3000, phone: 100, car: 100, version: 20, contact: 150 };
     const say = (text, cls) => { status.textContent = text; status.className = 'status' + (cls ? ' ' + cls : ''); };
+    const offerEmail = text => {
+      const line = document.createElement('span');
+      const link = document.createElement('a');
+      link.href = 'mailto:' + EMAIL;
+      link.textContent = EMAIL;
+      link.addEventListener('click', () => {
+        const body = Object.keys(limits).map(k => m.names[k] + ': ' + form[k].value.trim()).join('\r\n');
+        const full = 'mailto:' + EMAIL + '?' + new URLSearchParams({ subject: 'JodDoo', body }).toString().replace(/\+/g, '%20');
+        link.href = full.length < 2000 || /Android|iPhone/.test(navigator.userAgent) ? full : 'mailto:' + EMAIL;
+      });
+      line.append(text, link);
+      say('', 'err');
+      status.append(line);
+    };
     const clean = (v, max) => String(v || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max);
     const q = new URLSearchParams(location.search);
     const fromApp = /^[0-9.]{1,20}$/.test(q.get('v') || '');
@@ -298,18 +334,31 @@
       ['faq', 'คำถามทั่วไปและการใช้งาน']
     ]);
     const area = q.get('area');
-    if (!fromApp && helpTopics.has(area)) {
-      form.topic.value = helpTopics.get(area);
-      document.querySelector('header .lang').search = '?area=' + area;
-    }
+    if (!fromApp && helpTopics.has(area)) form.topic.value = helpTopics.get(area);
     const askedTopic = q.get('topic');
     if (fromApp && askedTopic && [...form.topic.options].some(o => o.value && o.value === askedTopic)) form.topic.value = askedTopic;
     const info = fromApp ? clean(q.get('info'), 600) : '';
     const appPart = info ? '— ' + (en ? 'From the app' : 'ข้อมูลจากแอป') + ' —\n' + info : '';
+    const fromAppLines = appPart.split('\n').map(line => line.trim());
     if (appPart && !form.details.value) form.details.value = '\n\n' + appPart;
-    const limits = { topic: 60, details: 3000, phone: 100, car: 100, version: 20, contact: 150 };
+    const language = document.querySelector('header .lang');
+    const draftKey = 'jd-report-draft';
+    language.search = location.search;
+    language.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const draft = { app: appPart };
+      for (const k of Object.keys(limits)) draft[k] = form[k].value;
+      try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); } catch {}
+    });
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(draftKey));
+      sessionStorage.removeItem(draftKey);
+      if (draft) {
+        for (const k of Object.keys(limits)) form[k].value = draft[k];
+        form.details.value = draft.details.replace(draft.app, () => appPart);
+      }
+    } catch {}
     form.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
-    const opened = Date.now();
     const cooldown = 'jd-report-sent';
     let last = 0;
     const recent = () => {
@@ -319,15 +368,19 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (form.website.value || Date.now() - opened < 3000) return;
       if (send.disabled) return;
+      if (form.website.value) {
+        form.website.value = '';
+        say(m.again, 'err');
+        return;
+      }
       const elapsed = Date.now() - recent();
       if (elapsed >= 0 && elapsed < 30000) { say(m.wait, 'err'); return; }
       const fields = { source: { stringValue: fromApp ? 'app' : (en ? 'web-en' : 'web') } };
       const missing = [];
       for (const [k, max] of Object.entries(limits)) {
         const v = clean(form[k].value, max);
-        const filled = k === 'details' ? v.replace(appPart, '').trim().length >= 5 : v;
+        const filled = k === 'details' ? v.split('\n').filter(line => !fromAppLines.includes(line.trim())).join('').trim().length >= 5 : v;
         if (filled) form[k].removeAttribute('aria-invalid');
         else { form[k].setAttribute('aria-invalid', 'true'); missing.push(k); }
         fields[k] = { stringValue: v };
@@ -339,7 +392,11 @@
       }
       send.disabled = true;
       say(m.sending);
+      const early = Math.max(0, 3000 - performance.now());
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), early + 20000);
       try {
+        await new Promise(done => setTimeout(done, early));
         const start = crypto.getRandomValues(new Uint8Array(1))[0] % 8;
         let minute = Math.floor(Date.now() / 60000);
         let synced = false;
@@ -349,6 +406,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             referrerPolicy: 'strict-origin',
+            signal: controller.signal,
             body: JSON.stringify({ writes: [{
               update: { name: DOC + '/reports/' + slot, fields },
               updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
@@ -358,7 +416,7 @@
           if (r.ok) break;
           if (r.status === 403 && !synced) {
             synced = true;
-            const head = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+            const head = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
             const server = Math.floor(Date.parse(head.headers.get('Date')) / 60000);
             if (Number.isFinite(server) && server !== minute) {
               minute = server;
@@ -366,19 +424,22 @@
               continue;
             }
           }
-          if (r.status !== 409) throw new Error();
-          if (i === 7) { say(m.wait, 'err'); return; }
+          if (r.status !== 409) throw new Error('down');
+          if (i === 7) { offerEmail(m.busy); return; }
         }
         last = Date.now();
         try { localStorage.setItem(cooldown, String(last)); } catch {}
         form.reset();
         say(m.sent, 'ok');
       } catch (err) {
-        say(m.failed, 'err');
+        offerEmail(err.name === 'AbortError' ? m.slow : err.message === 'down' ? m.down : m.failed);
       } finally {
+        clearTimeout(timer);
         send.disabled = false;
       }
     });
+    say('');
+    send.disabled = false;
   }
 })();
 
@@ -417,10 +478,11 @@
     const matches = document.getElementById('matches');
     const cards = document.querySelector('.topics');
     const panels = [...document.querySelectorAll('.help-page > section')];
+    const plain = text => text.toLowerCase().replace(/wi[-‑]fi/g, 'wifi').replace(/อั[พป]เด[ทต]/g, 'อัปเดต');
     const entries = [...document.querySelectorAll('.help-page details, .device-results, .verify .tile')].map(item => ({
       item,
       title: item.querySelector('summary, .label, h3').textContent.trim(),
-      text: item.textContent.toLowerCase()
+      text: plain(item.textContent)
     }));
     function showPanel(panel) {
       const group = panel?.id === 'verify' ? 'trust' : panel?.id;
@@ -433,14 +495,14 @@
       }
     }
     function filter() {
-      const query = search.value.trim().toLowerCase();
+      const query = plain(search.value.trim());
       cards.hidden = !!query;
       matches.replaceChildren();
       showPanel(null);
       if (!query) return;
       const words = query.split(/\s+/);
       const found = entries.filter(entry => words.every(word => entry.text.includes(word)));
-      found.sort((a,b) => Number(b.title.toLowerCase().includes(query)) - Number(a.title.toLowerCase().includes(query)));
+      found.sort((a,b) => Number(plain(b.title).includes(query)) - Number(plain(a.title).includes(query)));
       if (!found.length) {
         matches.textContent = en ? 'No matches. Try a shorter phrase.' : 'ไม่พบคำตอบ ลองใช้คำสั้นลง';
         const report = document.createElement('a');
@@ -458,6 +520,7 @@
     function reveal() {
       const target = document.getElementById(location.hash.slice(1));
       const panel = panels.find(section => section.contains(target));
+      if (target && !panel) return;
       search.value = '';
       cards.hidden = false;
       matches.replaceChildren();
@@ -475,6 +538,7 @@
       const link = event.target.closest('a[href^="#"]');
       if (link && link.hash === location.hash) reveal();
     });
+    showPanel(null);
     reveal();
   }
 
