@@ -104,6 +104,7 @@ h2.title { font-size: clamp(36px, 4.4vw, 52px); line-height: 1.15; letter-spacin
 p.sub { color: var(--onv); margin: 0 0 40px; font-size: 18px; max-width: 46em; }
 .chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--s); color: var(--on); font-weight: 600; font-size: 14px; }
 .chip .ico { width: 18px; height: 18px; color: var(--p); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .hero { position: relative; overflow: hidden; padding: 64px 64px 72px; border-radius: 56px; background: var(--pc); color: var(--onpc); }
 .hero .deco { position: absolute; right: -120px; top: -140px; width: 520px; height: 520px; background: var(--peach); opacity: .38; }
@@ -552,7 +553,6 @@ main.wrap > section:is(#issues,#devices,#faq,#trust,#verify)[id]:not(.hero,.pane
 #compatibility { margin: 18px 0 4px; font-size: 15px; font-weight: 600; }
 #compatibility + .ver { margin: 0; }
 #count[hidden] { display: none; }
-#count { background: var(--pc); color: var(--onpc); }
 #release-info { margin: 0 0 16px; font-size: 15px; color: var(--onv); }
 #popular, .help-page { padding-bottom: 0; }
 #popular .btn { margin-top: 10px; }
