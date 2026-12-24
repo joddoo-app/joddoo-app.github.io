@@ -7,7 +7,6 @@
     return;
   }
 
-  document.querySelectorAll('link[data-font]').forEach(link => { link.media = 'all'; });
   const en = document.documentElement.lang === 'en';
   const RELEASES = 'https://github.com/joddoo-app/releases/releases/download/';
   const POLICY = 'policy_ok_21';
