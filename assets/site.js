@@ -72,7 +72,7 @@
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'
       });
       dl.href = RELEASES + 'v' + tag + '/JodDoo-' + tag + '.apk';
-      document.getElementById('ver').textContent = (en ? 'Version ' : 'เวอร์ชัน ') + tag + ' · ' + mb + ' MB · Android 8+';
+      document.getElementById('ver').textContent = (en ? 'Version ' : 'เวอร์ชัน ') + tag + ' · ' + mb + ' MB · ' + (en ? 'Android 9 or later' : 'Android 9 ขึ้นไป');
       document.getElementById('release-info').textContent = en ? 'Version ' + tag + ' · Updated ' + date : 'เวอร์ชัน ' + tag + ' · อัปเดต ' + date;
       showCount();
       if (Array.isArray(data.notes)) {
