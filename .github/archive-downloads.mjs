@@ -54,7 +54,7 @@ if (JSON.stringify(counts) !== before) update('downloads.json', counts);
 const valid = /^v\d+\.\d+\.\d+$/.test(latest.tag_name) && asset?.browser_download_url === expected &&
   asset.state === 'uploaded' && asset.size > 0 && counts[asset.id] != null && Date.parse(latest.published_at) > 0;
 if (valid) {
-  const downloads = Object.values(counts).reduce((sum, n) => sum + n, 425);
+  const downloads = Object.values(counts).reduce((sum, n) => sum + n, 0);
   const snapshot = {version, size: asset.size, published: latest.published_at, downloads, notes};
   console.log(version, downloads);
   if (JSON.stringify(snapshot) !== JSON.stringify(previous)) update('latest.json', snapshot);
