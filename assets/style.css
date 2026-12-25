@@ -120,31 +120,16 @@ p.sub { color: var(--onv); margin: 0 0 40px; font-size: 18px; max-width: 46em; }
 .facts span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 12px; background: var(--s2); font-weight: 600; font-size: 15px; }
 .facts .ico { width: 20px; height: 20px; color: var(--ok); }
 
-.screen { background: #1b101a; border-radius: 40px; padding: 14px; box-shadow: 0 24px 60px var(--shadow); aspect-ratio: 16 / 10; display: flex; gap: 12px; color: #f5dbe4; }
-.screen .rail { width: 60px; flex: none; border-radius: 28px; background: #382033; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 18px; }
-.screen .rail .ico { width: 22px; height: 22px; }
-.screen .rail .on { width: 40px; height: 32px; border-radius: 16px; background: #753754; display: grid; place-items: center; }
-.screen .rail .on img { width: 22px; height: 22px; border-radius: 6px; }
-.screen .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.screen .video { flex: 1; border-radius: 28px; background: linear-gradient(145deg, #a94160, #562044); position: relative; display: grid; place-items: center; overflow: hidden; }
-.screen .video .blob { position: absolute; width: 70%; aspect-ratio: 1; left: -18%; bottom: -30%; background: var(--peach); opacity: .28; }
-.screen .video .play { width: 72px; height: 72px; background: var(--peach); color: var(--plum); position: relative; }
-.screen .live { position: absolute; left: 16px; top: 14px; font-size: 12px; font-weight: 800; color: #3b0a0d; background: #ffb4ab; border-radius: 999px; padding: 2px 10px; }
-.screen .bar { display: flex; align-items: center; gap: 10px; padding: 0 6px; font-size: 12px; }
-.screen .bar svg { flex: 1; height: 14px; min-width: 0; color: var(--peach); --track: #92647f; }
+.demo { margin: 0; min-width: 0; }
+.screen { display: block; background: #1b101a; border-radius: 36px; padding: 12px; box-shadow: 0 24px 60px var(--shadow); }
+.screen img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.demo figcaption { text-wrap: balance; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; font-weight: 700; font-size: 16px; line-height: 1.4; }
+.demo .ico { flex: none; width: 22px; height: 22px; color: var(--p); }
 .wave { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
 .wave path { vector-effect: non-scaling-stroke; }
 .wave .track { stroke: var(--track, var(--outline)); }
-.screen .side { width: 32%; flex: none; display: flex; flex-direction: column; gap: 10px; }
-.screen .eqcard { border-radius: 24px; background: #382033; padding: 12px 14px; font-size: 11px; font-weight: 700; }
 .eq { display: flex; align-items: flex-end; gap: 3px; height: 54px; margin-top: 6px; }
 .eq i { flex: 1; border-radius: 99px; background: var(--peach); }
-.screen .tiles { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.screen .tiles .shape { width: 100%; height: 100%; }
-.screen .tiles .cookie { background: var(--peach); color: var(--plum); }
-.screen .tiles .clover { background: #702d52; color: #ffdcec; }
-.screen .tiles .sunny { background: #70402d; color: #ffdfaa; }
-.screen .tiles .flower { background: #4d3347; color: #ffe1da; }
 .eq i:nth-child(1){height:46%}.eq i:nth-child(2){height:58%}.eq i:nth-child(3){height:70%}.eq i:nth-child(4){height:78%}.eq i:nth-child(5){height:66%}.eq i:nth-child(6){height:54%}.eq i:nth-child(7){height:44%}.eq i:nth-child(8){height:40%}.eq i:nth-child(9){height:48%}.eq i:nth-child(10){height:60%}.eq i:nth-child(11){height:72%}.eq i:nth-child(12){height:80%}.eq i:nth-child(13){height:68%}.eq i:nth-child(14){height:56%}.eq i:nth-child(15){height:50%}
 
 
@@ -364,9 +349,9 @@ footer.wrap { padding-bottom: 24px; }
   .hero .deco { width: 280px; height: 280px; }
   .hero .cta .btn { flex: 1 0 auto; height: 54px; font-size: 16px; padding: 0 14px; }
   .hero-grid { gap: 28px; }
-  .screen { padding: 10px; gap: 8px; border-radius: 28px; width: 100%; min-height: 178px; }
-  .screen .rail { width: 44px; gap: 12px; padding-top: 0; justify-content: center; }
-  .screen .side { display: none; }
+  .screen { padding: 7px; border-radius: 24px; }
+  .screen img { border-radius: 17px; }
+  .demo figcaption { margin-top: 14px; font-size: 15px; }
   .btn.lg { padding: 0 24px; }
   .panel, .doc-hero { padding: 32px 16px; border-radius: 32px; }
   .form, .report .intro { padding: 28px 16px; border-radius: 32px; }
