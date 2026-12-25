@@ -25,6 +25,10 @@ if (!counts?.['917655267'] || Object.entries(counts).some(([id,n]) =>
 const before = JSON.stringify(counts);
 const previous = read('latest.json');
 const source = 'repos/joddoo-app/releases/releases';
+if (!api(source + '?per_page=100').some(release => !release.draft && !release.prerelease)) {
+  console.log('No public release. Kept the saved counts.');
+  process.exit(0);
+}
 const latest = api(source + '/latest');
 const notes = [];
 for (let page = 1; ; page++) {

@@ -25,8 +25,8 @@
   <meta property="og:image:alt" content="JodDoo (จอดดู) สำหรับ Android Auto">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=jo">
-  <link rel="stylesheet" href="assets/style.css?v=layout19">
-  <script src="assets/site.js?v=38" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=layout20">
+  <script src="assets/site.js?v=39" defer></script>
 </head>
 <body>
 <a class="skip-main" href="#main-content">ข้ามไปยังเนื้อหา</a>
@@ -36,7 +36,7 @@
     <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">เมนู</button>
     <nav class="links" id="main-menu" aria-label="เมนูหลัก"><a href="index.html#features">ฟีเจอร์</a><a href="index.html#install">วิธีติดตั้ง</a><a href="help.html" aria-current="page">ศูนย์ช่วยเหลือ</a><a href="support.html">สนับสนุน</a></nav>
     <a class="lang" href="en/help.html" hreflang="en" lang="en">EN</a>
-    <a class="btn tonal sm" href="index.html#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ดาวน์โหลด</a>
+    <a class="btn tonal sm" href="index.html#download" aria-label="กำลังพัฒนา พักการดาวน์โหลดชั่วคราว"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>กำลังพัฒนา</a>
   </div>
 </header>
 <main id="main-content" class="wrap help-page">
@@ -112,7 +112,7 @@
     <div class="help">
       <a class="btn outlined" href="index.html#install">ดูวิธีติดตั้งทีละขั้น</a>
       <div class="group">
-        <details id="play-protect"><summary>Google Play Protect เตือนหรือบล็อก</summary><p>เปิด Play Protect ไว้ แล้วทำตามนี้</p><ul><li>ใช้ไฟล์จากเว็บนี้หรือ <a href="https://github.com/joddoo-app/releases/releases">GitHub ทางการ</a> เท่านั้น</li><li>ถ้าขึ้น <b>สแกนแอป</b> ให้กดสแกน ไม่พบปัญหาแล้วจึงติดตั้ง</li><li>ถ้าถูกบล็อกหรือเตือนว่าอันตราย ให้หยุดติดตั้งและ<a href="report.html?area=issues">แจ้งปัญหา</a>พร้อมข้อความเตือน</li></ul></details>
+        <details id="play-protect"><summary>Google Play Protect เตือนหรือบล็อก</summary><p>เปิด Play Protect ไว้ แล้วทำตามนี้</p><ul><li>ใช้ไฟล์จากเว็บนี้หรือ GitHub ทางการ เท่านั้น</li><li>ถ้าขึ้น <b>สแกนแอป</b> ให้กดสแกน ไม่พบปัญหาแล้วจึงติดตั้ง</li><li>ถ้าถูกบล็อกหรือเตือนว่าอันตราย ให้หยุดติดตั้งและ<a href="report.html?area=issues">แจ้งปัญหา</a>พร้อมข้อความเตือน</li></ul></details>
         <details id="issues-2" data-other="reinstall"><summary>ทำไมต้องติดตั้งซ้ำในแอป</summary><p>Android Auto แสดงเฉพาะแอปที่มือถือบันทึกว่ามาจาก Play Store แต่ JodDoo ไม่ได้อยู่ในนั้น ปุ่ม <b>ติดตั้งให้ขึ้นจอรถ</b> จึงติดตั้งแอปทับตัวเอง เพื่อขอให้มือถือบันทึกแบบที่ใช้ได้</p><p>ทางลัดและการตั้งค่าไม่หาย</p></details>
         <details id="issues-3" data-other="issues-2"><summary>ทำไมมือถือถึงขอสิทธิ์ติดตั้งอีกครั้ง</summary><p>Android ขอสิทธิ์แยกตามแอปที่เริ่มติดตั้ง ครั้งแรกเป็นเบราว์เซอร์ ครั้งต่อมาเป็น JodDoo</p><p>แตะ <b>การตั้งค่า</b> เลือก <b>JodDoo</b> เปิด <b>อนุญาตจากแหล่งที่มานี้</b> แล้วกดย้อนกลับ หน้าติดตั้งจะขึ้นต่อเอง</p></details>
         <details id="issues-5" data-other="issues-4"><summary>ต้องติดตั้งซ้ำทุกครั้งที่อัปเดตไหม</summary><ul><li><b>อัปเดตในแอป</b> ไม่ต้อง ถ้าเคยติดตั้งซ้ำแบบปกติแล้วขึ้นจอรถ</li><li><b>มือถือที่ใช้ Shizuku</b> ให้เริ่ม Shizuku ก่อนอัปเดตทุกครั้ง <a href="#advanced">ดูวิธีใช้</a></li><li><b>ไฟล์ APK จากเว็บ</b> ต้องติดตั้งซ้ำหนึ่งครั้งที่ <b>ตั้งค่า › สถานะแอปและจอรถ › ติดตั้งซ้ำให้ขึ้นจอรถ</b> แล้วต่อรถใหม่</li><li><b>Android 8</b> <a href="#computer-install">ติดตั้งจากคอมพิวเตอร์</a>ทุกครั้ง</li></ul></details>
@@ -141,7 +141,7 @@
       <p><a href="#verify">ตรวจแหล่งดาวน์โหลด APK</a></p>
     </div>
     <div class="group">
-      <details id="safe" data-words="ข้อมูลจะโดนแฮก โดนแฮก โดนแฮค โดนแฮ็ก โดนแฮ็ค แฮกเกอร์ แฮคเกอร์ แฮ็กเกอร์ แฮ็คเกอร์ มัลแวร์ อันตราย ปลอดภัย ดูดเงิน ขโมยข้อมูล แอปเถื่อน แอปปลอม" open><summary>JodDoo มีไวรัสไหม ข้อมูล⁠จะ⁠โดน⁠แฮก⁠ไหม</summary><p>ไม่มีแอปไหนรับประกันได้ 100% แต่คุณตรวจ JodDoo เองได้</p><ul><li><b>โหลดจากที่เดียว</b> ใช้ไฟล์จากเว็บนี้หรือ <a href="https://github.com/joddoo-app/releases/releases">GitHub ทางการ</a> เท่านั้น</li><li><b>ให้ Play Protect สแกนก่อน</b> ถ้าเตือนว่าอันตราย ให้หยุดติดตั้งและ<a href="report.html?area=trust">แจ้งเรา</a></li><li><b>ดูสิทธิ์ที่ขอได้</b> แอปไม่ขอรายชื่อ SMS รูป หรือกล้อง <a href="#trust-1">ดูสิทธิ์ทั้งหมด</a></li><li><b>กันไฟล์ปลอม</b> เวลาอัปเดตในแอป JodDoo ตรวจลายเซ็นของไฟล์ก่อน ถ้าไม่ใช่ของแท้จะไม่ติดตั้ง</li><li><b>ใช้ได้โดยไม่ต้องเข้าสู่ระบบ</b> และการซิงก์ไม่เก็บรหัสผ่าน</li></ul><p>เว็บที่เปิดใน JodDoo ทำงานเหมือนเปิดในเบราว์เซอร์ จึงควรเข้าเว็บที่เชื่อถือได้</p></details>
+      <details id="safe" data-words="ข้อมูลจะโดนแฮก โดนแฮก โดนแฮค โดนแฮ็ก โดนแฮ็ค แฮกเกอร์ แฮคเกอร์ แฮ็กเกอร์ แฮ็คเกอร์ มัลแวร์ อันตราย ปลอดภัย ดูดเงิน ขโมยข้อมูล แอปเถื่อน แอปปลอม" open><summary>JodDoo มีไวรัสไหม ข้อมูล⁠จะ⁠โดน⁠แฮก⁠ไหม</summary><p>ไม่มีแอปไหนรับประกันได้ 100% แต่คุณตรวจ JodDoo เองได้</p><ul><li><b>โหลดจากที่เดียว</b> ใช้ไฟล์จากเว็บนี้หรือ GitHub ทางการ เท่านั้น</li><li><b>ให้ Play Protect สแกนก่อน</b> ถ้าเตือนว่าอันตราย ให้หยุดติดตั้งและ<a href="report.html?area=trust">แจ้งเรา</a></li><li><b>ดูสิทธิ์ที่ขอได้</b> แอปไม่ขอรายชื่อ SMS รูป หรือกล้อง <a href="#trust-1">ดูสิทธิ์ทั้งหมด</a></li><li><b>กันไฟล์ปลอม</b> เวลาอัปเดตในแอป JodDoo ตรวจลายเซ็นของไฟล์ก่อน ถ้าไม่ใช่ของแท้จะไม่ติดตั้ง</li><li><b>ใช้ได้โดยไม่ต้องเข้าสู่ระบบ</b> และการซิงก์ไม่เก็บรหัสผ่าน</li></ul><p>เว็บที่เปิดใน JodDoo ทำงานเหมือนเปิดในเบราว์เซอร์ จึงควรเข้าเว็บที่เชื่อถือได้</p></details>
       <details id="trust-1"><summary>แอปขอสิทธิ์อะไรบ้าง</summary><ul><li><b>ตำแหน่ง</b> ดูความเร็วเพื่อซ่อนภาพขณะรถวิ่ง ต้องเลือก “แน่นอน” ไม่อย่างนั้นคลิปบนจอรถจะไม่เล่น</li><li><b>ไมโครโฟน</b> พิมพ์และสั่งงานด้วยเสียง มือถืออาจส่งเสียงไปประมวลผลทางอินเทอร์เน็ต</li><li><b>ติดตั้งแอป</b> อัปเดตและติดตั้งซ้ำ</li></ul><p>ไม่ขอรายชื่อ SMS ประวัติการโทร รูป วิดีโอ หรือกล้อง</p></details>
       <details id="trust-2"><summary>ตรวจสอบเองได้อย่างไร</summary><p>เปิดการตั้งค่า Android › แอป › JodDoo › สิทธิ์ บางเครื่องดูที่แดชบอร์ดความเป็นส่วนตัวได้ว่าแอปใช้ไมโครโฟนและตำแหน่งเมื่อไร</p><p>หน้านี้ไม่แสดงข้อมูลที่ส่งทางอินเทอร์เน็ต ส่วนลายเซ็นบอกว่าแอปเป็นของแท้ ไม่ได้บอกว่าแอปส่งอะไรออกไป</p></details>
       <details id="trust-3"><summary>ทำไมต้องขอสิทธิ์ติดตั้งแอป</summary><p>ใช้อัปเดตและติดตั้งซ้ำ Android จะให้คุณยืนยันก่อน</p><p>เพื่อให้ขึ้นจอรถ แอปขอให้มือถือบันทึก Play Store เป็นผู้ติดตั้ง แม้ไฟล์มาจาก GitHub ไม่ได้แปลว่า Play Store รับรองแอป</p><p>ถ้าใช้ Shizuku แอปจะใช้สิทธิ์ระดับ shell เพื่อเปิดตัวติดตั้ง ถอนสิทธิ์ได้ใน Shizuku</p></details>
@@ -157,7 +157,7 @@
     <div class="verify">
       <div class="tile" id="verify-1">
         <span class="label">1 · แหล่งดาวน์โหลดทางการ</span>
-        <a class="source st" href="https://github.com/joddoo-app/releases/releases"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>github.com/joddoo-app/releases</a>
+        <span class="source st"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>github.com/joddoo-app/releases</span>
         <p>หรือปุ่มดาวน์โหลดในเว็บนี้ อย่าใช้ไฟล์ที่ส่งต่อกันในแชต</p>
       </div>
       <div class="tile ok-tile" id="verify-2">

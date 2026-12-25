@@ -25,8 +25,8 @@
   <meta property="og:image:alt" content="JodDoo for Android Auto">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=jo">
-  <link rel="stylesheet" href="../assets/style.css?v=layout19">
-  <script src="../assets/site.js?v=38" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=layout20">
+  <script src="../assets/site.js?v=39" defer></script>
 </head>
 <body>
 <a class="skip-main" href="#main-content">Skip to content</a>
@@ -36,7 +36,7 @@
     <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">Menu</button>
     <nav class="links" id="main-menu" aria-label="Main menu"><a href="index.html#features">Features</a><a href="index.html#install">Install</a><a href="help.html" aria-current="page">Help center</a><a href="support.html">Support</a></nav>
     <a class="lang" href="../help.html" hreflang="th" lang="th">ไทย</a>
-    <a class="btn tonal sm" href="./#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Download</a>
+    <a class="btn tonal sm" href="./#download" aria-label="Downloads are paused"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>Paused</a>
   </div>
 </header>
 <main id="main-content" class="wrap help-page">
@@ -112,7 +112,7 @@
     <div class="help">
       <a class="btn outlined" href="index.html#install">Step-by-step installation</a>
       <div class="group">
-        <details id="play-protect"><summary>Google Play Protect warns or blocks</summary><p>Keep Play Protect on, then:</p><ul><li>Only use the file from this site or the <a href="https://github.com/joddoo-app/releases/releases">official GitHub releases</a>.</li><li>If you see <b>Scan app</b>, run the scan. Install only if it finds no problems.</li><li>If it blocks the app or says it may be harmful, stop and <a href="report.html?area=issues">report the warning</a>.</li></ul></details>
+        <details id="play-protect"><summary>Google Play Protect warns or blocks</summary><p>Keep Play Protect on, then:</p><ul><li>Only use the file from this site or the official GitHub releases.</li><li>If you see <b>Scan app</b>, run the scan. Install only if it finds no problems.</li><li>If it blocks the app or says it may be harmful, stop and <a href="report.html?area=issues">report the warning</a>.</li></ul></details>
         <details id="reinstall" data-other="issues-2"><summary>Why reinstall from inside JodDoo?</summary><p>Android Auto shows only apps that your phone has recorded as coming from the Play Store. JodDoo isn’t there, so it installs itself once more and asks your phone to record it the way Android Auto accepts.</p><p>Your shortcuts and settings stay.</p></details>
         <details id="issues-2" data-other="issues-3"><summary>Why does Android ask for permission twice?</summary><p>Android asks separately for each app that starts an install: first your browser, then JodDoo.</p><p>Tap <b>Settings</b>, select <b>JodDoo</b>, turn on <b>Allow from this source</b> and go back. The installer opens by itself.</p></details>
         <details id="issues-4" data-other="issues-5"><summary>Will I need to reinstall after every update?</summary><ul><li><b>Updating in the app</b> No, if the normal reinstall put JodDoo on your car screen before.</li><li><b>Phones that need Shizuku</b> Start Shizuku before every update. <a href="#advanced">How to use it</a></li><li><b>An APK file from this site</b> Yes, once, in <b>Settings › App and car screen status › ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen). Then reconnect.</li><li><b>Android 8</b> <a href="#computer-install">Install from a computer</a> every time.</li></ul></details>
@@ -141,7 +141,7 @@
       <p><a href="#verify">Check the APK source</a></p>
     </div>
     <div class="group">
-      <details id="safe" data-words="malware hack hacked hacker hackers safe dangerous steal spyware trojan fake scam" open><summary>Does JodDoo have a virus? Can I be hacked?</summary><p>No app can promise 100% safety, but you can check JodDoo yourself.</p><ul><li><b>Download from one place</b> Only use the file from this site or the <a href="https://github.com/joddoo-app/releases/releases">official GitHub releases</a>.</li><li><b>Let Play Protect scan it first</b> If it says the app may be harmful, stop and <a href="report.html?area=trust">tell us</a>.</li><li><b>See what it asks for</b> Never contacts, SMS, photos or the camera. <a href="#trust-1">All permissions</a></li><li><b>Fake files are refused</b> Before an update in the app, JodDoo checks the file’s signature and won’t install one that isn’t genuine.</li><li><b>No sign-in needed</b> And sync never stores passwords.</li></ul><p>Websites opened in JodDoo work as they do in a browser, so stick to sites you trust.</p></details>
+      <details id="safe" data-words="malware hack hacked hacker hackers safe dangerous steal spyware trojan fake scam" open><summary>Does JodDoo have a virus? Can I be hacked?</summary><p>No app can promise 100% safety, but you can check JodDoo yourself.</p><ul><li><b>Download from one place</b> Only use the file from this site or the official GitHub releases.</li><li><b>Let Play Protect scan it first</b> If it says the app may be harmful, stop and <a href="report.html?area=trust">tell us</a>.</li><li><b>See what it asks for</b> Never contacts, SMS, photos or the camera. <a href="#trust-1">All permissions</a></li><li><b>Fake files are refused</b> Before an update in the app, JodDoo checks the file’s signature and won’t install one that isn’t genuine.</li><li><b>No sign-in needed</b> And sync never stores passwords.</li></ul><p>Websites opened in JodDoo work as they do in a browser, so stick to sites you trust.</p></details>
       <details id="trust-1"><summary>Which permissions does JodDoo request?</summary><ul><li><b>Location</b> Tells the speed, to hide the picture while the car moves. Choose Precise, or clips won’t play in the car.</li><li><b>Microphone</b> For typing and commands by voice. Your phone may process speech online.</li><li><b>Install apps</b> For updates and reinstalls.</li></ul><p>It never asks for contacts, SMS, call logs, photos, videos or the camera.</p></details>
       <details id="trust-2"><summary>How can I check this myself?</summary><p>Open Android Settings › Apps › JodDoo › Permissions. On some phones, Privacy dashboard shows when the microphone and location were used.</p><p>That page doesn’t show what is sent online. The signature tells you the app is genuine, not what it sends.</p></details>
       <details id="trust-3"><summary>Why does the app ask to install apps?</summary><p>For updates and reinstalls. Android asks you to confirm.</p><p>To show in the car, JodDoo asks your phone to record the Play Store as the installer, though the file comes from GitHub. That doesn’t mean the Play Store approved it.</p><p>With Shizuku, JodDoo uses shell privileges to open the installer. You can revoke this in Shizuku.</p></details>
@@ -157,7 +157,7 @@
     <div class="verify">
       <div class="tile" id="verify-1">
         <span class="label">1 · Official download</span>
-        <a class="source st" href="https://github.com/joddoo-app/releases/releases"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>github.com/joddoo-app/releases</a>
+        <span class="source st"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>github.com/joddoo-app/releases</span>
         <p>Or the download button on this site. Don’t use files passed around in chats.</p>
       </div>
       <div class="tile ok-tile" id="verify-2">

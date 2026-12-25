@@ -14,6 +14,7 @@
   const count = document.getElementById('count');
 
   if (dl) {
+    const paused = 'paused' in dl.dataset;
     const status = document.getElementById('download-status');
     const history = document.getElementById('new-release');
     const releases = new Map();
@@ -72,7 +73,7 @@
       const date = new Date(data.published).toLocaleDateString(en ? 'en-GB' : 'th-TH', {
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'
       });
-      dl.href = RELEASES + 'v' + tag + '/JodDoo-' + tag + '.apk';
+      if (!paused) dl.href = RELEASES + 'v' + tag + '/JodDoo-' + tag + '.apk';
       document.getElementById('ver').textContent = (en ? 'Version ' : 'เวอร์ชัน ') + tag + ' · ' + mb + ' MB · ' + (en ? 'Android 9 or later' : 'Android 9 ขึ้นไป');
       document.getElementById('release-info').textContent = en ? 'Version ' + tag + ' · Updated ' + date : 'เวอร์ชัน ' + tag + ' · อัปเดต ' + date;
       showCount();
@@ -135,6 +136,7 @@
         status.hidden = true;
         try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch {}
       } catch {
+        if (paused) return;
         status.hidden = false;
         status.textContent = en ? 'Showing saved release details. ' : 'กำลังแสดงข้อมูลรุ่นที่บันทึกไว้ ';
         const link = document.createElement('a');
@@ -270,7 +272,7 @@
       };
     };
 
-    dl.addEventListener('click', e => {
+    if (!paused) dl.addEventListener('click', e => {
       if (accepted() || typeof HTMLDialogElement === 'undefined') return;
       e.preventDefault();
       if (!dialog) build();
