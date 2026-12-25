@@ -51,19 +51,19 @@
       history.nextElementSibling.hidden = true;
     }
     const dataUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/latest.json';
-    const storageKey = 'jd-release-v1';
+    const storageKey = 'jd-release-v2';
     const archiveUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/downloads.json';
     const liveUrl = 'https://api.github.com/repos/joddoo-app/releases/releases?per_page=100';
-    const liveKey = 'jd-live-v1';
+    const liveKey = 'jd-live-v2';
     let active = null;
     let live = 0;
     function showCount() {
       const n = Math.max(active ? active.downloads : 0, live).toLocaleString(en ? 'en-GB' : 'th-TH');
-      count.textContent = en ? 'About ' + n + ' APK downloads' : 'ดาวน์โหลดแล้วประมาณ ' + n + ' ครั้ง';
+      count.textContent = en ? n + ' APK downloads' : 'ดาวน์โหลดแล้ว ' + n + ' ครั้ง';
     }
     function applySnapshot(data) {
       if (!data || typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
-          !Number.isSafeInteger(data.downloads) || data.downloads < 425 ||
+          !Number.isSafeInteger(data.downloads) || data.downloads <= 0 ||
           !Number.isSafeInteger(data.size) || data.size <= 0 || !Number.isFinite(Date.parse(data.published))) return false;
       if (active && Date.parse(data.published) < Date.parse(active.published)) return false;
       active = {...data, downloads:Math.max(data.downloads, active ? active.downloads : 0)};
@@ -109,7 +109,7 @@
             counts.set(id, Math.max(counts.get(id) || 0, asset.download_count));
           }
         }
-        let total = 425;
+        let total = 0;
         for (const n of counts.values()) {
           if (!Number.isSafeInteger(n) || n < 0) throw new Error();
           total += n;
