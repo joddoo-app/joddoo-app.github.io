@@ -25,8 +25,8 @@
   <meta property="og:image:alt" content="JodDoo for Android Auto">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=jo">
-  <link rel="stylesheet" href="../assets/style.css?v=layout14">
-  <script src="../assets/site.js?v=36" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=layout15">
+  <script src="../assets/site.js?v=37" defer></script>
 </head>
 <body>
 <a class="skip-main" href="#main-content">Skip to content</a>
@@ -47,8 +47,8 @@
   </div>
   <div id="matches" aria-live="polite"></div>
   <div class="topics">
-      <a href="#issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><b>Installation</b><span>Install or update the APK</span></a>
       <a href="#car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17v-5l3-7h12l3 7v5H3Zm0-6h18M6 14h1m10 0h1M5 17v2m14-2v2"/></svg><b>Missing car icon</b><span>Check Android Auto and the launcher</span></a>
+      <a href="#issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><b>Installation</b><span>Install or update the APK</span></a>
       <a href="#devices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20H6zM11 19h2"/></svg><b>Phone models</b><span>Find your brand</span></a>
       <a href="#trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg><b>Safety and privacy</b><span>Permissions, data and APK checks</span></a>
       <a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><b>Common questions</b><span>Using the app and your account</span></a>
@@ -56,133 +56,113 @@
   </div>
 
 
-  <section id="issues">
-    <h2 class="title">Install help</h2>
-    <p class="sub">Your phone controls permission to install APK files. Menu names vary by model and Android version.</p>
-    <div class="help">
-      <a class="btn outlined" href="index.html#install">Step-by-step installation</a>
-      <div class="group">
-        <details id="play-protect"><summary>Google Play Protect warns or blocks</summary>
-        <p>Play Protect may ask to scan the APK before you install it. Keep Play Protect on and read the scan result before continuing.</p>
-        <ul class="group">
-          <li>Only use the download button on this site or the <a href="https://github.com/joddoo-app/releases/releases">official GitHub releases</a>.</li>
-          <li>If you see <b>Scan app</b>, run the scan. If it finds no problems, tap <b>Install</b> or <b>Update</b>.</li>
-          <li>If Play Protect blocks the app or says it may be harmful, stop the installation and <a href="report.html?area=issues">report the warning</a>.</li>
-        </ul>
-        </details>
-        <details id="reinstall" data-other="issues-2"><summary>Why reinstall from inside JodDoo?</summary><p>Android Auto checks how an app was installed. If prompted, reinstall once from JodDoo, then reconnect. Your data and settings stay on the phone.</p></details>
-        <details id="issues-2" data-other="issues-3"><summary>Why does Android ask for permission twice?</summary>
-          <p>Android asks separately for each app that starts an install. The first time, that’s your browser or file manager. When JodDoo starts its own reinstall, tap <b>Settings</b>, select <b>JodDoo</b>, turn on <b>Allow from this source</b>, then go back and tap <b>Update</b>.</p></details>
-        <details id="issues-4" data-other="issues-5"><summary>Will I need to reinstall after every update?</summary>
-          <p>Once you open the JodDoo home screen in the car, this phone remembers it. JodDoo won’t ask for the reinstall after updates, even from an APK file. Until then, installing a newer APK from a file may trigger step 3 again.</p></details>
-        <details id="issues-5" data-other="issues-7"><summary>"App not installed" or "package conflicts"</summary>
-          <p>Download the APK again from this site and try installing it over the existing app. If you need to uninstall, first check that your shortcuts and pins have synced and note your EQ settings. Uninstalling erases the EQ settings and other local data. Sign in with the same account after reinstalling to restore your synced items.</p></details>
-      </div>
-    </div>
-  <p class="area-report"><a href="report.html?area=issues">Report a problem in this category →</a></p></section>
-
-  <section id="car"><h2 class="title">JodDoo is missing from the car screen</h2><div class="group"><details id="car-icons" open>
-        <summary>Which icon should I see on the car screen?</summary>
-        <p>From version 0.3.80 there is one icon, <b>JodDoo</b>. If you see two, or only JodDoo Now Playing, you have an older version. Update the app on your phone in Settings › Check for updates (ตรวจหาอัปเดต), then reconnect.</p>
+  <section id="car"><h2 class="title">JodDoo is missing from the car screen</h2>
+    <div class="group">
+      <details id="car-icon" data-words="not showing doesn’t show doesn’t appear can’t find no icon icon disappeared" open><summary>Installed, but missing from the car screen</summary><p>Park first. Try these one at a time and stop as soon as it shows up.</p><ol><li><b>Reconnect</b> Disconnect your phone from the car, wireless too, then connect again. Do this after every reinstall.</li><li><b>Tick JodDoo</b> On your phone, open Android Auto › Customise launcher. Check the hidden apps too, then reconnect.</li><li><b>Open it from the app list</b> on the car screen, not from the music card.</li><li><b>Check the status</b> in Settings › App and car screen status. If ติดตั้งจาก (Installed from) is yellow, tap ติดตั้งซ้ำให้ขึ้นจอรถ (Reinstall for the car screen) and reconnect. If you see ติดตั้งผ่าน Shizuku (Install with Shizuku), follow <a href="#advanced">the advanced method</a>.</li><li><b>Update Android Auto</b> in the Play Store.</li><li><b>Restart your phone</b>, then reconnect.</li></ol><p>Still missing? Tap <b>แจ้งปัญหา</b> (Report a problem) on that status page or <a href="report.html?area=car">report it here</a>.</p></details>
+      <details id="car-icons" data-words="two icons tent"><summary>Which icon should I see on the car screen?</summary>
+        <p>Usually just one. Cars that share the screen with the map also show a tent icon.</p>
         <div class="icon-guide">
-          <p><img src="../assets/shots/app-main.png" width="680" height="112" loading="lazy" decoding="async" alt="Launcher icon labelled JodDoo"><b>JodDoo</b>Opens the home screen with shortcuts, websites and videos while parked.</p>
-          <p><img src="../assets/shots/app-media.png" width="680" height="97" loading="lazy" decoding="async" alt="Launcher icon labelled JodDoo Now Playing"><b>JodDoo Now Playing</b>Only in version 0.3.79 and older. It controls playback but cannot open the home screen or websites.</p>
+          <p><img src="../assets/shots/app-main.png" width="680" height="112" loading="lazy" decoding="async" alt="Icon labelled JodDoo"><b>JodDoo</b>Opens the home screen.</p>
+          <p><img src="../assets/shots/app-camping.png" width="680" height="112" loading="lazy" decoding="async" alt="Tent icon labelled JodDoo camping in Thai"><b>JodDoo แคมป์ปิ้ง (camping)</b>Opens camping mode. Don’t hide it in Customise launcher. <a href="#camping">How it works</a></p>
+          <p><img src="../assets/shots/app-media.png" width="680" height="97" loading="lazy" decoding="async" alt="Icon labelled JodDoo Now Playing"><b>JodDoo Now Playing</b>From an old version (0.3.79 or earlier). Update the app, then reconnect.</p>
         </div>
-        <p>The media card and the play, pause and skip buttons on the steering wheel still work. The last clip no longer starts by itself when you connect. Press play.</p>
-        <p>If the icon is missing, check <b>JodDoo</b> in Android Auto › Customise launcher on your phone, then reconnect. <a href="#car-icon">Still missing?</a></p>
       </details>
-      <details id="car-icon"><summary>Installed, but missing from the car screen</summary>
-          <p>Once you’ve tapped <b>Update</b> and the reinstall has finished, try <a href="index.html#install">steps 4 and 5</a>. You don’t need to keep reinstalling.</p>
-          <p>Still not there? Try these one at a time and stop as soon as it shows up.</p>
-          <p>1. Restart your phone, then connect to the car again.<br>2. Open JodDoo from the app list on the car screen, not from the music card or a media button.<br>3. In the Android Auto settings, look through <b>Customise launcher</b>, including the <b>hidden apps</b>.<br>4. Update Android Auto to the latest version in the Play Store.<br>5. In JodDoo on your phone, go to <b>Settings › App and car screen status</b> to see the connection and installation status, and whether the JodDoo home screen has ever opened in the car.</p>
-          <p>If it’s still missing, some phones don’t record the reinstall the way Android Auto accepts. Try <a href="#advanced">the advanced method</a>, tap <b>แจ้งปัญหา</b> (Report a problem) on that status page, or <a href="report.html?area=car">report it here</a>. Include which icons you can see in Customise launcher and on the car screen.</p><p><a href="#aa-developer">How to enable developer mode and Unknown sources in Android Auto</a></p></details>
-      <details id="aa-developer">
-        <summary>How to enable developer mode and Unknown sources in Android Auto</summary>
-        <p>Optional test while parked. This setting does not guarantee that the JodDoo icon will appear. Phone developer options and USB debugging are not required.</p>
-        <ol><li>On your phone, search Settings for <b>Android Auto</b> and open its settings.</li><li>Under About, tap <b>Version</b> to expand it. Tap <b>Version and permission info</b> 10 times.</li><li>Tap <b>OK</b> to allow development settings.</li><li>Open <b>⋮</b> at the top right, choose <b>Developer settings</b> and tick <b>Unknown sources</b> if available.</li><li>Reconnect to the car and look for <b>JodDoo</b> in the app launcher.</li></ol>
-        <div class="guide-grid"><figure><img src="../assets/shots/aa-version.png" width="544" height="85" loading="lazy" decoding="async" alt="Tap Version and permission info 10 times"><figcaption>Tap Version and permission info 10 times</figcaption></figure><figure><img src="../assets/shots/aa-menu.png" width="595" height="114" loading="lazy" decoding="async" alt="Open Developer settings"><figcaption>Open Developer settings</figcaption></figure><figure><img src="../assets/shots/aa-source.png" width="904" height="127" loading="lazy" decoding="async" alt="Unknown sources selected for testing"><figcaption>Unknown sources selected for testing</figcaption></figure></div>
-        <p>If you enabled these options for this test, clear Unknown sources afterwards and exit developer mode from the Android Auto ⋮ menu.</p>
-      </details><details id="advanced"><summary>Advanced: still missing after a reinstall (Shizuku + JodDoo)</summary>
-          <p>Some phones don’t record the install the way Android Auto accepts, even after reinstalling from the app. This method lets JodDoo reinstall itself through Shizuku. You don’t need to uninstall the app or use a computer.</p>
-          <p><b>Before you start</b> Update JodDoo, then tap <b>ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen) once in Settings › App and car screen status. If the normal way doesn’t work on your phone, the <b>ติดตั้งผ่าน Shizuku</b> (Install with Shizuku) button appears on the same page and guides you step by step for your phone brand. You need Android 11 or later and a Wi-Fi connection. No internet access is needed once Shizuku is downloaded.</p>
-          <p>Phones with Android 10 or older can’t start Shizuku by themselves. <a href="#computer-install">Install from a computer</a> instead.</p>
+      <details id="advanced"><summary>Advanced: still missing after a reinstall (Shizuku + JodDoo)</summary>
+          <p>Some phones show JodDoo in the car only after it reinstalls through an app called Shizuku. You don’t need to uninstall anything or use a computer.</p>
+          <p><b>Before you start</b> Update JodDoo, then tap <b>ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen) once in Settings › App and car screen status. If that doesn’t work, a <b>ติดตั้งผ่าน Shizuku</b> (Install with Shizuku) button appears and guides you step by step.</p>
+          <p>You need Android 11 or later and Wi-Fi. On older phones, <a href="#computer-install">install from a computer</a> instead.</p>
           <h3>1. Get Shizuku</h3>
           <p>Download it from <a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api">Shizuku on Play Store</a>.</p>
-          <p>If Play Store says it isn’t available for your phone, as seen on Android 17, open <a href="https://github.com/RikkaApps/Shizuku/releases/latest">the Shizuku developer’s GitHub page</a>, tap the file ending in <b>.apk</b> under Assets and install it.</p>
+          <p>If Play Store won’t offer it (seen on Android 17), get the <b>.apk</b> file under Assets from <a href="https://github.com/RikkaApps/Shizuku/releases/latest">the Shizuku developer’s GitHub page</a>.</p>
           <h3>2. Turn on developer options</h3>
           <p>Tap the item for your brand 7 times and enter your screen lock if asked.</p>
           <ul><li><b>Samsung</b> Settings › About phone › Software information › Build number</li><li><b>Xiaomi, Redmi, POCO</b> Settings › About phone › OS version or MIUI version</li><li><b>OPPO, realme, OnePlus</b> Settings › About device › Version › Build number</li><li><b>vivo, iQOO</b> Settings › About phone › Software version</li><li><b>Other brands</b> Settings › About phone › Build number</li></ul>
           <h3>3. Turn on the options you need</h3>
           <p>Open Developer options and turn on <b>USB debugging</b>. Some brands need more.</p>
-          <ul><li><b>OPPO, realme, OnePlus</b> Turn on <b>Disable permission monitoring</b>, called <b>Disable system optimization</b> on newer versions, near the bottom of the list. If you can’t find it, switch the phone’s language to English for a moment and look again. If a warning appears, tap <b>Turn on anyway</b>. This lowers the phone’s own protection, so turn it off again after installing. Some people got error -99 from the installer while it was on: if you do, turn it off and try again.</li><li><b>Xiaomi, Redmi, POCO</b> Turn on <b>Install via USB</b> and <b>USB debugging (Security settings)</b>. You may need to sign in to a Xiaomi account and insert a SIM first.</li><li><b>Samsung</b> If you can’t turn it on, pause Auto Blocker in Settings › Security and privacy and turn it back on after installing.</li></ul>
+          <ul><li><b>OPPO, realme, OnePlus</b> Turn on <b>Disable permission monitoring</b>, or <b>Disable system optimization</b> on newer versions, near the bottom. Can’t find it? Switch the phone to English for a moment. If a warning appears, tap <b>Turn on anyway</b>. This lowers the phone’s protection, so turn it off again afterwards. If you get error -99 while installing, turn it off and try again.</li><li><b>Xiaomi, Redmi, POCO</b> Turn on <b>Install via USB</b> and <b>USB debugging (Security settings)</b>. You may need to sign in to a Xiaomi account and insert a SIM first.</li><li><b>Samsung</b> If you can’t turn it on, pause Auto Blocker in Settings › Security and privacy and turn it back on after installing.</li></ul>
           <h3>4. Pair Shizuku (once)</h3>
-          <ol><li>Open Shizuku, tap <b>Pairing</b> and allow notifications.</li><li>Go back to Developer options, tap the words <b>Wireless debugging</b> and turn on the switch on that page. Tap Allow if the phone asks.</li><li>Tap <b>Pair device with pairing code</b>. Leave the 6-digit code open.</li><li>Pull down the notifications, tap <b>Enter pairing code</b> in Shizuku’s notification and type the code.</li></ol>
-          <div class="step-shots"><figure><img src="../assets/shots/shizuku-pair.webp" width="1000" height="1025" loading="lazy" alt="Shizuku home screen in Thai with the step-by-step guide, Pairing and Start buttons"><figcaption>Shizuku in Thai. The second button is Pairing (step 4) and the third is Start (step 5).</figcaption></figure></div>
+          <ol><li>Open Shizuku, tap <b>Pairing</b> and allow notifications.</li><li>Go back to Developer options, tap the words <b>Wireless debugging</b> and turn on the switch. Tap Allow if asked.</li><li>Tap <b>Pair device with pairing code</b>. Leave the 6-digit code open.</li><li>Pull down the notifications, tap Shizuku’s <b>Enter pairing code</b> and type the code.</li></ol>
+          <div class="step-shots"><figure><img src="../assets/shots/shizuku-pair.webp" width="1000" height="1025" loading="lazy" alt="Shizuku home screen in Thai with the step-by-step guide, Pairing and Start buttons"><figcaption>The second button is Pairing (step 4), the third is Start (step 5).</figcaption></figure></div>
           <p>If a Xiaomi phone won’t let you type the code, switch the notification shade style to Android and set Shizuku’s battery use to “No restrictions”.</p>
           <h3>5. Start Shizuku</h3>
-          <p>Go back to Shizuku. If it still shows the pairing page, press Back first. Then tap <b>Start</b> below Pairing and wait until it says Shizuku is running.</p>
+          <p>Go back to Shizuku. If it still shows the pairing page, press Back. Then tap <b>Start</b> and wait until it says it’s running.</p>
           <p>If it doesn’t start, check that <b>Wireless debugging</b> is still on.</p>
           <h3>6. Reinstall JodDoo</h3>
-          <p>In JodDoo, go to Settings › App and car screen status › <b>ติดตั้งผ่าน Shizuku</b>. If Shizuku asks, choose “Allow all the time”, then tap <b>Update</b> in the phone’s installer. Reconnect to the car and open JodDoo from the app launcher.</p>
+          <p>In JodDoo, go to Settings › App and car screen status › <b>ติดตั้งผ่าน Shizuku</b>. If Shizuku asks, choose “Allow all the time”, then tap <b>Update</b>. Reconnect to the car and open JodDoo.</p>
           <div class="step-shots"><figure><img src="../assets/shots/shizuku-install.webp" width="968" height="151" loading="lazy" alt="Install with Shizuku button in JodDoo"><figcaption>The button in JodDoo</figcaption></figure><figure><img src="../assets/shots/shizuku-allow.webp" width="890" height="805" loading="lazy" alt="Shizuku asks whether JodDoo may use it, with Allow all the time and Deny"><figcaption>Shizuku’s question. Choose the first option, “Allow all the time”.</figcaption></figure></div>
           <h3>When there’s a new version</h3>
-          <p>Shizuku stops when the phone restarts. If your phone needs it, turn on Wireless debugging and tap Start before updating. You don’t need to pair again. JodDoo remembers which way works on your phone and tells you before an update if Shizuku isn’t running.</p>
+          <p>Shizuku stops when the phone restarts. Before updating JodDoo, turn on Wireless debugging and tap Start. You don’t need to pair again. The app tells you if Shizuku isn’t running.</p>
           <h3>No button, or still not working?</h3>
-          <p>If the status page says <b>ติดตั้งจาก JodDoo</b> (Installed from JodDoo), the normal way already works and you don’t need Shizuku. Follow <a href="#car-icon">the steps for a missing icon</a> instead. If you’ve done every step and it’s still missing, <a href="report.html?area=car">report it</a>.</p>
-          <p>Shizuku is made by another developer. JodDoo doesn’t own it and can’t take responsibility for it. This method hasn’t been tested on every phone. After installing, you can turn off developer options and remove JodDoo’s access in Shizuku.</p></details>
-<details id="computer-install"><summary>Android 10 or older: install from a computer for the car screen</summary>
-          <p>On Android 9 and 10, first tap <b>ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen) in Settings › App and car screen status. If JodDoo is still missing, or your phone has Android 8, follow these steps. Your data in the app stays.</p>
-          <p><b>Don’t use it on Android 11 or later.</b> Android Auto won’t show an app installed with this command. Use <a href="#advanced">the Shizuku guide</a> instead.</p>
-          <p>Android Auto must still work on your phone. Google now supports it only on Android 11 or later, so an older phone may not connect to the car.</p>
-          <ol><li>On the phone, turn on developer options and <b>USB debugging</b> as in <a href="#advanced">steps 2 and 3 of the Shizuku guide</a>.</li><li>On a Windows computer, download <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a> and unzip it. You get a folder named platform-tools.</li><li>Save <a href="index.html#download">the JodDoo file</a> in that folder.</li><li>Connect the phone with a USB cable, unlock it and tap Allow when it asks.</li><li>Open the platform-tools folder, type <b>cmd</b> in the address bar at the top and press Enter.</li><li>Type <b>adb install -r -i com.android.vending</b>, a space and the name of the JodDoo file, then press Enter. Wait for <b>Success</b>.</li></ol>
-          <p>On Android 8, use this command for every new version. After an update from inside the app, the icon may disappear from the car screen.</p>
-          <p>This method was tried on virtual phones with Android 8 to 10, not yet on a real car screen.</p></details></div></section>
+          <p>If the status page says <b>ติดตั้งจาก JodDoo</b> (Installed from JodDoo), you don’t need Shizuku. Follow <a href="#car-icon">the steps for a missing icon</a>. If it’s still missing, <a href="report.html?area=car">report it</a>.</p>
+          <p>Shizuku is made by another developer. JodDoo can’t take responsibility for it, and this method hasn’t been tested on every phone. Afterwards, you can turn off developer options and remove JodDoo’s access in Shizuku.</p></details>
+      <details id="computer-install"><summary>Android 10 or older: install from a computer for the car screen</summary><p>On Android 9 and 10, first try <b>Settings › App and car screen status › ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen). If that doesn’t help, or your phone has Android 8, follow these steps. Your data in the app stays.</p><p><b>Don’t use this on Android 11 or later.</b> JodDoo won’t show in the car. Use <a href="#advanced">the Shizuku guide</a> instead.</p><p>Android Auto now supports Android 11 or later. An older phone may not connect to the car.</p><ol><li>On the phone, turn on developer options and <b>USB debugging</b> as in <a href="#advanced">steps 2 and 3 of the Shizuku guide</a>.</li><li>On a Windows computer, download <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a> and unzip it.</li><li>Save <a href="index.html#download">the JodDoo file</a> in the platform-tools folder.</li><li>Connect the phone by USB, unlock it and tap Allow.</li><li>In that folder, type <b>cmd</b> in the address bar at the top and press Enter.</li><li>Type <b>adb install -r -i com.android.vending</b>, a space and the name of the JodDoo file, then press Enter. Wait for <b>Success</b>.</li></ol><p>On Android 8, do this for every new version, or the icon may disappear from the car screen.</p><p>Tried on virtual phones with Android 8 to 10, not yet on a real car screen.</p></details>
+      <details id="aa-developer">
+        <summary>How to enable developer mode and Unknown sources in Android Auto</summary>
+        <p>Only for testing while parked. The icon may still not appear. You don’t need the phone’s developer options.</p>
+        <ol><li>On your phone, search Settings for <b>Android Auto</b>.</li><li>Scroll down and tap <b>Version</b>, then tap <b>Version and permission info</b> 10 times.</li><li>Tap <b>OK</b> when asked.</li><li>Open <b>⋮</b> at the top right, choose <b>Developer settings</b> and tick <b>Unknown sources</b> if available.</li><li>Reconnect and look for <b>JodDoo</b> in the app list.</li></ol>
+        <div class="guide-grid"><figure><img src="../assets/shots/aa-version.png" width="544" height="85" loading="lazy" decoding="async" alt="Tap Version and permission info 10 times"><figcaption>Tap Version and permission info 10 times</figcaption></figure><figure><img src="../assets/shots/aa-menu.png" width="595" height="114" loading="lazy" decoding="async" alt="Open Developer settings"><figcaption>Open Developer settings</figcaption></figure><figure><img src="../assets/shots/aa-source.png" width="904" height="127" loading="lazy" decoding="async" alt="Unknown sources selected for testing"><figcaption>Unknown sources selected for testing</figcaption></figure></div>
+        <p>Afterwards, untick Unknown sources and exit developer mode in the ⋮ menu.</p>
+      </details>
+    </div>
+  <p class="area-report"><a href="report.html?area=car">Report a problem in this category →</a></p></section>
+
+  <section id="issues">
+    <h2 class="title">Install help</h2>
+    <p class="sub">Menu names vary by phone.</p>
+    <div class="help">
+      <a class="btn outlined" href="index.html#install">Step-by-step installation</a>
+      <div class="group">
+        <details id="play-protect"><summary>Google Play Protect warns or blocks</summary><p>Keep Play Protect on, then:</p><ul><li>Only use the file from this site or the <a href="https://github.com/joddoo-app/releases/releases">official GitHub releases</a>.</li><li>If you see <b>Scan app</b>, run the scan. Install only if it finds no problems.</li><li>If it blocks the app or says it may be harmful, stop and <a href="report.html?area=issues">report the warning</a>.</li></ul></details>
+        <details id="reinstall" data-other="issues-2"><summary>Why reinstall from inside JodDoo?</summary><p>Android Auto shows only apps that your phone has recorded as coming from the Play Store. JodDoo isn’t there, so it installs itself once more and asks your phone to record it the way Android Auto accepts.</p><p>Your shortcuts and settings stay.</p></details>
+        <details id="issues-2" data-other="issues-3"><summary>Why does Android ask for permission twice?</summary><p>Android asks separately for each app that starts an install: first your browser, then JodDoo.</p><p>Tap <b>Settings</b>, select <b>JodDoo</b>, turn on <b>Allow from this source</b> and go back. The installer opens by itself.</p></details>
+        <details id="issues-4" data-other="issues-5"><summary>Will I need to reinstall after every update?</summary><ul><li><b>Updating in the app</b> No, if the normal reinstall put JodDoo on your car screen before.</li><li><b>Phones that need Shizuku</b> Start Shizuku before every update. <a href="#advanced">How to use it</a></li><li><b>An APK file from this site</b> Yes, once, in <b>Settings › App and car screen status › ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen). Then reconnect.</li><li><b>Android 8</b> <a href="#computer-install">Install from a computer</a> every time.</li></ul></details>
+        <details id="android-9-10" data-words="can't update update failed"><summary>Android 9 or 10: updating inside the app fails</summary><p>Version 0.3.81 and older can’t update inside the app. Download the new version from this site once. After that, updates inside the app work as usual.</p><ol><li>Open this site in Chrome on your phone and download <a href="index.html#download">the latest version</a>.</li><li>Install it over the existing app. Your data stays.</li><li>Open JodDoo and tap <b>ติดตั้งให้ขึ้นจอรถ</b> (install for the car screen). No such button? Go to <b>Settings › App and car screen status › ติดตั้งซ้ำให้ขึ้นจอรถ</b> (Reinstall for the car screen).</li></ol><p>Tried on a virtual phone with Android 10, not yet on a real one.</p></details>
+        <details id="issues-5" data-words="uninstall can’t install" data-other="issues-7"><summary>“App not installed” or “package conflicts”</summary><p>Download the file again from this site and install it over the existing app first.</p><p>If you have to uninstall, your EQ settings and local data are erased. Before that, note your EQ and check that your shortcuts have synced. Sign in with the same account afterwards and they come back.</p></details>
+      </div>
+    </div>
+  <p class="area-report"><a href="report.html?area=issues">Report a problem in this category →</a></p></section>
 
   <section id="devices"><h2 class="title">Choose your phone brand</h2><div class="device-results" id="tested-phones"><h3>Tested phones</h3>
-      <dl><dt>Samsung Galaxy A22 5G · SM-A226B</dt><dd><b>Home screen verified</b> Tested in a car with Android 13 and wireless Android Auto 18.3 after reinstalling from the app.</dd>
-      <dt>Xiaomi 17T</dt><dd><b>Car screen unconfirmed</b> During a HyperOS install test the installer did not record the requested source. The result on a car screen is still unconfirmed.</dd></dl>
-      <p>Results apply to the devices tested. Software and car displays vary. The brand guides below are not a compatibility guarantee.</p></div><div class="group"><details id="devices-1"><summary>Samsung (One UI)</summary>
-          <p>If <b>Auto Blocker</b> blocks the install, check Settings › Security and privacy › Auto Blocker. If the JodDoo icon disappears after a long period of inactivity, open JodDoo on your phone and reconnect to your car.</p></details>
-<details id="devices-2"><summary>Xiaomi, Redmi, POCO (HyperOS / MIUI)</summary>
-          <p>Your phone may show a countdown while it scans the file. If the scan finds no problems, tap <b>Install</b> or <b>Update</b>, then try connecting to the car while parked.</p>
-          <p>If JodDoo is still missing after reinstalling from the app, try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
-<details id="devices-3"><summary>OPPO, realme, OnePlus</summary>
-          <p>Wait for the phone to finish checking the file. Some models also ask you to verify your identity on the phone before installing or updating.</p>
-          <p>If JodDoo is still missing after reinstalling from the app, try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
-<details id="devices-4"><summary>vivo, iQOO (OriginOS / Funtouch OS)</summary>
-          <p>Some models ask you to wait or verify your account on the phone before installing. If Android asks for install permission during the reinstall, select JodDoo.</p></details>
-<details id="devices-5"><summary>Huawei, Honor without Google services</summary>
-          <p>Android Auto needs Google Play services, so JodDoo can't run on the car screen with phones that don't have them.</p></details></div><p class="area-report"><a href="report.html?area=devices">Report a problem in this category →</a></p></section>
+      <dl><dt>Samsung Galaxy A22 5G · SM-A226B</dt><dd><b>Home screen verified</b> Tested in a real car after a reinstall, with Android 13 and wireless Android Auto 18.3.</dd>
+      <dt>Xiaomi 17T</dt><dd><b>Car screen unconfirmed</b> It installs on HyperOS, but the installer doesn’t record what the app asks for.</dd></dl>
+      <p>Other phones and cars may differ. Below is advice by brand.</p></div><div class="group"><details id="devices-1"><summary>Samsung (One UI)</summary><p>If <b>Auto Blocker</b> blocks the install, check Settings › Security and privacy.</p><p>If the icon disappears after a long break, open JodDoo on your phone and reconnect.</p><p>Still missing after a reinstall? Try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
+<details id="devices-2"><summary>Xiaomi, Redmi, POCO (HyperOS / MIUI)</summary><p>Wait for the scan and its countdown. If it finds no problems, tap <b>Install</b> or <b>Update</b>.</p><p>Still missing after a reinstall? Try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
+<details id="devices-3"><summary>OPPO, realme, OnePlus</summary><p>Wait for the phone to finish checking the file. Some models ask you to verify your identity first.</p><p>Still missing after a reinstall? Try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
+<details id="devices-4"><summary>vivo, iQOO (OriginOS / Funtouch OS)</summary><p>Some models ask you to wait or verify your account first. If asked for permission during the reinstall, select JodDoo.</p><p>Still missing after a reinstall? Try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
+<details id="devices-6"><summary>Honor with Google services</summary><p>After the reinstall, disconnect from the car, tick JodDoo in Android Auto › Customise launcher and reconnect. One Honor user told us this worked.</p><p>Still missing after a reinstall? Try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p></details>
+<details id="devices-7" data-words="tecno itel google pixel motorola"><summary>Infinix, Nothing and other brands</summary><p>Some Infinix and Nothing users told us JodDoo stays missing after a reinstall. Try <a href="#advanced">the advanced method</a> or <a href="report.html?area=devices">report it</a>.</p><p>We don’t have phones of these brands to test with yet.</p></details>
+        <details id="devices-5"><summary>Huawei, Honor without Google services</summary><p>JodDoo can’t run on the car screen with these phones, because Android Auto needs Google Play services.</p></details></div><p class="area-report"><a href="report.html?area=devices">Report a problem in this category →</a></p></section>
 
   <section id="trust" class="faq" aria-labelledby="trust-title">
     <div>
       <h2 class="title" id="trust-title">Permissions and privacy</h2>
-      <p class="sub">Check permissions before installing and learn where your data goes.</p>
+      <p class="sub">What the app asks for, keeps and sends.</p>
       <a class="btn outlined" href="policy.html">Read the privacy policy</a>
       <p><a href="#verify">Check the APK source</a></p>
     </div>
     <div class="group">
-      <details id="trust-1" open><summary>Which permissions does JodDoo request?</summary><p>JodDoo does not request access to contacts, SMS, call logs, the camera or the photo and video library. Location estimates vehicle speed for the video lock. Choose Precise: an approximate location cannot tell the speed. Without precise location, playback on the car display pauses. Voice input uses the microphone and the phone’s speech service, which may process audio online.</p></details>
-      <details id="trust-2"><summary>How can I check this myself?</summary><p>Open Android Settings › Apps › JodDoo › Permissions. On supported devices, Privacy dashboard shows recent microphone and location access. These records do not show network traffic. The signature check identifies the signing key, not what data leaves the phone.</p></details>
-      <details id="trust-3"><summary>Why does the app ask to install apps?</summary><p>Android asks you to confirm updates and reinstalls. To help the icon appear in Android Auto, JodDoo requests that Android record Play Store as the installer even though the APK comes from GitHub. This does not indicate Play Store approval. Optional Shizuku access on supported phones uses shell privileges to open the system installer. You can revoke it in Shizuku.</p></details>
-      <details id="trust-4"><summary>What stays on the device?</summary><p>The app keeps viewing history, playback positions, EQ settings, cookies and site icons locally. The optional last media card stores a title, link and cover thumbnail. Signing out alone keeps website sessions. Choose the clear website data option to remove them. Older WebView versions may retain some data.</p></details>
-      <details id="trust-5"><summary>What leaves my phone?</summary><p>The app checks GitHub for updates. Websites may store third-party cookies and receive requests for icons and cover images. Signing in is optional. Your account syncs shortcut names, URLs, pins and update time. You can delete synced data or your account in account settings. Review device details before sending a problem report.</p></details>
+      <details id="trust-1" open><summary>Which permissions does JodDoo request?</summary><ul><li><b>Location</b> Tells the speed, to hide the picture while the car moves. Choose Precise, or clips won’t play in the car.</li><li><b>Microphone</b> For typing and commands by voice. Your phone may process speech online.</li><li><b>Install apps</b> For updates and reinstalls.</li></ul><p>It never asks for contacts, SMS, call logs, photos, videos or the camera.</p></details>
+      <details id="trust-2"><summary>How can I check this myself?</summary><p>Open Android Settings › Apps › JodDoo › Permissions. On some phones, Privacy dashboard shows when the microphone and location were used.</p><p>That page doesn’t show what is sent online. The signature tells you the app is genuine, not what it sends.</p></details>
+      <details id="trust-3"><summary>Why does the app ask to install apps?</summary><p>For updates and reinstalls. Android asks you to confirm.</p><p>To show in the car, JodDoo asks your phone to record the Play Store as the installer, though the file comes from GitHub. That doesn’t mean the Play Store approved it.</p><p>With Shizuku, JodDoo uses shell privileges to open the installer. You can revoke this in Shizuku.</p></details>
+      <details id="trust-4"><summary>What stays on the device?</summary><p>Viewing history, playback positions, EQ settings, cookies and site icons. If the recent media card is on, also its title, link and cover.</p><p>Signing out alone doesn’t clear website data. See <a href="#faq-8">how to clear it</a>. Older WebView versions may not clear everything.</p></details>
+      <details id="trust-5" data-words="rating review"><summary>What leaves my phone?</summary><ul><li><b>Normal use</b> The app checks GitHub for updates and reads announcements from the JodDoo website. Websites you open may store cookies, including third-party ones, and receive requests for icons and cover images.</li><li><b>If you sign in</b> Your shortcuts, pins and update time sync with your account.</li><li><b>If you give stars</b> The developer gets the stars, your email, phone brand and model, and app version. Nobody else sees them.</li><li><b>If you report a problem</b> What’s in the form is sent. You can check it first.</li></ul><p>You can delete synced data, or your account and stars, in the account menu.</p></details>
+      <p class="area-report"><a href="report.html?area=trust">Report a problem in this category →</a></p>
     </div>
-  <p class="area-report"><a href="report.html?area=trust">Report a problem in this category →</a></p></section>
+  </section>
 
   <section id="verify">
     <h2 class="title">Is it genuine?</h2>
-    <p class="sub">Someone could modify the app and hide malware in it. Download only from the official source.</p>
+    <p class="sub">A modified app may hide malware. Download only from the official source.</p>
     <div class="verify">
       <div class="tile" id="verify-1">
         <span class="label">1 · Official download</span>
         <a class="source st" href="https://github.com/joddoo-app/releases/releases"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>github.com/joddoo-app/releases</a>
-        <p>Only this address, or the download button on this site. Don't install files passed around in chats or groups.</p>
+        <p>Or the download button on this site. Don’t use files passed around in chats.</p>
       </div>
       <div class="tile ok-tile" id="verify-2">
         <span class="label">2 · Badge in the app</span>
         <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>ลายเซ็นดิจิทัลได้รับการยืนยัน</span>
-        <p>Open the app and scroll to the bottom of Settings. You should see this green "digital signature verified" badge. If it’s red, stop using the app and download it again from this site. Uninstalling erases EQ settings and other local data.</p>
+        <p>At the bottom of Settings in the app: “digital signature verified”. If it’s red, stop using the app and download it again from this site. Uninstalling erases your EQ settings and local data.</p>
       </div>
     </div>
   </section>
@@ -190,43 +170,66 @@
   <section id="faq" class="faq">
     <div>
       <h2 class="title">FAQ</h2>
-      <p class="sub">Didn't find your answer? Ask the developer.</p>
+      <p class="sub">Didn’t find your answer? Ask the developer.</p>
       <a class="btn outlined" href="report.html?area=faq">Report a problem<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
     </div>
-    <div class="group">
-      <details id="faq-1"><summary>Which cars does it work with?</summary><p>We recommend Android 9 or later, though JodDoo can also be installed on Android 8. For the car screen, both your phone and your car must support Android Auto. On some phones, Android Auto connects but JodDoo doesn’t appear.</p></details>
-      <details id="ios"><summary>Does it work with iPhone (iOS)?</summary><p>No. JodDoo is an app for Android phones and shows on the car screen through Android Auto. iPhone uses Apple CarPlay, which is a different system.</p><p>If your car supports Android Auto too, connect an Android phone instead.</p></details>
-      <details id="faq-2"><summary>Why isn't JodDoo on the Play Store?</summary><p>Android Auto doesn’t yet support publishing general web browsers for the car screen through the Play Store. The developer shares JodDoo as an APK on GitHub and offers updates inside the app.</p></details>
-      <details id="netflix"><summary>Can I watch Netflix in JodDoo?</summary><p>Not at the moment. Netflix’s pages and trailers open in JodDoo, but full movies and shows don’t play.</p><p>On Android phones, Netflix is meant to be watched in its own app. Its website supports watching on computers, iPad and Meta Quest. See the current list in the <a href="https://help.netflix.com/en/node/30081" rel="noopener noreferrer">Netflix Help Center</a>.</p></details>
-      <details id="prime-disney"><summary>Can I watch Prime Video or Disney+ in JodDoo?</summary><p>We can’t say yet whether full movies and shows play. We tried both without signing in: Prime Video’s pages open and its trailers play, and Disney+ opens its pages and its sign-in.</p><p>On Android phones, both services have their own apps. For watching on the web, they list computers. See the current lists from <a href="https://www.primevideo.com/help?nodeId=GUX9FYHU5D8LC9EJ" rel="noopener noreferrer">Prime Video</a> and <a href="https://help.disneyplus.com/article/disneyplus-computer-browser-requirements" rel="noopener noreferrer">Disney+</a>.</p></details>
-      <details id="faq-3" data-other="app-language"><summary>Is the app in English?</summary><p>The app is in Thai for now. The steps on this page give the English names of the buttons you need.</p></details>
-      <details id="faq-4" data-other="faq-3"><summary>How do I update?</summary><p>The app checks for new versions itself, or tap Settings › Check for updates. Before opening the installer, JodDoo checks the APK size, package name, version and developer’s signature.</p></details>
-      <details id="missing-icon" data-other="faq-4"><summary>Why is JodDoo missing from my car?</summary><p><a href="#car-icons">Check which icon is visible</a> and follow the troubleshooting steps.</p></details>
-      <details id="faq-5"><summary>When does JodDoo ask again?</summary><p>JodDoo asks once per Android Auto connection, when the car reaches about 20 km/h. Your answer holds until Android Auto disconnects, even after stops. If nobody answers within 30 seconds, it assumes the driver. A hidden picture comes back after about 10 seconds standing still, or about a minute after the location signal is lost at low speed. Only passengers should select passenger mode.</p></details>
-      <details id="camping"><summary>What’s the difference between travel mode and camping mode?</summary><p>Car screens that Android Auto shares with the map have two modes. In <b>travel mode</b> (โหมดเดินทาง), JodDoo sits beside the map. In <b>camping mode</b> (โหมดแคมป์ปิ้ง), it fills the screen. Camping mode is for breaks while parked, because navigation on the car screen stops. The picture is still hidden while the car moves, in both modes.</p><ol><li>On JodDoo Home on the car screen, tap the mode button next to EQ. It shows the mode in use.</li><li>Tap OK (ตกลง) to change to camping mode. The first time, the app may ask you to disconnect your phone from the car and connect it once more.</li><li>Tap the same button again to return to travel mode. The map comes back by itself, but you choose your route again.</li></ol><p>These cars also show a tent icon. Don’t hide it in Android Auto › Customise launcher, or camping mode can’t open. The screen responds a little slower in this mode, so tap once at a time, and move the floating buttons with the four-arrow button.</p><p>Screens that aren’t shared with the map don’t have the mode button. Tested on a simulated car screen, not yet in a real car.</p></details>
-      <details id="screen-side"><summary>Can I move JodDoo to the other side of the screen?</summary><p>Yes, in Android Auto’s own settings. This is for car screens shared with the map. Do it while parked.</p><ol><li>On the car screen, open Android Auto’s Settings › Display. On your phone, look under Android Auto › Advanced.</li><li>Tap Driver seat location and choose Left or Right. The menu bar and JodDoo go to that side.</li><li>To swap the media and map cards on the dashboard too, tap Change layout and choose Media closer to driver or Navigation closer to driver.</li><li>Disconnect your phone from the car and connect it again.</li></ol><p>This applies to every app on Android Auto. Menu names can differ by version and car. We haven’t tried it in a real car yet.</p></details>
-      <details id="break-reminder"><summary>How does the driving break reminder work?</summary><p>While JodDoo is on the car screen, you get a reminder after each hour of driving. The timer pauses when parked and resumes when you move. Switching to another car app and back does not reset it.</p><p>To try it while parked, open JodDoo on the car screen. On your phone, go to Settings › Android Auto › App and car screen status › Test driving reminder (ทดสอบแจ้งเตือนพักขับรถ).</p></details>
-      <details id="faq-6"><summary>How do I resume a paused clip?</summary><p>If you pause a clip and switch to maps, it stays paused at the same position when you return. Press play to continue. On JodDoo Home, tap the same shortcut or Resume (ดูต่อ), or choose Start over (เริ่มใหม่). Restoring a position depends on the website’s player and may be unavailable for live streams.</p></details>
-      <details id="phone-playback"><summary>Why don’t clips play on my phone?</summary><p>JodDoo plays video and sound only on the car screen. On your phone, you can open web pages and manage your shortcuts.</p></details>
-      <details id="phone-screen-off"><summary>Can my phone’s screen turn off while I watch on the car screen?</summary><p>Yes, from version 0.3.82. The phone’s screen turns off after the time you’ve set, and the clip plays on in the car. Tested on a simulated car screen, not yet in a real car.</p></details>
-      <details id="faq-7"><summary>Can websites access my GPS location?</summary><p>JodDoo uses location to check vehicle speed while the app is open on the car screen. It blocks websites in the app from requesting your device location.</p></details>
-      <details id="faq-8"><summary>Can I clear website data when I sign out?</summary><p>In the account menu on your phone, tap Sign out (ออกจากระบบ). Choose Sign out of JodDoo only to stay signed in to websites. Choose Sign out and clear website data to clear cookies, site data, browsing history and your saved playback position on this phone. This also stops playback on the car screen.</p></details>
-      <details id="faq-9"><summary>What data does it keep?</summary><p>When you sign in with Google, JodDoo syncs your shortcuts and pins. Your EQ settings and playback position stay on this phone. Read more in the <a href="policy.html">terms and privacy policy</a>.</p></details>
+    <div class="groups">
+      <h3>Before you start</h3>
+      <div class="group">
+        <details id="faq-1"><summary>Which cars does it work with?</summary><p>Cars that support Android Auto, with an Android phone. We recommend Android 9 or later, though Android 8 can install it too. Some phones may not show JodDoo in the car.</p></details>
+        <details id="ios"><summary>Does it work with iPhone (iOS)?</summary><p>No. JodDoo works with Android phones connected through Android Auto. iPhone uses Apple CarPlay.</p></details>
+        <details id="faq-2"><summary>Why isn’t JodDoo on the Play Store?</summary><p>The Play Store doesn’t accept general web browsers for Android Auto yet. So JodDoo comes as an APK on GitHub and updates inside the app.</p></details>
+        <details id="faq-3" data-other="app-language"><summary>Is the app in English?</summary><p>The app is in Thai for now. This page gives the English names of the buttons you need.</p></details>
+        <details id="faq-4" data-other="faq-3"><summary>How do I update?</summary><p>The app checks for new versions itself, or tap Settings › Check for updates. It checks the file and its signature before installing.</p><p><a href="#android-9-10">Android 9 or 10: updating inside the app fails</a> · <a href="#issues-4">Do I need to reinstall after an update?</a> · <a href="updates.html">Update history</a></p></details>
+        <details id="missing-icon" data-other="faq-4"><summary>Why is JodDoo missing from my car?</summary><p>Follow <a href="#car-icon">the steps one by one</a>, or see <a href="#car-icons">pictures of the icons</a>.</p></details>
+      </div>
+      <h3>Websites, video and sound</h3>
+      <div class="group">
+        <details id="websites" data-words="keyboard typing search which apps"><summary>Which websites can I open?</summary><p>Ordinary websites open. Google, YouTube, YouTube Music, Viu, iQIYI, WeTV, TrueID and MONOMAX are already there as shortcuts. Some sites need a sign-in or membership, and protected movies may not play.</p><p>To type, tap a field on the page and use the Thai and English keyboard, or tap the microphone and speak.</p></details>
+        <details id="netflix" data-words="black screen"><summary>Can I watch Netflix in JodDoo?</summary><p>Not yet. Its pages and trailers open, but full movies and shows don’t play.</p><p>On Android phones, Netflix is meant to be watched in its own app. See <a href="https://help.netflix.com/en/node/30081" rel="noopener noreferrer">what Netflix supports</a>.</p></details>
+        <details id="prime-disney"><summary>Can I watch Prime Video or Disney+ in JodDoo?</summary><p>We don’t know yet whether full movies play. Without signing in, Prime Video’s pages and trailers work, and Disney+ opens its pages and its sign-in.</p><p>See what <a href="https://www.primevideo.com/help?nodeId=GUX9FYHU5D8LC9EJ" rel="noopener noreferrer">Prime Video</a> and <a href="https://help.disneyplus.com/article/disneyplus-computer-browser-requirements" rel="noopener noreferrer">Disney+</a> support.</p></details>
+        <details id="ads" data-words="adblock ad blocker banner advert"><summary>Does JodDoo block ads on websites?</summary><p>Yes. It hides banners and skips video ads on the car screen, but may not work on every website.</p><p>If a page looks wrong or won’t play, turn it off in Settings › Ad blocking (บล็อกโฆษณา) and open the page again.</p></details>
+        <details id="no-sound" data-words="silent mute no audio"><summary>A clip has no sound in the car</summary><ol><li>Check that the player on the page isn’t muted.</li><li>Turn up the car’s volume while the clip plays.</li><li>Turn EQ off and open the clip again.</li></ol><p>Still no sound? <a href="report.html?area=faq">Report it</a> with the name of the website.</p></details>
+        <details id="faq-6"><summary>How do I resume a paused clip?</summary><p>Go back to JodDoo and press play. On Home, tap the same shortcut or Resume (ดูต่อ). To watch from the start, tap Start over (เริ่มใหม่).</p><p>Some websites and live streams can’t return to the same position.</p><p>Clips don’t start by themselves when you connect. With Settings › การ์ดสื่อล่าสุด (Recent media card) on, press play on the media card or the steering wheel.</p></details>
+        <details id="phone-playback"><summary>Why don’t clips play on my phone?</summary><p>Video and sound play only on the car screen. Use your phone to open pages and manage shortcuts.</p></details>
+        <details id="phone-screen-off"><summary>Can my phone’s screen turn off while I watch on the car screen?</summary><p>Yes, from version 0.3.82. The clip plays on in the car. Tested on a simulated car screen, not yet in a real car.</p></details>
+        <details id="shortcuts" data-words="pin unpin edit add website widget sync bookmark"><summary>How do I add, pin or remove a shortcut?</summary><ol><li>On your phone, tap เพิ่มทางลัด (Add shortcut), enter the link and a name, then tap บันทึก (Save).</li><li>Press and hold a shortcut to pin, edit or remove it.</li></ol><p>Pinned ones come first on the car screen. The ones that come with the app can’t be edited or removed. You can keep 100 in all.</p><p>Sign in with Google to sync with your other phones. The widget on your phone opens the first four in the car.</p></details>
+        <details id="mirroring" data-words="screen mirroring mirror cast casting Miracast Smart View share screen"><summary>Can I mirror my phone’s screen to the car?</summary><p>No. JodDoo opens websites on the car screen itself. It doesn’t show your phone’s screen or other apps.</p><p>If the clip also opens on a website, <a href="#share-link">share its link to JodDoo</a> instead.</p></details>
+        <details id="share-link" data-words="share send link"><summary>Can I open a link from another app in the car?</summary><p>Yes. Tap Share › JodDoo, then เปิดบนจอรถ (Open in the car) or บันทึกเป็นทางลัด (Save as a shortcut). If the car isn’t connected, the page opens on your phone without playing clips.</p></details>
+        <details id="eq" data-words="equalizer bass volume quiet preset"><summary>How do I adjust the sound and save my own preset?</summary><p>Tap EQ, then choose a preset or set the 15 bands yourself. If the sound is quiet, use เพิ่มความดัง (Boost).</p><p>On your phone, tap บันทึกเสียงตอนนี้เป็นแบบของฉัน (Save the current sound as mine). Press and hold your preset to rename, update or delete it.</p></details>
+      </div>
+      <h3>On the car screen</h3>
+      <div class="group">
+        <details id="picture-hidden" data-words="black screen no picture no video audio only screen covered"><summary>The picture is gone, only sound plays, or it says the car is moving</summary><p>From about 20 km/h, the app hides the driver’s picture and plays only the sound. The picture comes back after about 10 seconds standing still.</p><ul><li><b>A passenger is watching</b> The passenger taps ฉันคือผู้โดยสาร (I’m the passenger).</li><li><b>It happens while parked</b> Update to version 0.3.82 or later.</li><li><b>Picture and sound both stop</b> Allow Precise location for JodDoo.</li></ul></details>
+        <details id="faq-5"><summary>When does JodDoo ask again who is driving?</summary><p>Once each time you connect to the car, when it reaches about 20 km/h. It doesn’t ask again after a stop. Without an answer in 30 seconds, it assumes the driver.</p><p>Only passengers should choose passenger mode.</p></details>
+        <details id="camping" data-words="full screen split screen map"><summary>What’s the difference between travel mode and camping mode?</summary><ul><li><b>Travel mode</b> (โหมดเดินทาง) sits beside the map.</li><li><b>Camping mode</b> (โหมดแคมป์ปิ้ง) fills the screen, for breaks while parked. Navigation on the car screen stops.</li></ul><p>Both hide the picture while the car moves, and are only for screens shared with the map.</p><ol><li>On JodDoo Home on the car screen, tap the mode button next to EQ.</li><li>Tap OK (ตกลง). The first time, the app may ask you to reconnect to the car.</li><li>Tap the same button to return to travel mode, then choose your route again.</li></ol><p>Don’t hide the tent icon in Customise launcher, or camping mode can’t open. The screen responds a little slower in this mode, so tap once at a time.</p><p>Tested on a simulated car screen, not yet in a real car.</p></details>
+        <details id="steering" data-words="next previous track skip buttons"><summary>What do the steering wheel buttons do?</summary><p>They play and pause the clip. For next and previous:</p><ul><li><b>Press once</b> to skip 10 seconds.</li><li><b>Press twice quickly</b> to change the clip. If there’s no next clip, it skips 10 seconds.</li></ul><p>Sound plays on when you switch to maps, and stops when you disconnect from the car.</p></details>
+        <details id="floating-buttons" data-words="buttons cover hidden move"><summary>The EQ, Back and Home buttons cover the picture. Can I move them?</summary><p>Yes. Press and hold, then drag. In camping mode, tap the four-arrow button first.</p><p>While a clip plays, they hide after 3 seconds. Tap the screen to bring them back.</p></details>
+        <details id="screen-side" data-words="left right swap"><summary>Can I move JodDoo to the other side of the screen?</summary><p>Yes, on screens shared with the map. Do it while parked.</p><ol><li>On the car screen, open Android Auto’s Settings › Display. On your phone, look under Android Auto › Advanced.</li><li>Tap Driver seat location and choose Left or Right.</li><li>Reconnect to the car.</li></ol><p>This applies to every app on Android Auto. Menu names can differ. We haven’t tried it in a real car yet.</p></details>
+        <details id="break-reminder"><summary>How does the driving break reminder work?</summary><p>It reminds you after each hour of driving with JodDoo on the car screen. The timer pauses while parked.</p><p>To try it, park and open JodDoo on the car screen. On your phone, go to Settings › App and car screen status › Test driving reminder (ทดสอบแจ้งเตือนพักขับรถ).</p></details>
+      </div>
+      <h3>Account and data</h3>
+      <div class="group">
+        <details id="faq-9" data-words="rating review"><summary>What data does it keep?</summary><p>If you sign in, your shortcuts and pins sync. EQ settings and playback positions stay on your phone.</p><p>If you give stars, they’re kept with your email, phone brand and model, app version and the time.</p><p><a href="#trust-5">What leaves my phone</a> · <a href="policy.html">Terms and privacy</a></p></details>
+        <details id="faq-8"><summary>Can I clear website data when I sign out?</summary><p>Yes. In the account menu on your phone, tap Sign out (ออกจากระบบ), then choose:</p><ul><li><b>Sign out of JodDoo only</b> You stay signed in to websites.</li><li><b>Sign out and clear website data</b> Clears cookies, site data, history and playback positions, and stops playback in the car.</li></ul></details>
+        <details id="delete-account" data-words="close account remove data"><summary>How do I delete my JodDoo account?</summary><ol><li>On your phone, open Settings and tap your account.</li><li>Tap ลบบัญชี (Delete account), then ยืนยันและลบบัญชี (Confirm and delete).</li><li>Choose the same Google account again.</li></ol><p>Your email, name, synced shortcuts and stars are deleted for good. Your Google account stays.</p></details>
+        <details id="faq-7"><summary>Can websites access my GPS location?</summary><p>No. JodDoo uses location to check the car’s speed. Websites opened in the app can’t use your location, microphone or camera.</p></details>
+      </div>
     </div>
   </section>
 </main>
 <footer class="wrap">
   <div class="foot">
-    <div class="cols">
-      <div>
-        <a class="brand" href="index.html"><img src="../assets/logo-192.png?v=jo" alt="">JodDoo</a>
-        <span>Park and watch on your Android Auto screen.</span>
-      </div>
-      <div><b>Documents</b><a href="policy.html">Terms and privacy policy</a><a href="report.html">Report a problem</a></div>
-      <div><b>Contact</b><a href="mailto:support.joddoo@gmail.com">support.joddoo@gmail.com</a></div>
-      <div><b>Follow</b><a href="https://www.tiktok.com/@joddoo1" rel="noopener noreferrer">TikTok @joddoo1</a><a href="https://www.facebook.com/people/JodDoo-%E0%B8%88%E0%B8%AD%E0%B8%94%E0%B8%94%E0%B8%B9/61598159122533/" rel="noopener noreferrer">Facebook page</a></div>
-    </div>
-    <div class="bottom"><span>© 2026 JodDoo</span><span>JodDoo isn't affiliated with Google, Android Auto or any car maker.</span></div>
+    <a class="brand" href="index.html"><img src="../assets/logo-192.png?v=jo" alt="">JodDoo</a>
+    <nav aria-label="Footer">
+      <a href="help.html">Help center</a>
+      <a href="report.html">Report a problem</a>
+      <a href="policy.html">Terms and privacy</a>
+      <a href="mailto:support.joddoo@gmail.com">support.joddoo@gmail.com</a>
+      <a href="https://www.tiktok.com/@joddoo1" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.facebook.com/people/JodDoo-%E0%B8%88%E0%B8%AD%E0%B8%94%E0%B8%94%E0%B8%B9/61598159122533/" rel="noopener noreferrer">Facebook</a>
+    </nav>
+    <p><span>© 2026 JodDoo</span><span>Not affiliated with Google, Android Auto or any car maker</span></p>
   </div>
 </footer>
 </body>

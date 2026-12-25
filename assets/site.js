@@ -25,7 +25,7 @@
       releases.set(tag, rel);
       history.replaceChildren();
       const versions = [...releases.keys()].sort((a,b) => b.localeCompare(a, 'en', {numeric:true}));
-      for (const version of versions.slice(0, 4)) {
+      for (const version of versions.slice(0, 1)) {
         const raw = String(releases.get(version).body || '').replace(/\r/g, '');
         const sections = raw.split(/^#{0,4}\s*(?:English|EN)\s*$/im);
         const text = (en && sections[1] ? sections[1] : sections[0]).split('\n')
@@ -33,7 +33,7 @@
         const row = document.createElement('p');
         const title = document.createElement('b');
         title.textContent = version;
-        row.append(title);
+        row.append(title, ' ');
         if (text) {
           const body = document.createElement('span');
           body.lang = /[ก-๙]/.test(text) ? 'th' : 'en';
@@ -48,6 +48,7 @@
         history.append(row);
       }
       history.hidden = false;
+      history.nextElementSibling.hidden = true;
     }
     const dataUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/latest.json';
     const storageKey = 'jd-release-v1';
@@ -93,9 +94,10 @@
       } catch {}
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
+      let at = Date.now() - 240000;
       try {
         const [archive, releases] = await Promise.all([archiveUrl, liveUrl].map(async url => {
-          const response = await fetch(url, {credentials:'omit', signal:controller.signal});
+          const response = await fetch(url, {cache:'no-cache', credentials:'omit', signal:controller.signal});
           if (!response.ok) throw new Error();
           return response.json();
         }));
@@ -113,9 +115,10 @@
           total += n;
         }
         if (total > live) { live = total; showCount(); }
+        at = Date.now();
       } catch {} finally {
         clearTimeout(timer);
-        try { localStorage.setItem(liveKey, JSON.stringify({total:live, at:Date.now()})); } catch {}
+        try { localStorage.setItem(liveKey, JSON.stringify({total:live, at})); } catch {}
       }
     }
     let checked = 0;
@@ -145,11 +148,11 @@
     refresh();
     window.addEventListener('online', refresh);
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && Date.now() - checked >= 600000) refresh();
+      if (!document.hidden && Date.now() - checked >= 300000) refresh();
     });
     setInterval(() => {
-      if (!document.hidden && Date.now() - checked >= 600000) refresh();
-    }, 600000);
+      if (!document.hidden && Date.now() - checked >= 300000) refresh();
+    }, 300000);
 
     const t = en ? {
       title: 'Terms of use and privacy policy',
@@ -486,11 +489,23 @@
     const matches = document.getElementById('matches');
     const cards = document.querySelector('.topics');
     const panels = [...document.querySelectorAll('.help-page > section')];
-    const plain = text => text.toLowerCase().replace(/wi[-‑]fi/g, 'wifi').replace(/อั[พป]เด[ทต]/g, 'อัปเดต');
+    const alike = [
+      [/[’‘]/g, "'"], [/wi[-‑]fi|ไวไฟ/g, 'wifi'], [/อั[พป]เด[ทต]/g, 'อัปเดต'], [/รีสตาร์[ทต]/g, 'รีสตาร์ต'],
+      [/แคม(?:ป์|ป)?ปิ้ง/g, 'แคมป์ปิ้ง'], [/บนจอ/g, 'จอ'], [/หน้าจอรถ/g, 'จอรถ'], [/โทรศัพท์/g, 'มือถือ'],
+      [/ถอนการติดตั้ง/g, 'ถอนแอป'], [/แป้นพิมพ์/g, 'คีย์บอร์ด'], [/แอนดรอย(?:ด์)?/g, 'android'],
+      [/เน็ต(?:ฟลิก|ฟิก)(?:ซ์|ส์)?/g, 'netflix'], [/ยูทู[บป]/g, 'youtube'], [/ไอโฟน/g, 'iphone'], [/ซัมซุง/g, 'samsung'],
+      [/เสี่?ยวหมี่|เซียวมี่/g, 'xiaomi'], [/อ[อ๊็]+[ปบ]โป้?/g, 'oppo'], [/วีโว่?/g, 'vivo'], [/เรียลมี/g, 'realme'],
+      [/หัวเ[วห]่ย/g, 'huawei'], [/ออเนอร์/g, 'honor'], [/อินฟินิกซ์/g, 'infinix']
+    ];
+    const plain = text => alike.reduce((all, [from, to]) => all.replace(from, to), text.toLowerCase());
+    const asked = text => {
+      const short = text.replace(/ทำไม|ทำยังไง|ทำอย่างไร|ยังไง|อย่างไร|ได้ไหม|ได้มั้ย|ไหม|มั้ย|(?:ครับ|ค่ะ|คะ)$|\?/g, ' ').trim();
+      return short || text;
+    };
     const entries = [...document.querySelectorAll('.help-page details, .device-results, .verify .tile')].map(item => ({
       item,
       title: item.querySelector('summary, .label, h3').textContent.trim(),
-      text: plain(item.textContent)
+      text: plain(item.textContent + ' ' + (item.dataset.words || ''))
     }));
     function showPanel(panel) {
       const group = panel?.id === 'verify' ? 'trust' : panel?.id;
@@ -503,13 +518,14 @@
       }
     }
     function filter() {
-      const query = plain(search.value.trim());
+      const query = asked(plain(search.value.trim()));
       cards.hidden = !!query;
       matches.replaceChildren();
       showPanel(null);
       if (!query) return;
       const words = query.split(/\s+/);
-      const found = entries.filter(entry => words.every(word => entry.text.includes(word)));
+      let found = entries.filter(entry => words.every(word => entry.text.includes(word)));
+      if (!found.length) found = entries.filter(entry => words.some(word => word.length > 2 && entry.text.includes(word)));
       found.sort((a,b) => Number(plain(b.title).includes(query)) - Number(plain(a.title).includes(query)));
       if (!found.length) {
         matches.textContent = en ? 'No matches. Try a shorter phrase.' : 'ไม่พบคำตอบ ลองใช้คำสั้นลง';
@@ -591,7 +607,7 @@
   }
 
 
-  const zoom = document.querySelectorAll('.shots img, .step-shots img, .guide-grid img, .icon-guide img');
+  const zoom = document.querySelectorAll('.shots img, .steps img, .step-shots img, .guide-grid img, .icon-guide img');
   if (zoom.length) {
     const viewer = document.createElement('dialog');
     viewer.className = 'viewer';
@@ -619,27 +635,16 @@
     });
   }
 
-  const topButton = document.createElement('button');
-  topButton.type = 'button';
-  topButton.className = 'back-top';
-  topButton.textContent = '↑';
-  topButton.title = en ? 'Back to top' : 'กลับขึ้นด้านบน';
-  topButton.setAttribute('aria-label', topButton.title);
-  document.querySelector('header .brand').after(topButton);
-  topButton.addEventListener('click', () => {
-    document.querySelector('header .brand').focus({preventScroll:true});
-    window.scrollTo({top:0});
-  });
   const sections = [...document.querySelectorAll('main > section[id]')];
   const nav = [...document.querySelectorAll('#main-menu a[href^="#"]')];
   function updatePosition() {
-    topButton.hidden = window.scrollY < innerHeight;
     if (!nav.length) return;
     let id = 'download';
+    const line = Math.max(140, 2 * innerHeight + window.scrollY - document.documentElement.scrollHeight);
     for (const section of sections) {
-      if (!section.hidden && section.getBoundingClientRect().top <= 140) id = section.id;
+      if (!section.hidden && section.getBoundingClientRect().top <= line) id = section.id;
     }
-    const key = ['features', 'shots'].includes(id) ? 'features' : ['download', 'install', 'support'].includes(id) ? id : 'help';
+    const key = ['features', 'shots', 'modes'].includes(id) ? 'features' : ['download', 'install', 'support'].includes(id) ? id : 'help';
     const support = document.querySelector('#main-menu a[href="support.html"]');
     const help = document.querySelector('#main-menu a[href="help.html"]');
     if (id === 'popular') help.setAttribute('aria-current', 'location');
