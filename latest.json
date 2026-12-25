@@ -1,9 +1,13 @@
 {
-  "version": "0.3.81",
-  "size": 2128416,
-  "published": "2026-12-23T04:11:40Z",
-  "downloads": 3062,
+  "version": "0.3.82",
+  "size": 2182001,
+  "published": "2026-12-25T06:00:35Z",
+  "downloads": 3312,
   "notes": [
+    {
+      "tag_name": "v0.3.82",
+      "body": "จอรถกว้างเปิด JodDoo เต็มจอได้ และแก้จอที่ขึ้นว่ารถกำลังวิ่งทั้งที่จอดอยู่\n\nสำคัญสำหรับ Android 9 และ 10: ปุ่ม “อัปเดตเลย” ใช้กับรุ่นนี้ไม่ได้ ให้เปิด joddoo-app.github.io ใน Chrome โหลดมาติดตั้งทับ ข้อมูลไม่หาย แล้วเปิด JodDoo กด “ติดตั้งให้ขึ้นจอรถ” ถ้าไม่มีปุ่มนี้ขึ้นมา ให้ไปที่ ตั้งค่า › สถานะแอปและจอรถ ทำแบบนี้ครั้งเดียว\n\n- จอรถที่แบ่งจอกับแผนที่ มีปุ่มข้าง EQ ให้เลือกโหมดเดินทาง (คู่กับแผนที่) หรือโหมดแคมป์ปิ้ง (เต็มจอ ใช้ตอนจอดพัก เพราะการนำทางจะหยุด) จอแบบนี้จะมีไอคอนเต็นท์เพิ่มมา อย่าซ่อน ไม่อย่างนั้นโหมดแคมป์ปิ้งเปิดไม่ได้ โหมดนี้ลองบนจอรถจำลองแล้ว แต่ยังไม่ได้ลองในรถจริง\n- ตอนจอดอยู่ ถ้าสัญญาณตำแหน่งแกว่งชั่วครู่ จอจะไม่ขึ้นว่ารถกำลังวิ่งอีก\n- ถามว่าเป็นผู้ขับขี่หรือผู้โดยสารเมื่อรถวิ่งถึง 20 กม./ชม. ครั้งเดียวต่อการต่อรถ และ “แนะนำการใช้งาน” ไม่ขึ้นเองอีก\n- คลิปเล่นบนจอรถอยู่ จอมือถือก็ดับเองได้ตามเวลาที่ตั้งไว้\n- แป้นพิมพ์ภาษาอังกฤษบนจอรถมีแถวตัวเลข และปุ่มสูงขึ้นบนจอใหญ่ราว 14 นิ้วขึ้นไป\n- ใช้เครื่องน้อยลงตอนอยู่หน้า Home หรือฟังแต่เสียง และเปลี่ยนภาพตอนรอเปิดหน้าเว็บ\n- ลงจากไฟล์ APK แล้วเปิดแอป แอปจะแจ้งว่าต้องติดตั้งซ้ำ หรือกดเองได้ที่ ตั้งค่า › สถานะแอปและจอรถ › ติดตั้งซ้ำให้ขึ้นจอรถ\n- มือถือที่ติดตั้งซ้ำแล้วยังไม่ขึ้นจอรถ แอปพาไปทำต่อด้วย Shizuku ตามยี่ห้อมือถือ (ยังไม่ได้ทดสอบกับทุกรุ่น)\n- ทางลัด AIS PLAY เปลี่ยนเป็น MONOMAX ถ้ายังใช้ AIS PLAY เพิ่มเองได้\n- แก้รูปในบางเว็บที่หายไปพร้อมโฆษณา “ดูต่อ” ที่บางครั้งเริ่มจากต้น และปุ่มพวงมาลัยที่กดสองครั้งแล้วบางเว็บไม่ข้าม\n- ให้ดาว JodDoo บนจอรถได้ การ์ดจะขึ้นเองที่หน้า Home ตอนจอดอยู่ ต้องเข้าสู่ระบบด้วย Google ก่อน และดาวจะส่งพร้อมอีเมลและรุ่นมือถือของคุณ\n- เปิด JodDoo บนจอรถในวันสำคัญ อาจมีประกาศสั้น ๆ จากผู้พัฒนา ขึ้นเฉพาะตอนจอด กดปิดแล้วไม่ขึ้นซ้ำ\n- ปรับข้อตกลงและนโยบาย แอปจะขอให้ยอมรับอีกครั้ง\n\nEnglish\nJodDoo can fill wide car screens, and a parked car no longer shows as moving so easily.\n\nImportant for Android 9 and 10: the update button doesn't work for this version. Open joddoo-app.github.io in Chrome, download it and install it over the app. Your data stays. Then open JodDoo and tap “ติดตั้งให้ขึ้นจอรถ” (Install for the car screen). If that button doesn't appear, go to Settings › App and car screen status. You only do this once.\n\n- On car screens shared with the map, a button next to EQ switches between travel mode (beside the map) and camping mode (full screen, for breaks, because navigation stops). These cars also get a tent icon. Don't hide it, or camping mode can't open. Camping mo"
+    },
     {
       "tag_name": "v0.3.81",
       "body": "แก้ชื่อทางลัดที่ล้นบนจอรถ\n\n- ชื่อ JodDoo, Google, YouTube และ YouTube Music ในแถบปักหมุดขึ้นครบแล้ว บนจอที่มีแถบเมนูอยู่ด้านข้าง เดิมชื่อถูกตัดกลางคำ เช่น “JodDo / o”\n- ถ้าจอแคบมาก ชื่อจะอยู่ใต้โลโก้แทน\n- ทางลัด Google และ YouTube ที่เคยขึ้นเป็นที่อยู่เว็บ เช่น “google.com” กลับมาเป็นชื่อปกติ\n\nEnglish\n- JodDoo, Google, YouTube and YouTube Music in the pinned row are no longer cut in the middle of a word on cars with the menu bar at the side (\"JodDo / o\").\n- On very narrow screens the name sits below the logo.\n- Google and YouTube shortcuts that were named after their address (\"google.com\") show their normal names again.\n\n"
