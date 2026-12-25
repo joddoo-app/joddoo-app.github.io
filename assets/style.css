@@ -632,3 +632,16 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
   .consent-head, .consent-foot { padding-block: 10px; }
   .consent-body { flex: none; height: 52dvh; }
 }
+
+.shots figcaption .mode { display: flex; width: fit-content; align-items: center; gap: 8px; margin-bottom: 10px; padding: 7px 18px 7px 13px; border-radius: 999px; background: #1b101a; color: #fff; font-size: 17px; }
+.mode .ico { width: 20px; height: 20px; }
+#modes .shots .zoom img { aspect-ratio: 16 / 9; }
+#modes .small { margin: 20px 0 0; font-size: 14.5px; color: var(--onv); max-width: 62em; }
+#camping ol { margin: 0 0 20px; padding-inline-start: 24px; color: var(--onv); font-size: 15.5px; }
+#camping li { margin-bottom: 8px; }
+.note > div { flex: 1; min-width: 0; }
+.note ul { margin: 10px 0; padding-inline-start: 20px; }
+.note > img { flex: none; width: min(36%, 380px); height: auto; border-radius: 24px; background: #000; }
+@media (max-width: 960px) {
+  .note > img { width: 100%; max-width: 480px; }
+}

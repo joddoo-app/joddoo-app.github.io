@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=jo">
   <link rel="apple-touch-icon" href="../assets/logo-192.png?v=jo">
-  <link rel="stylesheet" href="../assets/style.css?v=layout13">
+  <link rel="stylesheet" href="../assets/style.css?v=layout14">
   <script src="../assets/site.js?v=36" defer></script>
 </head>
 <body>
@@ -95,13 +95,32 @@
     </div>
   </section>
 
+  <section id="modes">
+    <h2 class="title">Travel mode and camping mode</h2>
+    <p class="sub">For car screens that Android Auto shares with the map. Tap the mode button next to EQ on Home to switch. Your clip keeps playing.</p>
+    <div class="shots">
+      <figure>
+        <img src="../assets/shots/mode-travel.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A car screen in travel mode: the map on the left, JodDoo playing a film on the right">
+        <figcaption><b class="mode"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zM17.5 16c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>Travel mode</b>JodDoo sits beside the map, so you can navigate at the same time. While the car moves, the picture hides and the sound plays on.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/shots/mode-camping.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A car screen in camping mode: JodDoo playing a film on the full screen, without the map">
+        <figcaption><b class="mode"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3.2 1.6 20.5h20.8L12 3.2zM12 11.4l4.3 7.1H7.7L12 11.4z"/></svg>Camping mode</b>JodDoo fills the screen. Made for breaks while parked: navigation stops, and when you switch back the map returns but you choose your route again.</figcaption>
+      </figure>
+    </div>
+    <p class="small">Screens that aren’t shared with the map don’t have this button. Camping mode was tested on a simulated car screen, not yet in a real car. <a href="help.html#camping">How to switch, and what to know</a><br>The map in these pictures is drawn. Film: <a href="https://video.blender.org/w/8B5QmoLSS3mWJ4fmZZu3Ye" rel="noopener noreferrer">Spring © Blender (CC BY)</a></p>
+  </section>
+
   <section class="safety" aria-label="Safety">
     <div class="note">
       <span class="shape clover"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>
       <div>
-        <h3>Driver and passenger modes</h3>
-        <p>At about 20 km/h, JodDoo hides the picture, keeps the audio playing and asks who is using the screen. Choose “I’m the driver” for audio only. If a passenger chooses “I’m a passenger”, the picture returns. JodDoo asks once per connection, and assumes the driver if nobody answers within 30 seconds. Drivers must wait until safely parked to watch or touch the screen. Always follow local traffic laws.</p>
+        <h3>Driving mode, for drivers and passengers</h3>
+        <p>At about 20 km/h, JodDoo hides the picture, keeps the audio playing and asks who is using the screen. It works the same in travel mode and camping mode.</p>
+        <ul><li><b>I’m the driver</b> Audio only. The picture returns after about 10 seconds standing still.</li><li><b>I’m a passenger</b> The picture returns.</li></ul>
+        <p>JodDoo asks once per connection, and assumes the driver if nobody answers within 30 seconds. Drivers must wait until safely parked to watch or touch the screen. Always follow local traffic laws.</p>
       </div>
+      <img src="../assets/shots/mode-driver.webp" width="720" height="450" loading="lazy" decoding="async" alt="The car screen while driving: the picture is hidden, leaving the time, the clip’s name, a note that only the sound plays, and the passenger button">
     </div>
   </section>
 
@@ -236,7 +255,7 @@
       </figure>
       <figure>
         <img src="../assets/shots/car-guide.webp" width="800" height="384" loading="lazy" alt="The car-screen guide highlighting the pinned shortcuts with an explanation">
-        <figcaption><b>Explore the car screen in 13 steps</b>While parked, follow the highlighted controls on Home and in EQ. Go back a step, skip ahead to Home or reopen the guide whenever you like.</figcaption>
+        <figcaption><b>Explore the car screen step by step</b>While parked, follow the highlighted controls on Home and in EQ. Go back a step, skip ahead to Home or reopen the guide whenever you like. Screens with two modes get extra steps about them.</figcaption>
       </figure>
       <figure>
         <img src="../assets/shots/car-eq.webp" width="696" height="286" loading="lazy" alt="JodDoo’s 15-band EQ on the car screen, with its switch and presets">
