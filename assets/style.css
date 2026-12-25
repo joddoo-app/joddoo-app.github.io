@@ -250,23 +250,34 @@ main :is(p,li) { text-wrap: pretty; }
 .groups h3:first-child { margin-top: 0; }
 
 footer.wrap { padding-bottom: 24px; }
-.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; padding: 28px 0 16px; border-top: 1px solid var(--s3); color: var(--onv); font-size: 15px; }
-.foot .brand { gap: 10px; font-size: 19px; }
+.foot { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 20px 32px; padding: 28px 0 8px; border-top: 1px solid var(--s3); color: var(--onv); font-size: 15px; }
+.foot > * { min-width: 0; }
+.foot .brand { justify-self: start; gap: 10px; font-size: 19px; }
 .foot .brand img { width: 32px; height: 32px; border-radius: 10px; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin-left: auto; }
+.foot nav { display: flex; flex-wrap: wrap; justify-self: end; gap: 0 28px; }
 .foot nav a { padding: 6px 0; color: var(--onv); }
 .foot nav a:hover { color: var(--p); }
-.foot p { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; font-size: 14px; text-wrap: balance; }
+.foot p { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.6; }
+.foot .legal { grid-column: 1 / -1; font-size: 14px; }
+.foot .legal div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-bottom: 4px; }
+.foot .legal strong { color: var(--on); }
+.foot .legal p { text-wrap: pretty; }
+.foot .own { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 14px; border-top: 1px solid var(--s3); }
 @media (max-width: 1100px) {
-  .foot { gap: 10px 32px; }
-  .foot nav { display: block; flex: 1 0 100%; margin-left: 0; text-wrap: balance; }
+  .foot { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .foot nav { display: block; justify-self: start; text-wrap: balance; }
   .foot nav a { display: inline-block; margin-right: 14px; padding: 10px 0; }
+  .foot .own { margin-top: 8px; }
 }
 @media (max-width: 680px) {
-  .foot { flex-direction: column; gap: 8px; padding: 24px 0 8px; text-align: center; }
-  .foot nav { flex: none; max-width: 350px; font-size: 14px; }
+  .foot { gap: 12px; padding: 24px 0 8px; }
+  .foot .brand, .foot nav { justify-self: center; text-align: center; }
+  .foot nav { max-width: 350px; font-size: 14px; }
   .foot nav a { margin-inline: 6px; padding: 11px 0; }
-  .foot p { flex: none; justify-content: center; margin-top: 4px; font-size: 13px; }
+  .foot p { font-size: 13px; }
+  .foot .legal { padding: 16px 18px; border-radius: 20px; background: var(--s2); }
+  .foot .legal p + p { margin-top: 6px; }
+  .foot .own { justify-content: center; margin-top: 0; padding-top: 4px; border: 0; }
 }
 
 .report { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; padding-bottom: 96px; }
