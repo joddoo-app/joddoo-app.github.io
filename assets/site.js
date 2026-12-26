@@ -405,7 +405,7 @@
     const panels = [...document.querySelectorAll('.help-page > section')];
     const alike = [
       [/[’‘]/g, "'"], [/wi[-‑]fi|ไวไฟ/g, 'wifi'], [/อั[พป]เด[ทต]/g, 'อัปเดต'], [/รีสตาร์[ทต]/g, 'รีสตาร์ต'],
-      [/แคม(?:ป์|ป)?ปิ้ง/g, 'แคมป์ปิ้ง'], [/บนจอ/g, 'จอ'], [/หน้าจอรถ/g, 'จอรถ'], [/โทรศัพท์/g, 'มือถือ'],
+      [/บนจอ/g, 'จอ'], [/หน้าจอรถ/g, 'จอรถ'], [/โทรศัพท์/g, 'มือถือ'],
       [/ถอนการติดตั้ง/g, 'ถอนแอป'], [/แป้นพิมพ์/g, 'คีย์บอร์ด'], [/แอนดรอย(?:ด์)?/g, 'android'],
       [/ยูทู[บป]/g, 'youtube'], [/ไอโฟน/g, 'iphone'], [/ซัมซุง/g, 'samsung'],
       [/เสี่?ยวหมี่|เซียวมี่/g, 'xiaomi'], [/อ[อ๊็]+[ปบ]โป้?/g, 'oppo'], [/วีโว่?/g, 'vivo'], [/เรียลมี/g, 'realme'],
@@ -521,7 +521,7 @@
   }
 
 
-  const zoom = document.querySelectorAll('.shots img, .steps img, .step-shots img, .guide-grid img, .icon-guide img');
+  const zoom = document.querySelectorAll('.steps img, .step-shots img, .guide-grid img, .icon-guide img');
   if (zoom.length) {
     const viewer = document.createElement('dialog');
     viewer.className = 'viewer';
@@ -558,7 +558,7 @@
     for (const section of sections) {
       if (!section.hidden && section.getBoundingClientRect().top <= line) id = section.id;
     }
-    const key = ['features', 'shots', 'modes'].includes(id) ? 'features' : ['download', 'install', 'support'].includes(id) ? id : 'help';
+    const key = ['features', 'park'].includes(id) ? 'features' : ['download', 'install', 'support'].includes(id) ? id : 'help';
     const support = document.querySelector('#main-menu a[href="support.html"]');
     const help = document.querySelector('#main-menu a[href="help.html"]');
     if (id === 'popular') help.setAttribute('aria-current', 'location');

@@ -25,8 +25,8 @@
   <meta property="og:image:alt" content="JodDoo for Android Auto">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=jo">
-  <link rel="stylesheet" href="../assets/style.css?v=layout21">
-  <script src="../assets/site.js?v=40" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=layout22">
+  <script src="../assets/site.js?v=41" defer></script>
 </head>
 <body>
 <a class="skip-main" href="#main-content">Skip to content</a>
@@ -59,11 +59,10 @@
   <section id="car"><h2 class="title">JodDoo is missing from the car screen</h2>
     <div class="group">
       <details id="car-icon" data-words="not showing doesn’t show doesn’t appear can’t find no icon icon disappeared" open><summary>Installed, but missing from the car screen</summary><p>Park first. Try these one at a time and stop as soon as it shows up.</p><ol><li><b>Reconnect</b> Disconnect your phone from the car, wireless too, then connect again. Do this after every reinstall.</li><li><b>Tick JodDoo</b> On your phone, open Android Auto › Customise launcher. Check the hidden apps too, then reconnect.</li><li><b>Open it from the app list</b> on the car screen, not from the music card.</li><li><b>Check the status</b> in Settings › App and car screen status. If ติดตั้งจาก (Installed from) is yellow, tap ติดตั้งซ้ำให้ขึ้นจอรถ (Reinstall for the car screen) and reconnect. If you see ติดตั้งผ่าน Shizuku (Install with Shizuku), follow <a href="#advanced">the advanced method</a>.</li><li><b>Update Android Auto</b> in the Play Store.</li><li><b>Restart your phone</b>, then reconnect.</li></ol><p>Still missing? Tap <b>แจ้งปัญหา</b> (Report a problem) on that status page or <a href="report.html?area=car">report it here</a>.</p></details>
-      <details id="car-icons" data-words="two icons tent"><summary>Which icon should I see on the car screen?</summary>
-        <p>Usually just one. Cars that share the screen with the map also show a tent icon.</p>
+      <details id="car-icons" data-words="two icons"><summary>Which icon should I see on the car screen?</summary>
+        <p>Usually just one, named JodDoo.</p>
         <div class="icon-guide">
           <p><img src="../assets/shots/app-main.png" width="680" height="112" loading="lazy" decoding="async" alt="Icon labelled JodDoo"><b>JodDoo</b>Opens the home screen.</p>
-          <p><img src="../assets/shots/app-camping.png" width="680" height="112" loading="lazy" decoding="async" alt="Tent icon labelled JodDoo camping in Thai"><b>JodDoo แคมป์ปิ้ง (camping)</b>Opens camping mode. Don’t hide it in Customise launcher. <a href="#camping">How it works</a></p>
           <p><img src="../assets/shots/app-media.png" width="680" height="97" loading="lazy" decoding="async" alt="Icon labelled JodDoo Now Playing"><b>JodDoo Now Playing</b>From an old version (0.3.79 or earlier). Update the app, then reconnect.</p>
         </div>
       </details>
@@ -200,11 +199,11 @@
       </div>
       <h3>On the car screen</h3>
       <div class="group">
+        <details id="while-driving" data-words="drive moving road park parked legal law"><summary>Can I watch while driving?</summary><p><b>No. Drivers must be safely parked before watching or touching the screen, every time.</b></p><p>While you drive, the app <a href="#picture-hidden">hides the picture and plays only the sound</a>. Always follow local traffic laws.</p></details>
         <details id="picture-hidden" data-words="black screen no picture no video audio only screen covered"><summary>The picture is gone, only sound plays, or it says the car is moving</summary><p>From about 20 km/h, the app hides the driver’s picture and plays only the sound. The picture comes back after about 10 seconds standing still.</p><ul><li><b>A passenger is watching</b> The passenger taps ฉันคือผู้โดยสาร (I’m the passenger).</li><li><b>It happens while parked</b> Update to version 0.3.82 or later.</li><li><b>Picture and sound both stop</b> Allow Precise location for JodDoo.</li></ul></details>
-        <details id="faq-5"><summary>When does JodDoo ask again who is driving?</summary><p>Once each time you connect to the car, when it reaches about 20 km/h. It doesn’t ask again after a stop. Without an answer in 30 seconds, it assumes the driver.</p><p>Only passengers should choose passenger mode.</p></details>
-        <details id="camping" data-words="full screen split screen map"><summary>What’s the difference between travel mode and camping mode?</summary><ul><li><b>Travel mode</b> (โหมดเดินทาง) sits beside the map.</li><li><b>Camping mode</b> (โหมดแคมป์ปิ้ง) fills the screen, for breaks while parked. Navigation on the car screen stops.</li></ul><p>Both hide the picture while the car moves, and are only for screens shared with the map.</p><ol><li>On JodDoo Home on the car screen, tap the mode button next to EQ.</li><li>Tap OK (ตกลง). The first time, the app may ask you to reconnect to the car.</li><li>Tap the same button to return to travel mode, then choose your route again.</li></ol><p>Don’t hide the tent icon in Customise launcher, or camping mode can’t open. The screen responds a little slower in this mode, so tap once at a time.</p><p>Tested on a simulated car screen, not yet in a real car.</p></details>
+        <details id="faq-5"><summary>When does JodDoo ask again who is driving?</summary><p>Once each time you connect to the car, when it reaches about 20 km/h. It doesn’t ask again after a stop. Without an answer in 30 seconds, it assumes the driver.</p><p>Only a passenger should answer that they are the passenger.</p></details>
         <details id="steering" data-words="next previous track skip buttons"><summary>What do the steering wheel buttons do?</summary><p>They play and pause the clip. For next and previous:</p><ul><li><b>Press once</b> to skip 10 seconds.</li><li><b>Press twice quickly</b> to change the clip. If there’s no next clip, it skips 10 seconds.</li></ul><p>Sound plays on when you switch to maps, and stops when you disconnect from the car.</p></details>
-        <details id="floating-buttons" data-words="buttons cover hidden move"><summary>The EQ, Back and Home buttons cover the picture. Can I move them?</summary><p>Yes. Press and hold, then drag. In camping mode, tap the four-arrow button first.</p><p>While a clip plays, they hide after 3 seconds. Tap the screen to bring them back.</p></details>
+        <details id="floating-buttons" data-words="buttons cover hidden move"><summary>The EQ, Back and Home buttons cover the picture. Can I move them?</summary><p>Yes. Press and hold, then drag.</p><p>While a clip plays, they hide after 3 seconds. Tap the screen to bring them back.</p></details>
         <details id="screen-side" data-words="left right swap"><summary>Can I move JodDoo to the other side of the screen?</summary><p>Yes, on screens shared with the map. Do it while parked.</p><ol><li>On the car screen, open Android Auto’s Settings › Display. On your phone, look under Android Auto › Advanced.</li><li>Tap Driver seat location and choose Left or Right.</li><li>Reconnect to the car.</li></ol><p>This applies to every app on Android Auto. Menu names can differ. We haven’t tried it in a real car yet.</p></details>
         <details id="break-reminder"><summary>How does the driving break reminder work?</summary><p>It reminds you after each hour of driving with JodDoo on the car screen. The timer pauses while parked.</p><p>To try it, park and open JodDoo on the car screen. On your phone, go to Settings › App and car screen status › Test driving reminder (ทดสอบแจ้งเตือนพักขับรถ).</p></details>
       </div>

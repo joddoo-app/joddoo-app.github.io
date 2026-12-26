@@ -178,11 +178,6 @@ p.sub { color: var(--onv); margin: 0 0 40px; font-size: 18px; max-width: 46em; }
   .privacy { border-radius: 40px; }
 }
 
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; align-items: start; }
-.shots figure { margin: 0; background: var(--s2); border-radius: 40px; padding: 14px 14px 22px; display: flex; flex-direction: column; gap: 16px; }
-.shots img { display: block; width: 100%; height: auto; border-radius: 26px; background: #1b101a; }
-.shots figcaption { padding: 0 10px; font-size: 15.5px; color: var(--onv); }
-.shots figcaption b { display: block; margin-bottom: 4px; color: var(--on); font-size: 19px; font-weight: 800; }
 
 .more { margin: 24px 0 0; display: flex; justify-content: center; }
 .all { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; align-items: start; }
@@ -416,10 +411,6 @@ footer.wrap { padding-bottom: 24px; }
   .doc h2::before { width: 40px; height: 40px; }
   .doc .part + .part { margin-top: 48px; }
   .doc-body { margin-top: 32px; padding-bottom: 64px; }
-  .shots figure { border-radius: 28px; padding: 8px 8px 18px; gap: 12px; }
-  .shots img { border-radius: 20px; }
-  .shots figcaption { padding: 0 8px; font-size: 15px; }
-  .shots figcaption b { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 
@@ -488,10 +479,7 @@ p.sub { margin-bottom: 24px; font-size: 17px; }
 ol.steps li { padding: 16px 8px; background: transparent; gap: 14px; }
 ol.steps li + li { border-top: 1px solid var(--s4); border-radius: 0; }
 ol.steps .shape { flex: none; width: 44px; height: 44px; }
-.shots { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.shots figure { background: none; padding: 0; gap: 12px; }
 .zoom { display: block; position: relative; border: 0; background: transparent; width: 100%; padding: 0; cursor: zoom-in; }
-.shots .zoom img { aspect-ratio: 2 / 1; object-fit: contain; }
 .viewer { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100dvh; }
 .viewer::backdrop { background: rgb(0 0 0 / .9); }
 .viewer img { display: block; width: 96vw; height: 84dvh; object-fit: contain; cursor: zoom-out; }
@@ -504,7 +492,6 @@ body:has(.viewer[open]) { overflow: hidden; }
 main.wrap > section:is(#issues,#devices,#faq,#trust,#verify)[id]:not(.hero,.panel) { margin-top: 28px; }
 :is(#issues,#devices,#faq,#trust,#verify) h2.title { font-size: clamp(24px, 3vw, 32px); }
 @media (max-width: 680px) {
-  .shots { grid-template-columns: 1fr; }
   ol.steps li { padding-inline: 0; gap: 10px; }
   ol.steps .shape { width: 36px; height: 36px; }
   .viewer img { height: 78dvh; }
@@ -596,15 +583,6 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
 
 .home { --section-space: clamp(60px, 8vw, 112px); --heading: clamp(28px, 3.2vw, 40px); }
 .home h2.title { margin-bottom: 28px; }
-.home .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.home .shots figure { gap: 14px; }
-.home .shots img { border-radius: 22px; }
-.home .shots figcaption { padding: 0 4px; }
-.home .shots figcaption b { margin-bottom: 2px; font-size: 18px; }
-.care { margin: 32px 0 0; padding: 14px 24px; border-radius: 24px; background: var(--wc); color: var(--onwc); font-size: 16px; }
-#modes .shots .zoom img { aspect-ratio: 16 / 9; }
-#modes .shots img[src*="driver"] { background: #000; }
-#shots .small { margin: 14px 0 0; max-width: 62em; font-size: 14px; color: var(--onv); }
 .home summary::after { background-color: transparent; }
 .home .group > details { margin: 0; border-radius: 22px; }
 .home .group > details { background: var(--s1); }
@@ -636,6 +614,14 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
 #updates h3 { margin: 0 0 10px; font-size: 18px; }
 #updates b { color: var(--p); }
 #updates p { margin: 0; color: var(--onv); }
+.park { display: flex; align-items: center; gap: 32px; padding: 36px 40px; border-radius: 36px; background: var(--wc); color: var(--onwc); }
+.park > .shape { width: 84px; height: 84px; flex: none; background: var(--onwc); color: var(--wc); }
+.park > .shape .ico { width: 42px; height: 42px; }
+.park > div { flex: 1; min-width: 0; }
+.park h2 { margin: 0 0 14px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; }
+.park ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; }
+.park li { font-size: 16px; }
+.park li b { display: block; font-size: 18px; }
 .support { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding: 32px 36px; border-radius: 32px; background: var(--tc); color: var(--ontc); }
 .support > .shape { width: 64px; height: 64px; }
 .support > div { flex: 1 1 420px; }
@@ -666,9 +652,6 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
   .cards h3 { gap: 12px; margin-bottom: 10px; font-size: 19px; }
   .cards .shape { width: 40px; height: 40px; }
   .cards .ico { width: 20px; height: 20px; }
-  .home .shots { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .home .shots figure { gap: 10px; }
-  .care { margin-top: 20px; padding: 14px 18px; border-radius: 20px; font-size: 15px; }
   .home .install { gap: 24px; padding: 28px 12px 12px; }
   .home .install > div { padding-inline: 8px; }
   .home ol.steps { gap: 12px; }
@@ -679,6 +662,10 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
   .home ol.steps span:not(.shape) { grid-column: 1 / -1; font-size: 16px; }
   .steps .zoom, .steps li > img { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 420px; }
   #updates { padding: 18px; }
+  .park { flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 22px; border-radius: 28px; }
+  .park > .shape { width: 64px; height: 64px; }
+  .park > .shape .ico { width: 32px; height: 32px; }
+  .park ul { grid-template-columns: minmax(0, 1fr); }
   .support { padding: 24px 20px; }
   .support > .shape { display: none; }
   .support > div { flex-basis: 100%; }
@@ -701,9 +688,6 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
   .home .hero h1 { margin: 18px 0 14px; font-size: clamp(32px, 12.5cqi, 62px); }
   .home .hero h1:lang(en) { font-size: clamp(27px, 10cqi, 54px); }
   .home .hero .lead { margin-bottom: 26px; }
-  .home .shots { gap: 20px; }
-  .home .shots figure { gap: 10px; }
-  .home .care { margin-top: 20px; padding-block: 12px; }
   .home .install { padding: 32px 36px; }
   .home .install h2.title { margin-bottom: 6px; }
   .home .cards { gap: 12px; }
