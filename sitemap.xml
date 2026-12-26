@@ -36,13 +36,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://joddoo-app.github.io/support.html"/>
   </url>
   <url>
-    <loc>https://joddoo-app.github.io/updates.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="th" href="https://joddoo-app.github.io/updates.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://joddoo-app.github.io/en/updates.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://joddoo-app.github.io/updates.html"/>
-  </url>
-  <url>
     <loc>https://joddoo-app.github.io/en/</loc>
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="th" href="https://joddoo-app.github.io/"/>
@@ -76,12 +69,5 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://joddoo-app.github.io/support.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://joddoo-app.github.io/en/support.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://joddoo-app.github.io/support.html"/>
-  </url>
-  <url>
-    <loc>https://joddoo-app.github.io/en/updates.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="th" href="https://joddoo-app.github.io/updates.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://joddoo-app.github.io/en/updates.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://joddoo-app.github.io/updates.html"/>
   </url>
 </urlset>

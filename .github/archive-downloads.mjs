@@ -30,15 +30,10 @@ if (!api(source + '?per_page=100').some(release => !release.draft && !release.pr
   process.exit(0);
 }
 const latest = api(source + '/latest');
-const notes = [];
 for (let page = 1; ; page++) {
   const releases = api(source + '?per_page=100&page=' + page);
   for (const release of releases) {
     if (release.draft) continue;
-    if (!release.prerelease && /^v\d+\.\d+\.\d+$/.test(release.tag_name) && notes.length < 4) {
-      notes.push({tag_name: release.tag_name, body: (release.body || '').split(/\r?\n/)
-        .filter(line => !/https?:|[a-f0-9]{64}|@/i.test(line)).join('\n').slice(0, 2400)});
-    }
     for (const asset of release.assets) {
       if (!/\.apk$/i.test(asset.name) || asset.created_at < '2026-12-21T20:05:41Z') continue;
       if (!Number.isSafeInteger(asset.id) || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) throw Error('Invalid asset');
@@ -59,7 +54,7 @@ const valid = /^v\d+\.\d+\.\d+$/.test(latest.tag_name) && asset?.browser_downloa
   asset.state === 'uploaded' && asset.size > 0 && counts[asset.id] != null && Date.parse(latest.published_at) > 0;
 if (valid) {
   const downloads = Object.values(counts).reduce((sum, n) => sum + n, 0);
-  const snapshot = {version, size: asset.size, published: latest.published_at, downloads, notes};
+  const snapshot = {version, size: asset.size, published: latest.published_at, downloads};
   console.log(version, downloads);
   if (JSON.stringify(snapshot) !== JSON.stringify(previous)) update('latest.json', snapshot);
 }

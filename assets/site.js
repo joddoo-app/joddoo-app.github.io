@@ -11,63 +11,18 @@
   const RELEASES = 'https://github.com/joddoo-app/releases/releases/download/';
   const POLICY = 'policy_ok_22';
   const dl = document.getElementById('dl');
-  const count = document.getElementById('count');
 
   if (dl) {
     const paused = 'paused' in dl.dataset;
     const status = document.getElementById('download-status');
-    const history = document.getElementById('new-release');
-    const releases = new Map();
-    const published = [...document.querySelectorAll('[data-release]')].map(n => n.dataset.release);
-    function addRelease(rel) {
-      const tag = String(rel.tag_name).replace(/^v/, '');
-      if (!history || !/^\d+\.\d+\.\d+$/.test(tag) || rel.draft || rel.prerelease ||
-          published.includes(tag) || releases.has(tag) || tag.localeCompare(published[0], 'en', {numeric:true}) < 0) return;
-      releases.set(tag, rel);
-      history.replaceChildren();
-      const versions = [...releases.keys()].sort((a,b) => b.localeCompare(a, 'en', {numeric:true}));
-      for (const version of versions.slice(0, 1)) {
-        const raw = String(releases.get(version).body || '').replace(/\r/g, '');
-        const sections = raw.split(/^#{0,4}\s*(?:English|EN)\s*$/im);
-        const text = (en && sections[1] ? sections[1] : sections[0]).split('\n')
-          .filter(line => !/https?:|[a-f0-9]{64}|@/i.test(line)).map(line => line.replace(/^[#*\s-]+/, '').trim()).filter(Boolean).slice(0,4).join(' ');
-        const row = document.createElement('p');
-        const title = document.createElement('b');
-        title.textContent = version;
-        row.append(title, ' ');
-        if (text) {
-          const body = document.createElement('span');
-          body.lang = /[ก-๙]/.test(text) ? 'th' : 'en';
-          if (en && body.lang === 'th') row.append('Release notes in Thai · ');
-          body.textContent = text.length > 360 ? text.slice(0,357) + '…' : text;
-          row.append(body);
-        }
-        const link = document.createElement('a');
-        link.href = 'https://github.com/joddoo-app/releases/releases/tag/v' + version;
-        link.textContent = en ? 'Full notes' : 'อ่านเพิ่มเติม';
-        row.append(' ', link);
-        history.append(row);
-      }
-      history.hidden = false;
-      history.nextElementSibling.hidden = true;
-    }
     const dataUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/latest.json';
     const storageKey = 'jd-release-v2';
-    const archiveUrl = 'https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/downloads.json';
-    const liveUrl = 'https://api.github.com/repos/joddoo-app/releases/releases?per_page=100';
-    const liveKey = 'jd-live-v2';
     let active = null;
-    let live = 0;
-    function showCount() {
-      const n = Math.max(active ? active.downloads : 0, live).toLocaleString(en ? 'en-GB' : 'th-TH');
-      count.textContent = en ? n + ' APK downloads' : 'ดาวน์โหลดแล้ว ' + n + ' ครั้ง';
-    }
     function applySnapshot(data) {
       if (!data || typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
-          !Number.isSafeInteger(data.downloads) || data.downloads <= 0 ||
           !Number.isSafeInteger(data.size) || data.size <= 0 || !Number.isFinite(Date.parse(data.published))) return false;
       if (active && Date.parse(data.published) < Date.parse(active.published)) return false;
-      active = {...data, downloads:Math.max(data.downloads, active ? active.downloads : 0)};
+      active = data;
       const tag = data.version;
       const mb = (data.size / 1048576).toFixed(1);
       const date = new Date(data.published).toLocaleDateString(en ? 'en-GB' : 'th-TH', {
@@ -76,56 +31,13 @@
       if (!paused) dl.href = RELEASES + 'v' + tag + '/JodDoo-' + tag + '.apk';
       document.getElementById('ver').textContent = (en ? 'Version ' : 'เวอร์ชัน ') + tag + ' · ' + mb + ' MB · ' + (en ? 'Android 9 or later' : 'Android 9 ขึ้นไป');
       document.getElementById('release-info').textContent = en ? 'Version ' + tag + ' · Updated ' + date : 'เวอร์ชัน ' + tag + ' · อัปเดต ' + date;
-      showCount();
-      if (Array.isArray(data.notes)) {
-        for (const rel of data.notes.slice(0,4)) {
-          if (rel && typeof rel.tag_name === 'string' && typeof rel.body === 'string') addRelease(rel);
-        }
-      }
       return true;
     }
-    applySnapshot({version:dl.dataset.version, size:Number(dl.dataset.size), published:dl.dataset.published, downloads:Number(count.dataset.total)});
+    applySnapshot({version:dl.dataset.version, size:Number(dl.dataset.size), published:dl.dataset.published});
     try { applySnapshot(JSON.parse(localStorage.getItem(storageKey))); } catch {}
-    async function refreshLive() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(liveKey));
-        if (Number.isSafeInteger(saved?.total) && saved.total > live) { live = saved.total; showCount(); }
-        const age = Date.now() - saved?.at;
-        if (age >= 0 && age < 300000) return;
-      } catch {}
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
-      let at = Date.now() - 240000;
-      try {
-        const [archive, releases] = await Promise.all([archiveUrl, liveUrl].map(async url => {
-          const response = await fetch(url, {cache:'no-cache', credentials:'omit', signal:controller.signal});
-          if (!response.ok) throw new Error();
-          return response.json();
-        }));
-        const counts = new Map(Object.entries(archive));
-        for (const release of releases) {
-          for (const asset of release.assets) {
-            if (!/\.apk$/i.test(asset.name) || asset.created_at < '2026-12-21T20:05:41Z') continue;
-            const id = String(asset.id);
-            counts.set(id, Math.max(counts.get(id) || 0, asset.download_count));
-          }
-        }
-        let total = 0;
-        for (const n of counts.values()) {
-          if (!Number.isSafeInteger(n) || n < 0) throw new Error();
-          total += n;
-        }
-        if (total > live) { live = total; showCount(); }
-        at = Date.now();
-      } catch {} finally {
-        clearTimeout(timer);
-        try { localStorage.setItem(liveKey, JSON.stringify({total:live, at})); } catch {}
-      }
-    }
     let checked = 0;
     async function refresh() {
       checked = Date.now();
-      refreshLive();
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
       try {
@@ -495,7 +407,7 @@
       [/[’‘]/g, "'"], [/wi[-‑]fi|ไวไฟ/g, 'wifi'], [/อั[พป]เด[ทต]/g, 'อัปเดต'], [/รีสตาร์[ทต]/g, 'รีสตาร์ต'],
       [/แคม(?:ป์|ป)?ปิ้ง/g, 'แคมป์ปิ้ง'], [/บนจอ/g, 'จอ'], [/หน้าจอรถ/g, 'จอรถ'], [/โทรศัพท์/g, 'มือถือ'],
       [/ถอนการติดตั้ง/g, 'ถอนแอป'], [/แป้นพิมพ์/g, 'คีย์บอร์ด'], [/แอนดรอย(?:ด์)?/g, 'android'],
-      [/เน็ต(?:ฟลิก|ฟิก)(?:ซ์|ส์)?/g, 'netflix'], [/ยูทู[บป]/g, 'youtube'], [/ไอโฟน/g, 'iphone'], [/ซัมซุง/g, 'samsung'],
+      [/ยูทู[บป]/g, 'youtube'], [/ไอโฟน/g, 'iphone'], [/ซัมซุง/g, 'samsung'],
       [/เสี่?ยวหมี่|เซียวมี่/g, 'xiaomi'], [/อ[อ๊็]+[ปบ]โป้?/g, 'oppo'], [/วีโว่?/g, 'vivo'], [/เรียลมี/g, 'realme'],
       [/หัวเ[วห]่ย/g, 'huawei'], [/ออเนอร์/g, 'honor'], [/อินฟินิกซ์/g, 'infinix']
     ];
