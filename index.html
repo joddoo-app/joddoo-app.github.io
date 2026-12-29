@@ -7,8 +7,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/ https://firestore.googleapis.com; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JodDoo (จอดดู) · จอดแล้วดู บนจอรถ Android Auto</title>
-  <meta name="description" content="JodDoo แอปเบราว์เซอร์สำหรับ Android Auto เปิดเว็บและดูวิดีโอขณะจอด ฟังเสียงต่อระหว่างทาง พร้อมวิธีติดตั้งและคำแนะนำสำหรับมือถือแต่ละรุ่น">
+  <title>JodDoo (จอดดู) · เบราว์เซอร์บนจอรถขณะจอด</title>
+  <meta name="description" content="JodDoo เป็นเบราว์เซอร์สำหรับเปิดเว็บไซต์บนจอรถผ่าน Android Auto ขณะจอด ดูวิธีติดตั้ง รุ่นมือถือที่ทดสอบ และวิธีแก้ปัญหาเบื้องต้น">
   <link rel="canonical" href="https://joddoo-app.github.io/">
   <link rel="alternate" hreflang="th" href="https://joddoo-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://joddoo-app.github.io/en/">
@@ -17,8 +17,8 @@
   <meta property="og:site_name" content="JodDoo">
   <meta property="og:locale" content="th_TH">
   <meta property="og:url" content="https://joddoo-app.github.io/">
-  <meta property="og:title" content="JodDoo (จอดดู) · จอดแล้วดู บนจอรถ Android Auto">
-  <meta property="og:description" content="JodDoo แอปเบราว์เซอร์สำหรับ Android Auto เปิดเว็บและดูวิดีโอขณะจอด ฟังเสียงต่อระหว่างทาง พร้อมวิธีติดตั้งและคำแนะนำสำหรับมือถือแต่ละรุ่น">
+  <meta property="og:title" content="JodDoo (จอดดู) · เบราว์เซอร์บนจอรถขณะจอด">
+  <meta property="og:description" content="JodDoo เป็นเบราว์เซอร์สำหรับเปิดเว็บไซต์บนจอรถผ่าน Android Auto ขณะจอด ดูวิธีติดตั้ง รุ่นมือถือที่ทดสอบ และวิธีแก้ปัญหาเบื้องต้น">
   <meta property="og:image" content="https://joddoo-app.github.io/assets/og.png?v=peach2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,19 +26,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=jo">
   <link rel="apple-touch-icon" href="assets/logo-192.png?v=jo">
-  <link rel="stylesheet" href="assets/style.css?v=layout23">
-  <script src="assets/site.js?v=41" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=layout25">
+  <script src="assets/site.js?v=42" defer></script>
 </head>
 <body class="home">
 <a class="skip-main" href="#main-content">ข้ามไปยังเนื้อหา</a>
-
 <header class="top">
   <div class="wrap">
-    <a class="brand" aria-label="หน้าแรก JodDoo" href="#"><img src="assets/logo-192.png?v=jo" alt=""><span>JodDoo</span></a>
+    <a class="brand" aria-label="หน้าแรก JodDoo" href="#" aria-current="page"><img src="assets/logo-192.png?v=jo" alt=""><span>JodDoo</span></a>
     <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">เมนู</button>
-    <nav class="links" id="main-menu" aria-label="เมนูหลัก"><a href="#features">ฟีเจอร์</a><a href="#install">วิธีติดตั้ง</a><a href="help.html">ศูนย์ช่วยเหลือ</a><a href="support.html">สนับสนุน</a></nav>
+    <nav class="links" id="main-menu" aria-label="เมนูหลัก">
+      <a href="#features">ฟีเจอร์</a>
+      <a href="#install">วิธีติดตั้ง</a>
+      <a href="help.html">ศูนย์ช่วยเหลือ</a>
+      <a href="report.html">แจ้งปัญหา</a>
+      <a href="support.html">สนับสนุน</a>
+      <a href="policy.html">ข้อตกลง</a>
+    </nav>
     <a class="lang" href="en/index.html" hreflang="en" lang="en">EN</a>
-    <a class="btn tonal sm" href="#download" aria-label="กำลังพัฒนา พักการดาวน์โหลดชั่วคราว"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>กำลังพัฒนา</a>
+    <a class="btn tonal sm" href="#download" aria-label="พักการดาวน์โหลดชั่วคราว"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>พักดาวน์โหลด</a>
   </div>
 </header>
 
@@ -48,25 +54,28 @@
     <div class="hero-grid">
       <div>
         <div class="chips">
-          <span class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>แอปเบราว์เซอร์สำหรับ Android Auto</span>
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg>เบราว์เซอร์สำหรับ Android Auto</span>
         </div>
-        <h1>จอดดูคลิปโปรด<br><span>ออกรถก็ฟังต่อ</span></h1>
-        <p class="lead">เปิดเว็บ ดูวิดีโอและไลฟ์บนจอรถขณะจอด ฟังเสียงต่อได้ระหว่างทาง</p>
-        <div class="pause" id="paused"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></i><p><b>กำลังปรับปรุง JodDoo</b><span>พักการดาวน์โหลด⁠ไว้⁠ก่อน ยัง⁠ไม่มี⁠กำหนด⁠เปิด</span></p></div>
-        <div class="cta">
+        <h1>เปิดเว็บบนจอรถ<br><span>เฉพาะตอนจอด</span></h1>
+        <p class="lead">ใช้ JodDoo ดูวิดีโอและไลฟ์จากเว็บที่คุณเลือก ขณะขับรถให้ฟังเฉพาะเสียง</p>
+        <div class="pause">
           <a class="btn filled lg" id="dl" data-paused role="link" aria-disabled="true" aria-describedby="paused" data-version="0.3.82" data-size="2182001" data-published="2026-12-25T06:00:35Z"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>พักดาวน์โหลดชั่วคราว</a>
-          <a class="btn surface lg" href="#install">วิธีติดตั้ง</a>
+          <p id="paused">กำลังปรับปรุง JodDoo ยังไม่มีกำหนดเปิดดาวน์โหลด</p>
+        </div>
+        <div class="cta">
+          <a class="btn filled" href="#install">วิธีติดตั้ง</a>
+          <a class="btn surface" href="help.html#tested-phones">รุ่นมือถือที่ทดสอบ</a>
         </div>
         <div id="download-status" role="status" hidden></div>
-        <p id="compatibility"><span aria-hidden="true">ⓘ</span> อาจยังไม่รองรับมือถือทุกรุ่น</p>
+        <p id="compatibility">การใช้งานขึ้นอยู่กับรุ่นมือถือ รถ และเว็บไซต์</p>
         <p class="ver" id="ver">เวอร์ชัน 0.3.82 · 2.1 MB · Android 9 ขึ้นไป</p>
       </div>
       <figure class="demo">
         <picture class="screen">
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/shots/hero-bar-still.webp?v=2">
-          <img src="assets/shots/hero-bar.webp?v=2" width="1080" height="608" decoding="async" alt="จอรถจริงของ JodDoo ขณะเปิดภาพวิวทะเลสาบแบบเต็มจอ แตะจอหนึ่งครั้ง แล้วแถบปุ่ม Home ย้อนกลับ EQ และจุดสามจุดเลื่อนขึ้นมาที่ด้านล่าง">
+          <img src="assets/shots/hero-bar.webp?v=2" width="1080" height="608" decoding="async" alt="ตัวอย่าง JodDoo เมื่อแตะภาพทะเลสาบแบบเต็มจอ แถบปุ่ม Home ย้อนกลับ EQ และเมนูจะปรากฏด้านล่าง">
         </picture>
-        <figcaption><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>ดูเต็มจอ แตะหนึ่งครั้ง แถบปุ่มจะกลับมา</figcaption>
+        <figcaption><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>ตัวอย่างรุ่น 0.3.83 · แตะจอเพื่อดูแถบปุ่ม</figcaption>
       </figure>
     </div>
   </section>
@@ -75,8 +84,8 @@
     <div class="park">
       <span class="shape burst c-wc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6v18h4v-6h3c3.31 0 6-2.69 6-6s-2.69-6-6-6zm.2 8H10V7h3.2c1.1 0 2 .9 2 2s-.9 2-2 2z"/></svg></span>
       <div>
-        <h2>จอดรถก่อนดูทุก⁠ครั้ง</h2>
-        <ul><li><b>จอดให้สนิทในที่ปลอดภัย</b>ก่อนดูหรือแตะหน้าจอ</li><li><b>ห้ามดูขณะขับ</b>ผู้ขับขี่ฟังเสียงได้อย่างเดียว</li><li><b>ทำตามกฎหมายจราจร</b>ทุกครั้งที่ใช้รถ</li></ul>
+        <h2>จอดรถก่อนดูทุกครั้ง</h2>
+        <ul><li><b>จอดให้สนิทในที่ปลอดภัย</b>ก่อนดูหรือแตะหน้าจอ</li><li><b>ห้ามดูหน้าจอขณะขับรถ</b>ผู้ขับขี่ฟังได้เฉพาะเสียง</li><li><b>ปฏิบัติตามกฎหมายจราจร</b>ทุกครั้งที่ใช้รถ</li></ul>
       </div>
     </div>
   </section>
@@ -84,49 +93,42 @@
   <section id="features">
     <h2 class="title">ทำอะไรได้บ้าง</h2>
     <div class="cards">
+      <article id="browser">
+        <h3><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg></span>JodDoo เป็นเบราว์เซอร์</h3>
+        <ul><li>เปิดเว็บไซต์ที่คุณเลือก เนื้อหามาจากแต่ละเว็บ</li><li>JodDoo ไม่ได้จัดหาเนื้อหาหรือเป็นพันธมิตรกับเว็บไซต์เหล่านั้น</li></ul>
+      </article>
+      <article id="feature-shortcuts">
+        <h3><span class="shape flower c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></span>ทางลัดเว็บไซต์</h3>
+        <ul><li>ทางลัดคือลิงก์ (URL) ที่ใช้เปิดเว็บได้สะดวก</li><li>เพิ่มลิงก์ของคุณเองบนมือถือ</li></ul>
+      </article>
       <article id="feature-web">
-        <h3><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3z"/></svg></span>จอดดูและฟังบนจอรถ</h3>
-        <ul><li>จอดแล้วดูเว็บ วิดีโอ และไลฟ์</li><li>พิมพ์หรือพูดเพื่อค้นหา</li></ul>
+        <h3><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3z"/></svg></span>ค้นหาและดูขณะจอด</h3>
+        <ul><li>พิมพ์หรือพูดเพื่อค้นหา</li><li>การเล่นวิดีโอและไลฟ์ขึ้นอยู่กับแต่ละเว็บ</li></ul>
       </article>
       <article id="feature-playback">
-        <h3><span class="shape sunny c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>ควบคุมจากพวงมาลัย</h3>
-        <ul><li>เล่น พัก หรือข้าม 10 วินาที</li><li>กดสองครั้งเปลี่ยนคลิป ถ้าเว็บรองรับ</li></ul>
+        <h3><span class="shape sunny c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>ปุ่มบนพวงมาลัย</h3>
+        <ul><li>เล่น พัก หรือข้าม 10 วินาที</li><li>กดสองครั้งเพื่อเปลี่ยนคลิปเมื่อรถและเว็บรองรับ</li></ul>
+      </article>
+      <article id="feature-driving">
+        <h3><span class="shape burst c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>เมื่อรถเคลื่อนที่</h3>
+        <ul><li>เมื่อระบบตรวจพบว่ารถวิ่ง แอปจะซ่อนวิดีโอสำหรับผู้ขับขี่</li><li>เตือนให้พักทุกชั่วโมงที่ขับขณะใช้แอปบนจอรถ</li></ul>
       </article>
       <article id="feature-eq">
         <h3><span class="shape clover c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/></svg></span>ปรับเสียง (EQ)</h3>
-        <ul><li>เสียงสำเร็จรูป 8 แบบ หรือปรับเอง</li><li>เพิ่มความดังให้เว็บที่เสียงเบา</li></ul>
-      </article>
-      <article id="feature-shortcuts">
-        <h3><span class="shape flower c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></span>ทางลัด</h3>
-        <ul><li>ลิงก์ (URL) ของเว็บ แตะครั้งเดียวก็เปิด</li><li>เพิ่มเว็บของคุณเองได้บนมือถือ</li></ul>
-      </article>
-      <article id="feature-driving">
-        <h3><span class="shape burst c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>ปลอดภัยขณะขับ</h3>
-        <ul><li>ซ่อนภาพผู้ขับขี่เมื่อรถวิ่ง</li><li>เตือนให้พักทุก 1 ชั่วโมงที่ขับ</li></ul>
+        <ul><li>เลือกเสียงสำเร็จรูปหรือปรับเอง</li><li><a href="help.html#eq-pages">ตัวอย่างรุ่น 0.3.83</a> มี 18 แบบ ปรับได้ถึง 31 แถบ พร้อม 11 เอฟเฟกต์และตัวเพิ่มความดัง</li></ul>
       </article>
     </div>
-    <a class="more" href="help.html#faq">วิธีใช้ทั้งหมด →</a>
-  </section>
-
-  <section id="browser">
-    <div class="park about">
-      <span class="shape cookie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg></span>
-      <div>
-        <h2>JodDoo เป็นแอป<wbr>เบราว์เซอร์</h2>
-        <ul><li><b>เปิดเว็บที่คุณเลือก</b>เหมือนเบราว์เซอร์ทั่วไป แต่ใช้บนจอรถ</li><li><b>ทางลัดเป็นแค่ลิงก์ (URL)</b>ใส่ไว้ให้เปิดเว็บได้สะดวก</li><li><b>เนื้อหาเป็นของเว็บนั้น</b>JodDoo ไม่ได้จัดหา และไม่เกี่ยวข้องกับเว็บที่เปิด</li></ul>
-      </div>
-    </div>
+    <a class="more" href="help.html#faq">ดูคู่มือการใช้งาน →</a>
   </section>
 
   <section id="install" class="panel install">
     <div>
       <h2 class="title">วิธีติดตั้ง</h2>
-      <p class="sub">ตอนนี้พักการดาวน์โหลดอยู่ ขั้นตอนนี้ไว้ใช้เมื่อเปิดอีก⁠ครั้ง</p>
-      <a class="btn outlined" href="#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>พักดาวน์โหลดชั่วคราว</a>
+      <p class="sub">ใช้ขั้นตอนนี้เมื่อเปิดดาวน์โหลดอีกครั้ง ก่อนติดตั้งโปรด <a href="help.html#safe">ตรวจสอบไฟล์และสิทธิ์ที่แอปขอ</a></p>
       <p id="release-info">เวอร์ชัน 0.3.82 · อัปเดต 25 ธันวาคม 2569</p>
     </div>
     <ol class="group steps">
-      <li><span class="shape cookie" aria-hidden="true">1</span><div><b>ติดตั้ง APK <wbr>บน⁠มือ⁠ถือ</b><span>เปิดไฟล์แล้วแตะ “ติด⁠ตั้ง” ถ้า Android ถาม ให้อนุญาต <a href="help.html#safe">ปลอดภัย⁠ไหม?</a></span></div><img src="assets/shots/step-install.webp" width="720" height="370" loading="lazy" decoding="async" alt="ตัวติดตั้งของ Android ถามว่าต้องการติดตั้ง JodDoo ไหม มีปุ่มติดตั้ง"></li>
+      <li><span class="shape cookie" aria-hidden="true">1</span><div><b>ติดตั้ง APK <wbr>บน⁠มือ⁠ถือ</b><span>เปิดไฟล์แล้วแตะ “ติดตั้ง” หากระบบเตือนว่าไฟล์อันตราย ให้หยุดติดตั้ง</span></div><img src="assets/shots/step-install.webp" width="720" height="370" loading="lazy" decoding="async" alt="ตัวติดตั้งของ Android ถามว่าต้องการติดตั้ง JodDoo ไหม มีปุ่มติดตั้ง"></li>
       <li><span class="shape cookie" aria-hidden="true">2</span><div><b>เปิด JodDoo</b><span>ยอมรับข้อตกลง แล้วเลือกตำแหน่ง “แน่นอน” เพื่อ<wbr>เช็⁠ก⁠ว่ารถจอดอยู่</span></div><img src="assets/shots/step-location.webp" width="720" height="388" loading="lazy" decoding="async" alt="Android ให้เลือกตำแหน่งแบบแน่นอนหรือโดยประมาณ เลือกแน่นอนไว้"></li>
       <li><span class="shape cookie" aria-hidden="true">3</span><div><b>ติดตั้งซ้ำเมื่อแอปขอ</b><span>แตะ “ติดตั้งให้ขึ้นจอรถ” แล้วแตะ “อัปเดต”</span></div><img src="assets/shots/step-reinstall.webp" width="720" height="248" loading="lazy" decoding="async" alt="ปุ่มติดตั้งให้ขึ้นจอรถใน JodDoo"></li>
       <li><span class="shape cookie" aria-hidden="true">4</span><div><b>เปิดบน⁠จอ⁠รถ<wbr>ขณะ⁠จอด</b><span>ต่อ Android Auto แล้วเลือก JodDoo ถ้าเพิ่งติดตั้งซ้ำ ให้ต่อใหม่</span></div><img src="assets/shots/step-car.webp" width="900" height="277" loading="lazy" decoding="async" alt="หน้า Home ของ JodDoo บนจอรถ มีทางลัด JodDoo และทางลัดตัวอย่าง"></li>
@@ -134,7 +136,7 @@
     </ol>
     <aside id="updates">
       <h3>มีอะไรใหม่</h3>
-      <p><b data-release="0.3.82">0.3.82</b> แก้จอที่ขึ้นว่ารถกำลังวิ่งทั้งที่จอดอยู่ และปรับรายการทางลัด บน Android 9 และ 10 ให้โหลดรุ่นนี้จากเว็บหนึ่งครั้ง</p>
+      <p><b data-release="0.3.82">0.3.82</b> ปรับการตรวจจับรถจอดและรายการทางลัด หากใช้แอปรุ่นเก่าบน Android 9 หรือ 10 ให้อัปเดตผ่านเว็บหนึ่งครั้งเมื่อกลับมาเปิดดาวน์โหลด</p>
     </aside>
   </section>
 
@@ -152,10 +154,10 @@
       <span class="shape burst c-t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h18v-2H2v2zM20 8h-2V5h2v3zm0-5H4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg></span>
       <div>
         <h2>สนับสนุนผู้พัฒนา</h2>
-        <p>ทุกคนได้ทุกฟีเจอร์เท่ากัน ถ้าชอบ เลี้ยงผู้⁠พัฒนาได้ เริ่มต้น 49 บาท หรือช่วยแชร์ให้เพื่อน</p>
+        <p>ถ้าชอบ JodDoo ลองแนะนำให้เพื่อน หรือให้ทิปตามสมัครใจ เริ่มต้น 49 บาท การให้ทิปไม่มีผลต่อฟีเจอร์ที่ใช้ได้</p>
         <p class="know">ถ้า Android Auto เปลี่ยนไป แอปอาจขึ้นจอรถไม่ได้ชั่วคราวหรือถาวร</p>
       </div>
-      <a class="btn filled lg" href="support.html">สนับสนุนผู้พัฒนา<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+      <a class="btn filled lg" href="support.html">ดูวิธีสนับสนุน<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
     </div>
   </section>
 
@@ -178,18 +180,31 @@
 
 <footer class="wrap">
   <div class="foot">
-    <a class="brand" href="index.html"><img src="assets/logo-192.png?v=jo" alt="">JodDoo™</a>
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="หน้าแรก JodDoo"><img src="assets/logo-192.png?v=jo" width="36" height="36" alt="">JodDoo™</a>
+      <a href="mailto:support.joddoo@gmail.com">support.joddoo@gmail.com</a>
+    </div>
     <nav aria-label="ลิงก์ท้ายหน้า">
-      <a href="help.html">ศูนย์ช่วยเหลือ</a>
-      <a href="report.html">แจ้งปัญหา</a>
-      <a href="policy.html">ข้อตกลงและความเป็นส่วนตัว</a>
+      <div>
+        <strong>เกี่ยวกับแอป</strong>
+        <a href="index.html#features">ฟีเจอร์</a>
+        <a href="index.html#install">วิธีติดตั้ง</a>
+        <a href="policy.html"><span>ข้อตกลงและ</span><span>ความเป็นส่วนตัว</span></a>
+      </div>
+      <div>
+        <strong>ติดต่อและช่วยเหลือ</strong>
+        <a href="help.html">ศูนย์ช่วยเหลือ</a>
+        <a href="report.html">แจ้งปัญหา</a>
+        <a href="support.html">สนับสนุนผู้พัฒนา</a>
+      </div>
     </nav>
     <div class="legal">
-      <div><strong>ข้อจำกัดความรับผิดชอบ</strong><a href="policy.html">อ่านฉบับเต็ม</a></div>
-      <p>JodDoo ไม่เกี่ยวข้องกับ Google, Android&nbsp;Auto, เว็บไซต์ที่⁠เปิดในแอป หรือผู้⁠ผลิต⁠รถ เครื่องหมายการค้าเป็นของเจ้าของแต่⁠ละ⁠ราย</p>
-      <p>แอปให้ใช้ตามสภาพที่เป็นอยู่ ไม่มีการรับ⁠ประกัน ผู้⁠ใช้รับความ⁠เสี่ยงเองและต้องทำตามกฎหมายจราจร ผู้⁠พัฒนาไม่⁠รับ⁠ผิด⁠ชอบความเสียหายจาก⁠การ⁠ใช้งาน เท่าที่กฎหมายอนุญาต</p>
+      <div><strong>ข้อจำกัดความรับผิดชอบ</strong><a href="policy.html">อ่านฉบับเต็ม <span aria-hidden="true">→</span></a></div>
+      <p><b>การใช้งาน</b> แอปให้ใช้ตามสภาพโดยไม่มีการรับประกัน ผู้ใช้ต้องปฏิบัติตามกฎหมายจราจรและรับความเสี่ยงเอง ผู้พัฒนาไม่รับผิดชอบต่อความเสียหายจากการใช้งานเท่าที่กฎหมายอนุญาต</p>
+      <p><b>อุปกรณ์และการเชื่อมต่อ</b> ประสิทธิภาพขึ้นอยู่กับอุปกรณ์ อาการหน่วง ช้า หรือค้างอาจเกี่ยวข้องกับรุ่นมือถือ ความร้อนของเครื่อง อินเทอร์เน็ต หรือสาย&nbsp;USB <a href="help.html#slow">ดูวิธีแก้เบื้องต้น</a></p>
+      <p><b>ชื่อและเครื่องหมายการค้า</b> JodDoo ไม่เกี่ยวข้องกับ Google, Android&nbsp;Auto ผู้ผลิตรถ หรือเว็บไซต์ที่เปิดในแอป เครื่องหมายการค้าเป็นของเจ้าของแต่ละราย</p>
     </div>
-    <p class="own"><span>© 2026 JodDoo (จอดดู) · <a href="help.html#resale">ห้ามนำ⁠ไฟล์ APK ไปขาย⁠ต่อ</a></span><span>ฟอนต์ใช้ตาม <a href="assets/fonts/OFL.txt">OFL 1.1</a></span></p>
+    <p class="own"><span>© 2026 JodDoo (จอดดู)</span><a href="help.html#resale">ห้ามนำไฟล์ APK ไปขายต่อ</a><span>สัญญาอนุญาตฟอนต์ <a href="assets/fonts/OFL.txt">OFL 1.1</a></span></p>
   </div>
 </footer>
 

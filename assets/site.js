@@ -204,7 +204,7 @@
       fill: 'Please fill in: ',
       names: { topic: 'topic', details: 'a description of the problem', phone: 'phone', car: 'car or head unit', version: 'JodDoo version', contact: 'how to reach you' },
       sending: 'Sending…',
-      sent: 'Sent. Thank you! Please keep an eye out for updates. We will work on the problem you found for the next version.',
+      sent: 'Thank you for your report. We’ll review it. You can check this website for updates.',
       failed: 'Couldn\'t send. Check your connection and try again, or email ',
       slow: 'No answer from the server. Try again, or email ',
       busy: 'Many reports are coming in right now. Wait a minute and try again, or email ',
@@ -215,7 +215,7 @@
       fill: 'กรอกให้ครบก่อนส่ง: ',
       names: { topic: 'เรื่องที่พบ', details: 'รายละเอียดอาการที่พบ', phone: 'รุ่นมือถือ', car: 'รุ่นรถหรือจอรถ', version: 'เวอร์ชัน JodDoo', contact: 'ช่องทางติดต่อกลับ' },
       sending: 'กำลังส่ง…',
-      sent: 'ส่งเรื่องแล้ว ขอบคุณครับ ติดตามอัปเดตเรื่อย ๆ นะครับ ปัญหาที่ท่านเจอเราจะปรับปรุงในเวอร์ชันถัดไป',
+      sent: 'ส่งเรื่องแล้ว ขอบคุณครับ ผู้พัฒนาจะตรวจสอบข้อมูลที่แจ้ง ติดตามข่าวการอัปเดตได้ที่เว็บไซต์นี้',
       failed: 'ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง หรือส่งอีเมลถึง ',
       slow: 'ระบบยังไม่ตอบ ลองกดส่งอีกครั้ง หรือส่งอีเมลถึง ',
       busy: 'ตอนนี้มีเรื่องเข้ามาหลายเรื่อง รอ 1 นาทีแล้วกดส่งอีกครั้ง หรือส่งอีเมลถึง ',
@@ -389,6 +389,20 @@
     });
   }
   const en = document.documentElement.lang.startsWith('en');
+  const toc = document.querySelector('.doc-body .toc');
+  if (toc) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'toc-toggle';
+    button.textContent = toc.getAttribute('aria-label');
+    toc.id = 'policy-contents';
+    button.setAttribute('aria-controls', toc.id);
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    });
+    toc.before(button);
+  }
   const search = document.getElementById('question');
   if (!search && document.getElementById('popular')) {
     function redirectHelp() {
@@ -550,7 +564,11 @@
   }
 
   const sections = [...document.querySelectorAll('main > section[id]')];
-  const nav = [...document.querySelectorAll('#main-menu a[href^="#"]')];
+  const nav = [...document.querySelectorAll('.home #main-menu a')];
+  const sectionLinks = {
+    park: '#features', features: '#features', install: '#install',
+    popular: 'help.html', support: 'support.html', contact: 'report.html'
+  };
   function updatePosition() {
     if (!nav.length) return;
     let id = 'download';
@@ -558,15 +576,8 @@
     for (const section of sections) {
       if (!section.hidden && section.getBoundingClientRect().top <= line) id = section.id;
     }
-    const key = ['features', 'park'].includes(id) ? 'features' : ['download', 'install', 'support'].includes(id) ? id : 'help';
-    const support = document.querySelector('#main-menu a[href="support.html"]');
-    const help = document.querySelector('#main-menu a[href="help.html"]');
-    if (id === 'popular') help.setAttribute('aria-current', 'location');
-    else help.removeAttribute('aria-current');
-    if (id === 'support') support.setAttribute('aria-current', 'location');
-    else support.removeAttribute('aria-current');
     nav.forEach(link => {
-      if (link.hash === '#' + key) link.setAttribute('aria-current', 'location');
+      if (link.getAttribute('href') === sectionLinks[id]) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }

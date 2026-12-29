@@ -7,8 +7,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com/joddoo-app/joddoo-app.github.io/download-history/ https://firestore.googleapis.com; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JodDoo · Park and watch on your Android Auto screen</title>
-  <meta name="description" content="JodDoo is a web browser for Android Auto. Open websites and watch videos while parked, then keep listening on the road. Find setup steps and help for your phone.">
+  <title>JodDoo · Browse the web while parked</title>
+  <meta name="description" content="JodDoo is a web browser for opening websites on your car screen through Android Auto while parked. Find setup steps, tested phones and troubleshooting tips.">
   <link rel="canonical" href="https://joddoo-app.github.io/en/">
   <link rel="alternate" hreflang="th" href="https://joddoo-app.github.io/">
   <link rel="alternate" hreflang="en" href="https://joddoo-app.github.io/en/">
@@ -17,8 +17,8 @@
   <meta property="og:site_name" content="JodDoo">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://joddoo-app.github.io/en/">
-  <meta property="og:title" content="JodDoo · Park and watch on your Android Auto screen">
-  <meta property="og:description" content="JodDoo is a web browser for Android Auto. Open websites and watch videos while parked, then keep listening on the road. Find setup steps and help for your phone.">
+  <meta property="og:title" content="JodDoo · Browse the web while parked">
+  <meta property="og:description" content="JodDoo is a web browser for opening websites on your car screen through Android Auto while parked. Find setup steps, tested phones and troubleshooting tips.">
   <meta property="og:image" content="https://joddoo-app.github.io/assets/og-en.png?v=peach2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,17 +26,23 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=jo">
   <link rel="apple-touch-icon" href="../assets/logo-192.png?v=jo">
-  <link rel="stylesheet" href="../assets/style.css?v=layout23">
-  <script src="../assets/site.js?v=41" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=layout25">
+  <script src="../assets/site.js?v=42" defer></script>
 </head>
 <body class="home">
 <a class="skip-main" href="#main-content">Skip to content</a>
-
 <header class="top">
   <div class="wrap">
-    <a class="brand" aria-label="JodDoo home" href="#"><img src="../assets/logo-192.png?v=jo" alt=""><span>JodDoo</span></a>
+    <a class="brand" aria-label="JodDoo home" href="#" aria-current="page"><img src="../assets/logo-192.png?v=jo" alt=""><span>JodDoo</span></a>
     <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">Menu</button>
-    <nav class="links" id="main-menu" aria-label="Main menu"><a href="#features">Features</a><a href="#install">Install</a><a href="help.html">Help center</a><a href="support.html">Support</a></nav>
+    <nav class="links" id="main-menu" aria-label="Main menu">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="help.html">Help center</a>
+      <a href="report.html">Report a problem</a>
+      <a href="support.html">Support</a>
+      <a href="policy.html">Terms</a>
+    </nav>
     <a class="lang" href="../index.html" hreflang="th" lang="th">ไทย</a>
     <a class="btn tonal sm" href="#download" aria-label="Downloads are paused"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>Paused</a>
   </div>
@@ -48,25 +54,28 @@
     <div class="hero-grid">
       <div>
         <div class="chips">
-          <span class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>A browser app for Android Auto</span>
+          <span class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg>Web browser for Android Auto</span>
         </div>
-        <h1>Park and watch<br><span>on your car screen</span></h1>
-        <p class="lead">Open websites, videos and live streams while parked. Keep listening on the road.</p>
-        <div class="pause" id="paused"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></i><p><b>JodDoo is being improved</b><span>Downloads are paused. There’s no reopening date yet.</span></p></div>
-        <div class="cta">
+        <h1>Browse the web<br><span>while parked</span></h1>
+        <p class="lead">Use JodDoo to watch videos and live streams from websites you choose. While driving, listen only.</p>
+        <div class="pause">
           <a class="btn filled lg" id="dl" data-paused role="link" aria-disabled="true" aria-describedby="paused" data-version="0.3.82" data-size="2182001" data-published="2026-12-25T06:00:35Z"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>Downloads paused</a>
-          <a class="btn surface lg" href="#install">How to install</a>
+          <p id="paused">We’re improving JodDoo. There’s no date yet for downloads to resume.</p>
+        </div>
+        <div class="cta">
+          <a class="btn filled" href="#install">How to install</a>
+          <a class="btn surface" href="help.html#tested-phones">Tested phones</a>
         </div>
         <div id="download-status" role="status" hidden></div>
-        <p id="compatibility"><span aria-hidden="true">ⓘ</span> Some phone models may not be supported yet.</p>
+        <p id="compatibility">Compatibility varies by phone, car and website.</p>
         <p class="ver" id="ver">Version 0.3.82 · 2.1 MB · Android 9 or later</p>
       </div>
       <figure class="demo">
         <picture class="screen">
           <source media="(prefers-reduced-motion: reduce)" srcset="../assets/shots/hero-bar-still.webp?v=2">
-          <img src="../assets/shots/hero-bar.webp?v=2" width="1080" height="608" decoding="async" alt="JodDoo’s real car screen showing a mountain lake in full screen. One tap on the screen, and the bar with Home, Back, EQ and three dots slides up at the bottom.">
+          <img src="../assets/shots/hero-bar.webp?v=2" width="1080" height="608" decoding="async" alt="JodDoo showing a lake in full screen. A tap reveals Home, Back, EQ and the menu along the bottom.">
         </picture>
-        <figcaption><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>In full screen, tap once to bring the buttons back</figcaption>
+        <figcaption><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>Version 0.3.83 preview · Tap to show controls</figcaption>
       </figure>
     </div>
   </section>
@@ -75,8 +84,8 @@
     <div class="park">
       <span class="shape burst c-wc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6v18h4v-6h3c3.31 0 6-2.69 6-6s-2.69-6-6-6zm.2 8H10V7h3.2c1.1 0 2 .9 2 2s-.9 2-2 2z"/></svg></span>
       <div>
-        <h2>Always park before you watch</h2>
-        <ul><li><b>Park somewhere safe</b>before you watch or touch the screen</li><li><b>Never watch while driving</b>Drivers can only listen</li><li><b>Follow traffic laws</b>every time you drive</li></ul>
+        <h2>Always park before watching</h2>
+        <ul><li><b>Park in a safe place</b>Stop fully before using the screen.</li><li><b>Never watch while driving</b>Drivers should listen only.</li><li><b>Follow traffic laws</b>Check the rules where you drive.</li></ul>
       </div>
     </div>
   </section>
@@ -84,49 +93,42 @@
   <section id="features">
     <h2 class="title">What it does</h2>
     <div class="cards">
+      <article id="browser">
+        <h3><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg></span>JodDoo is a browser</h3>
+        <ul><li>You choose the websites. Each site provides its own content.</li><li>JodDoo does not supply that content or partner with those sites.</li></ul>
+      </article>
+      <article id="feature-shortcuts">
+        <h3><span class="shape flower c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></span>Website shortcuts</h3>
+        <ul><li>Shortcuts are links (URLs) that open a website in one tap.</li><li>Add your own links on your phone.</li></ul>
+      </article>
       <article id="feature-web">
-        <h3><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3z"/></svg></span>Watch while parked</h3>
-        <ul><li>Websites, videos and live streams</li><li>Type or speak to search</li></ul>
+        <h3><span class="shape cookie c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zM10 8v6l5-3z"/></svg></span>Search while parked</h3>
+        <ul><li>Type or speak to search.</li><li>Video and live stream availability depends on the website.</li></ul>
       </article>
       <article id="feature-playback">
         <h3><span class="shape sunny c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Steering wheel controls</h3>
-        <ul><li>Play, pause or skip 10 seconds</li><li>Press twice to change clips, if supported</li></ul>
+        <ul><li>Play, pause or skip 10 seconds.</li><li>Press twice to change clips if your car and the website support it.</li></ul>
+      </article>
+      <article id="feature-driving">
+        <h3><span class="shape burst c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>When the car moves</h3>
+        <ul><li>When JodDoo detects motion, it hides video for the driver.</li><li>Get a break reminder each hour you drive with JodDoo open in the car.</li></ul>
       </article>
       <article id="feature-eq">
         <h3><span class="shape clover c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/></svg></span>Sound (EQ)</h3>
-        <ul><li>Eight presets, or tune it yourself</li><li>Boost quiet websites</li></ul>
-      </article>
-      <article id="feature-shortcuts">
-        <h3><span class="shape flower c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></span>Shortcuts</h3>
-        <ul><li>Website links (URLs) that open with one tap</li><li>Add your own on your phone</li></ul>
-      </article>
-      <article id="feature-driving">
-        <h3><span class="shape burst c-pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>Safety while driving</h3>
-        <ul><li>Hides the driver’s picture while moving</li><li>Reminds you to rest every driving hour</li></ul>
+        <ul><li>Choose a preset or tune the sound yourself.</li><li><a href="help.html#eq-pages">Preview 0.3.83</a> with 18 presets, up to 31 bands, 11 effects and volume boost.</li></ul>
       </article>
     </div>
-    <a class="more" href="help.html#faq">How to use everything →</a>
-  </section>
-
-  <section id="browser">
-    <div class="park about">
-      <span class="shape cookie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg></span>
-      <div>
-        <h2>JodDoo is a web browser</h2>
-        <ul><li><b>Opens the websites you choose</b>Like any browser, but on the car screen</li><li><b>Shortcuts are just links (URLs)</b>There to make websites quick to open</li><li><b>Content belongs to each website</b>JodDoo doesn’t supply it and isn’t affiliated with the websites you open</li></ul>
-      </div>
-    </div>
+    <a class="more" href="help.html#faq">Browse the guides →</a>
   </section>
 
   <section id="install" class="panel install">
     <div>
       <h2 class="title">How to install</h2>
-      <p class="sub">Downloads are paused for now. These steps are for when they open again.</p>
-      <a class="btn outlined" href="#download"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>Downloads paused</a>
+      <p class="sub">These steps apply when downloads resume. Before installing, <a href="help.html#safe">check the file and app permissions</a>.</p>
       <p id="release-info">Version 0.3.82 · Updated 25 December 2026</p>
     </div>
     <ol class="group steps">
-      <li><span class="shape cookie" aria-hidden="true">1</span><div><b>Install the APK</b><span>Open the file and tap Install. If Android asks, allow it. <a href="help.html#safe">Is&nbsp;it&nbsp;safe?</a></span></div><img src="../assets/shots/step-install-en.webp" width="720" height="370" loading="lazy" decoding="async" alt="Android asks whether to install JodDoo, with an Install button"></li>
+      <li><span class="shape cookie" aria-hidden="true">1</span><div><b>Install the APK</b><span>Open the file and tap Install. Stop if Android warns that it may be harmful.</span></div><img src="../assets/shots/step-install-en.webp" width="720" height="370" loading="lazy" decoding="async" alt="Android asks whether to install JodDoo, with an Install button"></li>
       <li><span class="shape cookie" aria-hidden="true">2</span><div><b>Open JodDoo</b><span>The app is in Thai. Accept the terms, tap เริ่ม⁠ใช้⁠งาน (Start) and choose Precise location.</span></div><img src="../assets/shots/step-location-en.webp" width="720" height="388" loading="lazy" decoding="async" alt="Android asks for a Precise or Approximate location, with Precise chosen"></li>
       <li><span class="shape cookie" aria-hidden="true">3</span><div><b>Reinstall if prompted</b><span>Tap ติดตั้งให้ขึ้นจอรถ (install for the car screen), then Update.</span></div><img src="../assets/shots/step-reinstall.webp" width="720" height="248" loading="lazy" decoding="async" alt="The ติดตั้งให้ขึ้นจอรถ button in JodDoo"></li>
       <li><span class="shape cookie" aria-hidden="true">4</span><div><b>Open it in the car while parked</b><span>Connect Android Auto and choose JodDoo. Just reinstalled? Reconnect first.</span></div><img src="../assets/shots/step-car.webp" width="900" height="277" loading="lazy" decoding="async" alt="JodDoo Home on the car screen, with the JodDoo shortcut and an example shortcut"></li>
@@ -134,7 +136,7 @@
     </ol>
     <aside id="updates">
       <h3>What’s new</h3>
-      <p><b data-release="0.3.82">0.3.82</b> Parked cars are no longer taken for moving. The list of shortcuts was updated. On Android 9 and 10, download this version from the website once.</p>
+      <p><b data-release="0.3.82">0.3.82</b> Improved parking detection and updated the shortcut list. If you use an older version on Android 9 or 10, update once through this site when downloads resume.</p>
     </aside>
   </section>
 
@@ -152,10 +154,10 @@
       <span class="shape burst c-t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h18v-2H2v2zM20 8h-2V5h2v3zm0-5H4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg></span>
       <div>
         <h2>Support the developer</h2>
-        <p>Everyone gets every feature. If you like JodDoo, treat the developer from 49 THB, or share it with friends.</p>
+        <p>If you enjoy JodDoo, share it with a friend or leave an optional tip from 49 THB. Tips do not change which features you can use.</p>
         <p class="know">If Android Auto changes, the app may stop appearing on the car screen for a while or for good.</p>
       </div>
-      <a class="btn filled lg" href="support.html">Support the developer<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+      <a class="btn filled lg" href="support.html">See tip options<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
     </div>
   </section>
 
@@ -178,18 +180,31 @@
 
 <footer class="wrap">
   <div class="foot">
-    <a class="brand" href="index.html"><img src="../assets/logo-192.png?v=jo" alt="">JodDoo™</a>
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="JodDoo home"><img src="../assets/logo-192.png?v=jo" width="36" height="36" alt="">JodDoo™</a>
+      <a href="mailto:support.joddoo@gmail.com">support.joddoo@gmail.com</a>
+    </div>
     <nav aria-label="Footer">
-      <a href="help.html">Help center</a>
-      <a href="report.html">Report a problem</a>
-      <a href="policy.html">Terms and privacy</a>
+      <div>
+        <strong>About the app</strong>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#install">How to install</a>
+        <a href="policy.html">Terms and privacy</a>
+      </div>
+      <div>
+        <strong>Help and contact</strong>
+        <a href="help.html">Help center</a>
+        <a href="report.html">Report a problem</a>
+        <a href="support.html">Support the developer</a>
+      </div>
     </nav>
     <div class="legal">
-      <div><strong>Disclaimer</strong><a href="policy.html">Read the full terms</a></div>
-      <p>JodDoo is not affiliated with Google, Android&nbsp;Auto, websites opened in the app or any car maker. Trademarks belong to their owners.</p>
-      <p>The app is provided “as is”, without warranty. You use it at your own risk and must follow traffic laws. To the extent permitted by law, the developer is not liable for damage arising from its use.</p>
+      <div><strong>Disclaimer</strong><a href="policy.html">Read the full terms <span aria-hidden="true">→</span></a></div>
+      <p><b>Use of the app</b> The app is provided as is, without warranty. You use it at your own risk and must follow traffic laws. To the extent permitted by law, the developer is not liable for damage arising from its use.</p>
+      <p><b>Devices and connections</b> Performance varies by device. Your phone, its temperature, the internet connection or the USB cable may contribute to lag or freezes. <a href="help.html#slow">Troubleshoot delays</a></p>
+      <p><b>Affiliation and trademarks</b> JodDoo is not affiliated with Google, Android&nbsp;Auto, car makers or the websites you open in the app. Trademarks belong to their respective owners.</p>
     </div>
-    <p class="own"><span>© 2026 JodDoo · <a href="help.html#resale">No resale of the APK</a></span><span>Fonts under <a href="../assets/fonts/OFL.txt">OFL 1.1</a></span></p>
+    <p class="own"><span>© 2026 JodDoo</span><a href="help.html#resale">No resale of the APK</a><span>Font license <a href="../assets/fonts/OFL.txt">OFL 1.1</a></span></p>
   </div>
 </footer>
 
