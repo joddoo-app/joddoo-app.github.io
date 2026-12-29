@@ -617,6 +617,8 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a, .missing .help-head >
 .park { display: flex; align-items: center; gap: 32px; padding: 36px 40px; border-radius: 36px; background: var(--wc); color: var(--onwc); }
 .park > .shape { width: 84px; height: 84px; flex: none; background: var(--onwc); color: var(--wc); }
 .park > .shape .ico { width: 42px; height: 42px; }
+.park.about { background: var(--sc); color: var(--onsc); }
+.park.about > .shape { background: var(--onsc); color: var(--sc); }
 .park > div { flex: 1; min-width: 0; }
 .park h2 { margin: 0 0 14px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 800; }
 .park ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; }
