@@ -633,7 +633,7 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a { text-decoration: und
 .home .hero h1 { text-wrap: balance; }
 .home .hero .deco { opacity: .27; }
 .home .demo figcaption { font-weight: 500; }
-.home .hero .cta { gap: 8px; }
+.home .hero .cta { gap: 8px; margin-top: 20px; }
 .home .hero .lead, .home .hero #compatibility { text-wrap: balance; }
 .home #compatibility { margin: 16px 0 0; }
 .home #ver { color: var(--onv); }
