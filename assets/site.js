@@ -305,6 +305,7 @@
       const missing = [];
       for (const [k, max] of Object.entries(limits)) {
         const v = clean(form[k].value, max);
+        if (!v && k === 'contact') continue;
         const filled = k === 'details' ? v.split('\n').filter(line => !fromAppLines.includes(line.trim())).join('').trim().length >= 5 : v;
         if (filled) form[k].removeAttribute('aria-invalid');
         else { form[k].setAttribute('aria-invalid', 'true'); missing.push(k); }
