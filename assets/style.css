@@ -688,6 +688,9 @@ main.wrap > section#park { margin-top: 16px; }
 .park ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; }
 .park li { font-size: 16px; }
 .park li b { display: block; font-size: 17px; }
+.park.about { background: var(--sc); color: var(--onsc); }
+.park.about a { text-decoration: underline; text-underline-offset: 3px; }
+.park.about > .shape { background: var(--onsc); color: var(--sc); }
 .support { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding: 32px 36px; border-radius: 32px; background: var(--tc); color: var(--ontc); }
 .support > .shape { width: 64px; height: 64px; }
 .support > div { flex: 1 1 420px; }
