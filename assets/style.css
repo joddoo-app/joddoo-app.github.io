@@ -636,6 +636,11 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a { text-decoration: und
 .home .hero .cta { gap: 8px; margin-top: 20px; }
 .home .hero .lead, .home .hero #compatibility { text-wrap: balance; }
 .home #compatibility { margin: 16px 0 0; }
+.home .release-links { display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: 4px; }
+.home .release-links a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 700; }
+.home :is(.release-links, .cards, .demo) a { text-decoration: underline; text-underline-offset: 4px; }
+.home .demo a { color: inherit; }
+.home :is(.release-links, .cards, .demo) a:hover { text-decoration-thickness: 2px; }
 .home #ver { color: var(--onv); }
 .home .hero .chip { height: auto; min-height: 36px; padding-block: 5px; line-height: 1.4; }
 @media (max-width: 680px) {
