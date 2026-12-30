@@ -612,8 +612,8 @@ main :is(p,li,dd,figcaption) a:not(.btn), .consent-body a { text-decoration: und
 .device-results b { display: inline-block; border-radius: 12px; background: var(--wc); color: var(--onwc); padding: 3px 10px; font-size: 14px; }
 .device-results dd:first-of-type b { background: var(--okc); color: var(--onokc); }
 .device-results p { margin: 0; font-size: 15px; }
-#download-status { margin-top: 14px; font-size: 15px; }
-#download-status a { color: inherit; text-decoration: underline; }
+#download-status, #download-started { margin-top: 14px; font-size: 15px; }
+#download-status a, #download-started a { color: inherit; text-decoration: underline; }
 .missing { max-width: 840px; margin: clamp(16px, 5vh, 56px) auto var(--section-space); }
 .missing .cta { justify-content: center; margin: 24px 0 0; }
 @media (max-width: 480px) {

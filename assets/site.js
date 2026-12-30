@@ -89,6 +89,29 @@
       go: 'ยอมรับและดาวน์โหลด',
       cancel: 'ยกเลิก',
     };
+    let frame = null;
+    const plain = () => { location.href = dl.href; };
+    const start = () => {
+      if (!dl.href.startsWith(RELEASES)) {
+        if (dl.href.startsWith('https://github.com/joddoo-app/releases/')) plain();
+        return;
+      }
+      if (frame) frame.remove();
+      frame = document.createElement('iframe');
+      frame.hidden = true;
+      frame.src = dl.href;
+      const link = document.createElement('a');
+      link.href = dl.href;
+      link.textContent = en ? 'use the direct link' : 'โหลดจากลิงก์ตรง';
+      const started = document.getElementById('download-started');
+      started.replaceChildren(en ? 'Starting the download. If nothing happens, ' : 'กำลังเริ่มดาวน์โหลด ถ้ายังไม่เริ่ม ', link);
+      started.hidden = false;
+      document.body.append(frame);
+      started.scrollIntoView({ block: 'center' });
+    };
+    document.addEventListener('securitypolicyviolation', e => {
+      if (frame && e.effectiveDirective === 'frame-src') { frame.remove(); frame = null; plain(); }
+    });
     const accepted = () => { try { return localStorage.getItem(POLICY) === '1'; } catch (e) { return false; } };
     const el = (tag, cls, text) => {
       const n = document.createElement(tag);
@@ -135,7 +158,7 @@
       go.addEventListener('click', () => {
         try { localStorage.setItem(POLICY, '1'); } catch (e) {}
         dialog.close();
-        if (dl.href.startsWith(RELEASES) || dl.href.startsWith('https://github.com/joddoo-app/releases/')) location.href = dl.href;
+        start();
       });
       document.body.append(dialog);
 
@@ -185,8 +208,10 @@
     };
 
     if (!paused) dl.addEventListener('click', e => {
-      if (accepted() || typeof HTMLDialogElement === 'undefined') return;
+      const known = accepted();
+      if ((!known && typeof HTMLDialogElement === 'undefined') || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
+      if (known) { start(); return; }
       if (!dialog) build();
       load();
       dialog.showModal();
